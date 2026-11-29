@@ -82,13 +82,19 @@
     var paint = photo ? photo.querySelector(".room-painting") : null;
     var paths = Array.prototype.slice.call(svg.querySelectorAll("path"));
     if (!paths.length) return;
-    if (reduce || drawn || (photo && !photo.classList.contains("is-drawing"))) {
+    if (reduce || drawn) {
       paths.forEach(function (p) {
         p.style.animation = "none";
         p.style.strokeDashoffset = "0";
       });
       if (paint) paint.style.opacity = "1";
+      if (photo) photo.classList.remove("is-drawing");
       return;
+    }
+    if (photo) {
+      photo.classList.remove("is-drawing");
+      void photo.offsetWidth;
+      photo.classList.add("is-drawing");
     }
     var lengths = paths.map(function (p) { return p.getTotalLength() || 1; });
     var totalLen = lengths.reduce(function (sum, n) { return sum + n; }, 0);
@@ -142,36 +148,8 @@
       svg.setAttribute("viewBox", "0 0 " + variant.width + " " + variant.height);
       svg.innerHTML = variant.hotspots.map(renderSpot).join("");
     }
-    var shade = photo.querySelector(".room-shade");
-    var lines = photo.querySelector(".room-lines");
-    if (!shade || !lines) return;
-    var got = {};
-    function ready(which) {
-      got[which] = true;
-      if (!got.shade || !got.lines) return;
-      if (reduce || drawn) {
-        photo.classList.remove("is-drawing");
-        return;
-      }
-      photo.classList.remove("is-drawing");
-      void photo.offsetWidth;
-      photo.classList.add("is-drawing");
-      var at = new URLSearchParams(location.search).get("t");
-      if (at) {
-        requestAnimationFrame(function () {
-          photo.getAnimations({ subtree: true }).forEach(function (anim) {
-            anim.pause();
-            anim.currentTime = Number(at);
-          });
-        });
-      }
-    }
-    shade.onload = function () { ready("shade"); };
-    lines.onload = function () { ready("lines"); };
-    shade.src = variant.image;
-    lines.src = variant.lines;
-    if (shade.complete) ready("shade");
-    if (lines.complete) ready("lines");
+    placePainting(photo, variant);
+    if (variant.strokes) loadStrokes(photo, variant.strokes);
   }
 
   var photo = document.querySelector(".room-photo");

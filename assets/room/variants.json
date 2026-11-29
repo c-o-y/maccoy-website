@@ -1,6 +1,116 @@
 {
   "variants": [
     {
+      "id": "ink",
+      "source": "assets/room/sources/ink.jpg",
+      "strokes": "assets/room/ink.svg",
+      "frame": [
+        1004,
+        90,
+        138,
+        116
+      ],
+      "width": 1280,
+      "height": 720,
+      "hotspots": [
+        {
+          "id": "making",
+          "href": "making/",
+          "label": "Making",
+          "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
+          "hit": [
+            0,
+            300,
+            540,
+            420
+          ],
+          "labelAt": [
+            40,
+            190
+          ],
+          "rotate": -6,
+          "arrow": "M 70 204 Q 145 306, 240 390 M 240 390 L 226 385 M 240 390 L 233 376",
+          "underline": "M 0 8 C 50 14, 110 6, 165 10"
+        },
+        {
+          "id": "writing",
+          "href": "writing/",
+          "label": "Writing",
+          "aria": "Writing. Essays.",
+          "hit": [
+            500,
+            300,
+            480,
+            340
+          ],
+          "labelAt": [
+            500,
+            200
+          ],
+          "rotate": 2,
+          "arrow": "M 530 214 Q 616 308, 720 380 M 720 380 L 705 377 M 720 380 L 712 367",
+          "underline": "M 0 8 C 50 14, 110 5, 170 11"
+        },
+        {
+          "id": "building",
+          "href": "building/",
+          "label": "Building",
+          "aria": "Building. Projects, code, and startups.",
+          "hit": [
+            920,
+            240,
+            360,
+            400
+          ],
+          "labelAt": [
+            820,
+            250
+          ],
+          "rotate": -3,
+          "arrow": "M 850 264 Q 972 301, 1100 310 M 1100 310 L 1086 315 M 1100 310 L 1086 303",
+          "underline": "M 0 8 C 60 14, 130 4, 190 11"
+        },
+        {
+          "id": "now",
+          "href": "now/",
+          "label": "Now",
+          "aria": "Now. What's happening right now.",
+          "hit": [
+            640,
+            130,
+            340,
+            200
+          ],
+          "labelAt": [
+            680,
+            90
+          ],
+          "rotate": 3,
+          "arrow": "M 710 104 Q 745 157, 800 190 M 800 190 L 785 188 M 800 190 L 791 178",
+          "underline": "M 0 8 C 24 12, 55 5, 78 10"
+        },
+        {
+          "id": "about",
+          "href": "about/",
+          "label": "About",
+          "aria": "About. A framed painting, opening the bio and CV.",
+          "hit": [
+            1000,
+            20,
+            270,
+            250
+          ],
+          "labelAt": [
+            860,
+            48
+          ],
+          "rotate": -3,
+          "arrow": "M 890 62 Q 1002 105, 1120 120 M 1120 120 L 1105 124 M 1120 120 L 1107 112",
+          "underline": "M 0 8 C 36 13, 80 4, 120 10"
+        }
+      ]
+    },
+    {
       "id": "study",
       "source": "assets/room/sources/study.jpg",
       "image": "assets/room/study.webp",
@@ -118,10 +228,10 @@
       "image": "assets/room/window.webp",
       "lines": "assets/room/window-lines.webp",
       "frame": [
-        1044,
-        78,
-        144,
-        132
+        1056,
+        88,
+        124,
+        112
       ],
       "width": 1280,
       "height": 720,
@@ -221,7 +331,8 @@
           "arrow": "M 900 64 Q 996 103, 1100 110 M 1100 110 L 1086 115 M 1100 110 L 1086 103",
           "underline": "M 0 8 C 36 13, 80 4, 120 10"
         }
-      ]
+      ],
+      "strokes": "assets/room/window.svg"
     },
     {
       "id": "loft",
@@ -332,7 +443,8 @@
           "arrow": "M 48 284 Q 106 243, 140 180 M 140 180 L 139 195 M 140 180 L 128 189",
           "underline": "M 0 8 C 36 13, 80 4, 120 10"
         }
-      ]
+      ],
+      "strokes": "assets/room/loft.svg"
     },
     {
       "id": "corner",
@@ -443,7 +555,8 @@
           "arrow": "M 960 40 Q 880 70, 800 100 M 800 100 L 812 88 M 800 100 L 814 96",
           "underline": "M 0 8 C 36 13, 80 4, 120 10"
         }
-      ]
+      ],
+      "strokes": "assets/room/corner.svg"
     },
     {
       "id": "attic",
@@ -554,7 +667,8 @@
           "arrow": "M 270 106 Q 359 129, 450 120 M 450 120 L 437 127 M 450 120 L 435 115",
           "underline": "M 0 8 C 36 13, 80 4, 120 10"
         }
-      ]
+      ],
+      "strokes": "assets/room/attic.svg"
     }
   ]
 }

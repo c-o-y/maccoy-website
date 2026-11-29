@@ -466,7 +466,7 @@ p {
 
   .room-photo.is-drawing .room-ui {
     opacity: 0;
-    animation: labels 3.4s linear forwards;
+    animation: labels 5.4s linear forwards;
   }
 }
 

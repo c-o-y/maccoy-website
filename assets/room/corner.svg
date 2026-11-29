@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" class="room-strokes" aria-hidden="true">
+<defs><filter id="pencil" x="-2%" y="-2%" width="104%" height="104%">
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="0.45" xChannelSelector="R" yChannelSelector="G"/>
+</filter></defs>
+<g filter="url(#pencil)">
+<path data-order="0" data-kind="ghost" data-group="scene" d="M 853.6 66.3 L 863.8 242.4" stroke-width="0.50"/>
+<path data-order="1" data-kind="ghost" data-group="scene" d="M 691.9 347.4 L 562.7 351.6" stroke-width="0.50"/>
+<path data-order="2" data-kind="ghost" data-group="scene" d="M 844.1 389.1 L 971.4 409.9" stroke-width="0.50"/>
+<path data-order="3" data-kind="contour" data-group="making" d="M 613.1 419.9 L 609.9 448.5 L 614.9 464.2 L 642.0 498.7 L 658.5 511.6 L 704.5 534.0 L 751.4 549.6 L 811.0 557.4" stroke-width="2.30"/>
+<path data-order="4" data-kind="contour" data-group="making" d="M 672.4 495.7 L 753.4 522.9 L 841.4 533.7 L 863.5 531.3" stroke-width="2.30"/>
+<path data-order="5" data-kind="contour" data-group="making" d="M 702.9 498.4 L 747.9 498.5 L 796.6 513.4 L 830.5 517.2 L 863.4 529.9" stroke-width="1.25"/>
+<path data-order="6" data-kind="contour" data-group="making" d="M 977.8 523.7 L 896.5 533.8 L 864.4 530.7" stroke-width="2.30"/>
+<path data-order="7" data-kind="contour" data-group="making" d="M 1118.9 425.2 L 1123.4 446.1 L 1118.3 468.7 L 1082.1 514.7" stroke-width="2.30"/>
+<path data-order="8" data-kind="contour" data-group="making" d="M 988.0 548.0 L 908.3 561.9" stroke-width="2.30"/>
+<path data-order="9" data-kind="contour" data-group="making" d="M 1006.6 715.8 L 927.0 716.9" stroke-width="2.30"/>
+<path data-order="10" data-kind="contour" data-group="making" d="M 957.9 471.5 L 928.1 474.1 L 895.4 465.7 L 885.8 457.1" stroke-width="2.30"/>
+<path data-order="11" data-kind="contour" data-group="making" d="M 719.8 715.9 L 794.5 715.9" stroke-width="1.25"/>
+<path data-order="12" data-kind="contour" data-group="making" d="M 1016.7 458.6 L 990.0 476.4 L 981.4 487.6 L 963.9 468.8" stroke-width="1.25"/>
+<path data-order="13" data-kind="contour" data-group="making" d="M 1116.6 438.2 L 1114.4 454.8 L 1105.3 470.1 L 1094.5 479.1 L 1075.3 481.8" stroke-width="2.30"/>
+<path data-order="14" data-kind="contour" data-group="making" d="M 890.0 444.9 L 898.5 439.7 L 897.9 435.3 L 847.8 423.3" stroke-width="2.30"/>
+<path data-order="15" data-kind="contour" data-group="making" d="M 976.3 417.5 L 946.5 414.0 L 929.7 427.0 L 920.2 429.6" stroke-width="2.30"/>
+<path data-order="16" data-kind="contour" data-group="making" d="M 629.4 457.0 L 626.6 463.0 L 633.2 471.4 L 669.8 493.5" stroke-width="2.30"/>
+<path data-order="17" data-kind="contour" data-group="making" d="M 941.0 587.6 L 916.6 581.3 L 890.7 582.7 L 888.6 574.9" stroke-width="2.30"/>
+<path data-order="18" data-kind="contour" data-group="making" d="M 538.9 381.1 L 537.2 437.5" stroke-width="2.30"/>
+<path data-order="19" data-kind="contour" data-group="making" d="M 1056.0 548.4 L 1057.7 529.9 L 1047.8 497.2" stroke-width="2.30"/>
+<path data-order="20" data-kind="contour" data-group="making" d="M 1005.5 597.4 L 988.1 566.0 L 990.4 549.7" stroke-width="1.25"/>
+<path data-order="21" data-kind="contour" data-group="making" d="M 1077.9 565.4 L 1081.3 516.0" stroke-width="1.25"/>
+<path data-order="22" data-kind="contour" data-group="making" d="M 682.7 609.8 L 732.0 609.8" stroke-width="1.25"/>
+<path data-order="23" data-kind="contour" data-group="making" d="M 935.2 572.5 L 983.1 572.8" stroke-width="1.25"/>
+<path data-order="24" data-kind="contour" data-group="making" d="M 884.9 521.5 L 904.7 521.4 L 924.1 502.5" stroke-width="1.25"/>
+<path data-order="25" data-kind="contour" data-group="making" d="M 904.7 473.3 L 949.2 483.3" stroke-width="1.25"/>
+<path data-order="26" data-kind="contour" data-group="making" d="M 756.6 535.4 L 801.0 542.4" stroke-width="2.30"/>
+<path data-order="27" data-kind="contour" data-group="making" d="M 996.1 419.9 L 1037.0 435.6" stroke-width="2.30"/>
+<path data-order="28" data-kind="contour" data-group="making" d="M 1017.6 458.1 L 1047.8 452.9 L 1058.8 461.0" stroke-width="1.25"/>
+<path data-order="29" data-kind="contour" data-group="making" d="M 1041.9 575.8 L 1034.6 575.9 L 1032.8 588.2 L 1018.0 605.7" stroke-width="2.30"/>
+<path data-order="30" data-kind="contour" data-group="making" d="M 1021.3 477.9 L 1044.5 477.1 L 1054.2 482.5 L 1057.9 489.6" stroke-width="1.25"/>
+<path data-order="31" data-kind="contour" data-group="making" d="M 1062.7 477.3 L 1080.9 514.9" stroke-width="2.30"/>
+<path data-order="32" data-kind="contour" data-group="making" d="M 771.9 598.1 L 796.1 591.4 L 800.0 576.4" stroke-width="1.25"/>
+<path data-order="33" data-kind="contour" data-group="making" d="M 663.2 419.4 L 658.1 416.2 L 663.4 410.7 L 674.0 419.5 L 662.5 422.8" stroke-width="1.25"/>
+<path data-order="34" data-kind="contour" data-group="making" d="M 1075.7 449.7 L 1039.7 438.0" stroke-width="2.30"/>
+<path data-order="35" data-kind="contour" data-group="making" d="M 632.2 450.8 L 649.8 442.5 L 648.3 425.2" stroke-width="1.25"/>
+<path data-order="36" data-kind="contour" data-group="making" d="M 813.0 626.5 L 777.0 634.9" stroke-width="2.30"/>
+<path data-order="37" data-kind="contour" data-group="making" d="M 800.6 715.7 L 836.5 716.7" stroke-width="1.25"/>
+<path data-order="38" data-kind="contour" data-group="making" d="M 927.6 572.6 L 891.3 572.6" stroke-width="1.25"/>
+<path data-order="39" data-kind="contour" data-group="making" d="M 1011.0 715.8 L 1046.9 715.8" stroke-width="1.25"/>
+<path data-order="40" data-kind="contour" data-group="making" d="M 1039.6 512.4 L 1045.4 546.8" stroke-width="2.30"/>
+<path data-order="41" data-kind="contour" data-group="making" d="M 530.0 491.6 L 495.6 491.8" stroke-width="1.25"/>
+<path data-order="42" data-kind="contour" data-group="making" d="M 1004.3 486.4 L 1011.9 481.8 L 1035.6 491.7" stroke-width="2.30"/>
+<path data-order="43" data-kind="contour" data-group="writing" d="M 388.4 348.6 L 177.4 415.5" stroke-width="2.30"/>
+<path data-order="44" data-kind="contour" data-group="writing" d="M 427.8 359.2 L 422.8 408.6 L 435.6 416.6 L 434.5 434.2 L 430.8 456.4 L 422.4 458.5 L 424.5 418.3" stroke-width="1.25"/>
+<path data-order="45" data-kind="contour" data-group="writing" d="M 407.6 414.9 L 404.7 455.0 L 399.0 464.8 L 375.7 461.4 L 320.5 439.5" stroke-width="1.25"/>
+<path data-order="46" data-kind="contour" data-group="writing" d="M 227.3 362.3 L 224.4 368.5 L 173.4 386.1 L 123.0 356.0" stroke-width="2.30"/>
+<path data-order="47" data-kind="contour" data-group="writing" d="M 126.6 348.6 L 175.4 372.9 L 221.4 357.6 L 225.0 359.6" stroke-width="1.25"/>
+<path data-order="48" data-kind="contour" data-group="writing" d="M 245.4 377.3 L 175.5 402.5 L 161.7 394.5" stroke-width="2.30"/>
+<path data-order="49" data-kind="contour" data-group="writing" d="M 187.6 306.5 L 241.0 298.3 L 270.6 309.4" stroke-width="1.25"/>
+<path data-order="50" data-kind="contour" data-group="writing" d="M 212.2 233.1 L 207.4 247.4 L 210.9 275.2 L 222.3 280.0 L 243.7 280.6" stroke-width="1.25"/>
+<path data-order="51" data-kind="contour" data-group="writing" d="M 273.9 419.4 L 202.7 444.7" stroke-width="2.30"/>
+<path data-order="52" data-kind="contour" data-group="writing" d="M 221.6 337.9 L 217.2 329.6 L 189.4 314.0 L 168.9 314.4" stroke-width="1.25"/>
+<path data-order="53" data-kind="contour" data-group="writing" d="M 193.6 523.3 L 193.9 463.8" stroke-width="2.30"/>
+<path data-order="54" data-kind="contour" data-group="writing" d="M 412.7 519.3 L 417.6 575.5" stroke-width="2.30"/>
+<path data-order="55" data-kind="contour" data-group="writing" d="M 279.0 358.6 L 256.0 371.6 L 229.7 360.4" stroke-width="1.25"/>
+<path data-order="56" data-kind="contour" data-group="writing" d="M 251.4 346.0 L 268.2 354.2 L 299.3 341.9" stroke-width="1.25"/>
+<path data-order="57" data-kind="contour" data-group="writing" d="M 110.0 394.6 L 120.0 407.6 L 137.5 387.4 L 145.8 385.7" stroke-width="1.25"/>
+<path data-order="58" data-kind="contour" data-group="writing" d="M 113.8 289.5 L 99.4 290.2 L 67.7 271.2" stroke-width="1.25"/>
+<path data-order="59" data-kind="contour" data-group="writing" d="M 427.5 299.6 L 403.3 297.8 L 379.4 286.3" stroke-width="1.25"/>
+<path data-order="60" data-kind="contour" data-group="writing" d="M 334.4 276.4 L 318.5 275.9 L 306.4 268.9 L 288.5 267.9" stroke-width="2.30"/>
+<path data-order="61" data-kind="contour" data-group="writing" d="M 292.3 278.4 L 261.1 286.7 L 246.6 281.2" stroke-width="1.25"/>
+<path data-order="62" data-kind="contour" data-group="writing" d="M 66.2 338.0 L 75.6 333.3 L 94.7 342.6 L 110.6 341.9" stroke-width="2.30"/>
+<path data-order="63" data-kind="contour" data-group="writing" d="M 359.9 345.0 L 323.4 354.4 L 315.8 350.4" stroke-width="1.25"/>
+<path data-order="64" data-kind="contour" data-group="writing" d="M 305.4 314.9 L 349.5 328.5" stroke-width="1.25"/>
+<path data-order="65" data-kind="contour" data-group="writing" d="M 123.7 257.6 L 167.9 269.6" stroke-width="1.25"/>
+<path data-order="66" data-kind="contour" data-group="writing" d="M 295.7 283.1 L 253.4 291.4" stroke-width="2.30"/>
+<path data-order="67" data-kind="contour" data-group="writing" d="M 407.0 406.0 L 398.5 404.2 L 369.5 414.2" stroke-width="2.30"/>
+<path data-order="68" data-kind="contour" data-group="writing" d="M 243.8 372.2 L 236.6 370.5 L 205.9 380.7" stroke-width="1.25"/>
+<path data-order="69" data-kind="contour" data-group="writing" d="M 379.4 384.7 L 393.8 385.8 L 397.8 382.2 L 386.2 379.0 L 379.5 381.6" stroke-width="2.30"/>
+<path data-order="70" data-kind="contour" data-group="writing" d="M 175.3 275.7 L 173.4 238.1" stroke-width="2.30"/>
+<path data-order="71" data-kind="contour" data-group="writing" d="M 303.6 282.8 L 328.1 297.1 L 336.3 296.3" stroke-width="1.25"/>
+<path data-order="72" data-kind="contour" data-group="writing" d="M 175.2 458.8 L 175.2 494.7" stroke-width="2.30"/>
+<path data-order="73" data-kind="contour" data-group="writing" d="M 197.6 528.8 L 195.4 563.6" stroke-width="2.30"/>
+<path data-order="74" data-kind="contour" data-group="writing" d="M 140.4 292.9 L 174.8 286.8" stroke-width="1.25"/>
+<path data-order="75" data-kind="contour" data-group="writing" d="M 30.3 420.3 L 29.3 386.4" stroke-width="1.25"/>
+<path data-order="76" data-kind="contour" data-group="writing" d="M 66.4 318.4 L 98.6 328.9" stroke-width="1.25"/>
+<path data-order="77" data-kind="contour" data-group="now" d="M 402.5 228.4 L 401.3 107.9 L 404.2 53.0 L 648.0 53.5 L 651.4 62.5 L 650.2 231.0 L 455.2 231.9 L 444.4 235.8 L 415.5 235.6 L 404.9 231.4" stroke-width="2.30"/>
+<path data-order="78" data-kind="contour" data-group="now" d="M 520.0 65.7 L 419.3 66.1 L 416.0 80.3" stroke-width="2.30"/>
+<path data-order="79" data-kind="contour" data-group="now" d="M 579.0 72.9 L 575.2 90.9 L 589.2 96.2 L 598.0 114.2 L 622.5 114.2 L 628.2 108.2" stroke-width="1.25"/>
+<path data-order="80" data-kind="contour" data-group="now" d="M 447.8 204.8 L 445.4 181.8 L 421.2 178.6 L 417.9 142.0" stroke-width="1.25"/>
+<path data-order="81" data-kind="contour" data-group="now" d="M 531.2 65.2 L 600.6 67.3" stroke-width="1.25"/>
+<path data-order="82" data-kind="contour" data-group="now" d="M 454.6 89.9 L 453.7 108.3 L 438.1 110.3 L 427.0 110.1 L 423.2 89.9" stroke-width="1.25"/>
+<path data-order="83" data-kind="contour" data-group="now" d="M 570.2 150.5 L 548.9 151.8 L 548.3 185.9 L 541.2 192.3" stroke-width="1.25"/>
+<path data-order="84" data-kind="contour" data-group="now" d="M 601.8 66.9 L 633.3 64.4 L 636.7 80.5" stroke-width="2.30"/>
+<path data-order="85" data-kind="contour" data-group="now" d="M 592.7 214.0 L 576.1 212.2 L 569.9 203.4 L 554.6 196.1" stroke-width="2.30"/>
+<path data-order="86" data-kind="contour" data-group="now" d="M 524.4 122.9 L 542.9 124.7 L 542.4 146.1" stroke-width="2.30"/>
+<path data-order="87" data-kind="contour" data-group="now" d="M 448.7 207.8 L 454.2 209.9 L 485.2 202.0" stroke-width="1.25"/>
+<path data-order="88" data-kind="contour" data-group="now" d="M 514.8 210.4 L 517.0 193.7 L 536.9 191.9" stroke-width="1.25"/>
+<path data-order="89" data-kind="contour" data-group="now" d="M 596.8 119.6 L 631.2 119.4" stroke-width="1.25"/>
+<path data-order="90" data-kind="contour" data-group="now" d="M 626.5 174.0 L 626.2 190.5 L 613.0 195.4" stroke-width="1.25"/>
+<path data-order="91" data-kind="contour" data-group="building" d="M 884.2 148.3 L 889.2 142.9 L 1035.8 143.3 L 1161.8 154.3" stroke-width="1.25"/>
+<path data-order="92" data-kind="contour" data-group="building" d="M 853.9 71.5 L 855.9 233.4 L 863.3 237.5" stroke-width="2.30"/>
+<path data-order="93" data-kind="contour" data-group="building" d="M 848.0 389.7 L 968.0 409.2" stroke-width="1.25"/>
+<path data-order="94" data-kind="contour" data-group="building" d="M 1014.7 268.6 L 943.6 257.8 L 937.0 254.8 L 945.8 246.6" stroke-width="2.30"/>
+<path data-order="95" data-kind="contour" data-group="building" d="M 1000.0 217.2 L 949.5 215.9 L 943.3 226.0 L 955.9 229.1" stroke-width="2.30"/>
+<path data-order="96" data-kind="contour" data-group="building" d="M 1106.5 323.9 L 1104.7 386.8" stroke-width="2.30"/>
+<path data-order="97" data-kind="contour" data-group="building" d="M 1078.8 375.5 L 1036.3 418.9" stroke-width="2.30"/>
+<path data-order="98" data-kind="contour" data-group="building" d="M 892.5 238.2 L 893.1 245.4 L 901.6 249.9 L 942.6 242.4" stroke-width="1.25"/>
+<path data-order="99" data-kind="contour" data-group="building" d="M 1119.4 275.0 L 1109.8 281.9 L 1093.2 279.1 L 1091.5 274.5 L 1096.8 271.5 L 1114.3 272.9" stroke-width="1.25"/>
+<path data-order="100" data-kind="contour" data-group="building" d="M 1160.7 221.8 L 1162.1 165.9" stroke-width="2.30"/>
+<path data-order="101" data-kind="contour" data-group="building" d="M 1004.4 218.8 L 1022.6 220.3 L 1023.2 232.6 L 997.6 233.5" stroke-width="1.25"/>
+<path data-order="102" data-kind="contour" data-group="building" d="M 1065.5 163.3 L 1044.7 162.5 L 1047.4 157.4 L 1065.9 157.2 L 1068.5 162.8" stroke-width="2.30"/>
+<path data-order="103" data-kind="contour" data-group="building" d="M 862.7 256.1 L 912.4 264.5" stroke-width="2.30"/>
+<path data-order="104" data-kind="contour" data-group="building" d="M 842.1 248.3 L 842.7 253.9 L 860.6 267.9 L 860.0 289.1" stroke-width="1.25"/>
+<path data-order="105" data-kind="contour" data-group="building" d="M 1063.5 289.8 L 1104.1 297.0 L 1109.3 291.9" stroke-width="2.30"/>
+<path data-order="106" data-kind="contour" data-group="building" d="M 898.2 255.8 L 946.1 264.3" stroke-width="2.30"/>
+<path data-order="107" data-kind="contour" data-group="building" d="M 1091.9 330.0 L 1097.8 337.1 L 1098.2 374.9" stroke-width="2.30"/>
+<path data-order="108" data-kind="contour" data-group="building" d="M 1174.9 264.4 L 1137.5 277.9" stroke-width="1.25"/>
+<path data-order="109" data-kind="contour" data-group="building" d="M 991.5 375.5 L 986.8 380.7 L 994.6 386.3 L 1009.6 380.4 L 1004.5 375.6" stroke-width="1.25"/>
+<path data-order="110" data-kind="contour" data-group="building" d="M 1035.2 178.5 L 1025.1 180.3 L 1024.5 193.3 L 1038.8 198.6" stroke-width="2.30"/>
+<path data-order="111" data-kind="contour" data-group="building" d="M 1270.9 417.7 L 1233.4 418.9" stroke-width="2.30"/>
+<path data-order="112" data-kind="contour" data-group="building" d="M 968.9 245.2 L 1003.0 250.8" stroke-width="2.30"/>
+<path data-order="113" data-kind="contour" data-group="building" d="M 918.9 269.3 L 884.8 274.4" stroke-width="2.30"/>
+<path data-order="114" data-kind="contour" data-group="building" d="M 875.6 309.6 L 875.5 287.5 L 882.7 276.9" stroke-width="1.25"/>
+<path data-order="115" data-kind="contour" data-group="building" d="M 1150.2 192.4 L 1150.2 226.9" stroke-width="2.30"/>
+<path data-order="116" data-kind="contour" data-group="building" d="M 911.7 234.0 L 925.7 229.5 L 924.5 217.2" stroke-width="1.25"/>
+<path data-order="117" data-kind="contour" data-group="about" d="M 760.0 55.8 L 815.9 56.0 L 819.6 59.2 L 821.1 197.2 L 818.0 202.7 L 727.3 205.3 L 721.6 202.4 L 719.3 63.6 L 724.5 57.2 L 759.2 56.0" stroke-width="1.25"/>
+<path data-order="118" data-kind="contour" data-group="about" d="M 687.4 25.2 L 686.3 145.0 L 688.8 197.4 L 685.7 229.2 L 695.0 243.7" stroke-width="1.25"/>
+<path data-order="119" data-kind="contour" data-group="about" d="M 857.3 61.7 L 857.9 45.5 L 849.2 22.2 L 820.3 22.0" stroke-width="1.25"/>
+<path data-order="120" data-kind="contour" data-group="about" d="M 718.3 50.6 L 760.8 50.8" stroke-width="1.25"/>
+<path data-order="121" data-kind="contour" data-group="about" d="M 811.2 47.2 L 777.1 50.7" stroke-width="1.25"/>
+<path data-order="122" data-kind="contour" data-group="scene" d="M 420.0 328.5 L 550.8 289.2 L 557.4 291.3 L 556.2 298.0 L 540.4 309.2" stroke-width="2.30"/>
+<path data-order="123" data-kind="contour" data-group="scene" d="M 688.3 347.4 L 566.6 351.3" stroke-width="1.25"/>
+<path data-order="124" data-kind="contour" data-group="scene" d="M 425.0 525.5 L 473.9 500.6 L 477.9 503.6 L 483.4 526.7" stroke-width="2.30"/>
+<path data-order="125" data-kind="contour" data-group="scene" d="M 749.4 387.4 L 768.0 391.4 L 781.4 400.6 L 824.6 408.7" stroke-width="2.30"/>
+<path data-order="126" data-kind="contour" data-group="scene" d="M 378.4 229.7 L 342.6 239.3 L 349.0 241.9 L 378.4 235.6" stroke-width="2.30"/>
+<path data-order="127" data-kind="contour" data-group="scene" d="M 566.5 352.4 L 573.9 362.1 L 567.2 422.2" stroke-width="2.30"/>
+<path data-order="128" data-kind="contour" data-group="scene" d="M 486.2 284.8 L 462.8 277.1 L 423.2 289.7" stroke-width="2.30"/>
+<path data-order="129" data-kind="contour" data-group="scene" d="M 498.7 330.9 L 489.6 353.0 L 453.8 367.3" stroke-width="2.30"/>
+<path data-order="130" data-kind="contour" data-group="scene" d="M 464.9 371.4 L 455.3 422.1" stroke-width="2.30"/>
+<path data-order="131" data-kind="contour" data-group="scene" d="M 720.3 349.6 L 712.6 338.5 L 710.3 308.4 L 704.4 306.7" stroke-width="1.25"/>
+<path data-order="132" data-kind="contour" data-group="scene" d="M 737.0 348.2 L 721.3 331.9 L 720.7 305.4" stroke-width="2.30"/>
+<path data-order="133" data-kind="contour" data-group="scene" d="M 819.0 346.7 L 828.2 348.7 L 831.7 351.4 L 827.8 355.6 L 813.4 354.6 L 817.9 347.6" stroke-width="1.25"/>
+<path data-order="134" data-kind="contour" data-group="scene" d="M 449.8 379.6 L 447.3 418.8" stroke-width="2.30"/>
+<path data-order="135" data-kind="contour" data-group="scene" d="M 480.0 367.5 L 473.4 403.7" stroke-width="2.30"/>
+<path data-order="136" data-kind="contour" data-group="scene" d="M 490.6 554.8 L 503.9 549.4 L 497.5 529.5" stroke-width="1.25"/>
+<path data-order="137" data-kind="contour" data-group="scene" d="M 313.7 227.3 L 348.2 232.3" stroke-width="1.25"/>
+<path data-order="138" data-kind="contour" data-group="scene" d="M 441.3 457.6 L 446.5 423.5" stroke-width="2.30"/>
+<path data-order="139" data-kind="mark" data-group="building" d="M 1002.7 334.0 L 1018.5 335.2" stroke-width="2.30"/>
+<path data-order="140" data-kind="mark" data-group="scene" d="M 503.0 397.6 L 485.7 415.4" stroke-width="2.30"/>
+<path data-order="141" data-kind="mark" data-group="scene" d="M 483.5 389.6 L 483.4 413.6" stroke-width="2.30"/>
+<path data-order="142" data-kind="mark" data-group="making" d="M 800.6 677.0 L 824.6 655.0" stroke-width="2.30"/>
+<path data-order="143" data-kind="mark" data-group="making" d="M 802.4 640.6 L 823.6 643.5" stroke-width="2.30"/>
+<path data-order="144" data-kind="mark" data-group="building" d="M 912.8 153.9 L 912.7 174.6" stroke-width="2.30"/>
+<path data-order="145" data-kind="mark" data-group="building" d="M 923.5 193.2 L 935.9 180.7" stroke-width="2.30"/>
+<path data-order="146" data-kind="mark" data-group="building" d="M 966.0 209.3 L 951.6 210.6" stroke-width="2.30"/>
+<path data-order="147" data-kind="mark" data-group="building" d="M 942.6 184.0 L 939.6 203.2" stroke-width="2.30"/>
+<path data-order="148" data-kind="mark" data-group="making" d="M 976.8 660.7 L 976.9 686.6" stroke-width="2.30"/>
+<path data-order="149" data-kind="mark" data-group="making" d="M 997.5 650.6 L 1015.0 668.1" stroke-width="2.30"/>
+<path data-order="150" data-kind="mark" data-group="building" d="M 1045.9 283.7 L 1045.9 312.7" stroke-width="2.30"/>
+<path data-order="151" data-kind="mark" data-group="building" d="M 1053.1 281.2 L 1077.4 286.4" stroke-width="2.30"/>
+<path data-order="152" data-kind="mark" data-group="building" d="M 912.8 334.1 L 908.4 343.1 L 916.0 346.6" stroke-width="2.30"/>
+<path data-order="153" data-kind="mark" data-group="building" d="M 952.8 313.8 L 938.5 329.4" stroke-width="2.30"/>
+<path data-order="154" data-kind="mark" data-group="building" d="M 1166.7 354.0 L 1142.4 376.8" stroke-width="2.30"/>
+<path data-order="155" data-kind="mark" data-group="building" d="M 1066.7 345.9 L 1091.4 351.1" stroke-width="2.30"/>
+<path data-order="156" data-kind="mark" data-group="building" d="M 1080.6 382.2 L 1070.1 392.5" stroke-width="2.30"/>
+<path data-order="157" data-kind="mark" data-group="writing" d="M 185.3 454.3 L 167.3 435.0" stroke-width="2.30"/>
+<path data-order="158" data-kind="mark" data-group="writing" d="M 156.2 432.4 L 148.9 424.4" stroke-width="2.30"/>
+<path data-order="159" data-kind="mark" data-group="writing" d="M 349.7 403.6 L 333.5 400.3" stroke-width="2.30"/>
+<path data-order="160" data-kind="mark" data-group="writing" d="M 354.3 403.5 L 378.4 402.5" stroke-width="2.30"/>
+<path data-order="161" data-kind="hatch" data-group="building" d="M 947.0 310.3 L 977.3 330.3" stroke-width="2.30"/>
+<path data-order="162" data-kind="hatch" data-group="building" d="M 1197.9 337.4 L 1222.9 347.4" stroke-width="2.30"/>
+<path data-order="163" data-kind="hatch" data-group="building" d="M 1112.3 347.5 L 1164.5 385.7" stroke-width="2.30"/>
+<path data-order="164" data-kind="hatch" data-group="building" d="M 918.4 309.1 L 944.5 319.6" stroke-width="2.30"/>
+<path data-order="165" data-kind="hatch" data-group="building" d="M 1030.3 335.3 L 1055.1 343.7" stroke-width="2.30"/>
+<path data-order="166" data-kind="hatch" data-group="scene" d="M 432.0 477.0 L 455.5 483.4" stroke-width="2.30"/>
+<path data-order="167" data-kind="hatch" data-group="making" d="M 684.3 446.7 L 715.9 453.5" stroke-width="2.30"/>
+<path data-order="168" data-kind="hatch" data-group="making" d="M 681.9 448.4 L 715.8 457.9" stroke-width="2.30"/>
+<path data-order="169" data-kind="hatch" data-group="building" d="M 1074.8 188.2 L 1081.0 205.4" stroke-width="2.30"/>
+<path data-order="170" data-kind="hatch" data-group="making" d="M 674.8 515.1 L 794.3 552.6" stroke-width="2.30"/>
+<path data-order="171" data-kind="hatch" data-group="making" d="M 848.5 399.4 L 903.7 404.7" stroke-width="2.30"/>
+<path data-order="172" data-kind="hatch" data-group="writing" d="M 45.6 368.1 L 96.4 392.6" stroke-width="2.30"/>
+<path data-order="173" data-kind="hatch" data-group="making" d="M 841.1 548.2 L 909.5 556.3" stroke-width="2.30"/>
+<path data-order="174" data-kind="hatch" data-group="making" d="M 509.3 453.5 L 526.8 457.4" stroke-width="2.30"/>
+<path data-order="175" data-kind="hatch" data-group="making" d="M 745.0 428.1 L 764.1 431.2" stroke-width="2.30"/>
+<path data-order="176" data-kind="hatch" data-group="building" d="M 949.5 309.1 L 973.5 318.5" stroke-width="2.30"/>
+<path data-order="177" data-kind="hatch" data-group="scene" d="M 543.0 354.6 L 561.2 358.2" stroke-width="2.30"/>
+<path data-order="178" data-kind="hatch" data-group="building" d="M 953.2 317.2 L 979.7 337.3" stroke-width="2.30"/>
+<path data-order="179" data-kind="hatch" data-group="scene" d="M 543.0 355.4 L 563.2 359.9" stroke-width="2.30"/>
+<path data-order="180" data-kind="hatch" data-group="scene" d="M 477.4 482.6 L 486.5 501.4" stroke-width="2.30"/>
+<path data-order="181" data-kind="hatch" data-group="making" d="M 828.2 560.6 L 871.0 569.1" stroke-width="2.30"/>
+<path data-order="182" data-kind="hatch" data-group="building" d="M 1129.6 290.0 L 1155.7 290.9" stroke-width="2.30"/>
+<path data-order="183" data-kind="hatch" data-group="making" d="M 689.4 445.0 L 716.0 449.1" stroke-width="2.30"/>
+<path data-order="184" data-kind="hatch" data-group="building" d="M 928.3 215.1 L 942.6 228.3" stroke-width="2.30"/>
+<path data-order="185" data-kind="hatch" data-group="building" d="M 1030.3 336.6 L 1055.3 346.2" stroke-width="2.30"/>
+<path data-order="186" data-kind="hatch" data-group="building" d="M 1112.2 349.1 L 1158.2 388.1" stroke-width="2.30"/>
+<path data-order="187" data-kind="hatch" data-group="building" d="M 1130.8 356.7 L 1166.3 373.3" stroke-width="2.30"/>
+<path data-order="188" data-kind="hatch" data-group="building" d="M 921.5 308.6 L 942.3 313.7" stroke-width="2.30"/>
+<path data-order="189" data-kind="hatch" data-group="building" d="M 1115.4 296.1 L 1134.5 299.1" stroke-width="2.30"/>
+<path data-order="190" data-kind="hatch" data-group="building" d="M 1028.8 224.3 L 1043.5 233.7" stroke-width="2.30"/>
+<path data-order="191" data-kind="hatch" data-group="building" d="M 1026.0 221.8 L 1043.7 230.9" stroke-width="2.30"/>
+<path data-order="192" data-kind="hatch" data-group="making" d="M 509.2 451.7 L 528.2 454.7" stroke-width="2.30"/>
+<path data-order="193" data-kind="hatch" data-group="building" d="M 1026.0 221.0 L 1043.5 228.6" stroke-width="2.30"/>
+<path data-order="194" data-kind="hatch" data-group="writing" d="M 45.6 376.5 L 157.3 434.5" stroke-width="2.30"/>
+<path data-order="195" data-kind="hatch" data-group="making" d="M 1059.6 401.4 L 1076.1 407.0" stroke-width="2.30"/>
+</g></svg>

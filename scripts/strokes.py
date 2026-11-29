@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
-from scipy.ndimage import gaussian_filter, label
+from scipy.ndimage import distance_transform_edt, gaussian_filter, label
 from skimage import filters, morphology
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -322,6 +322,15 @@ def trace_room(source, hotspots, width, height, seed=11):
 
     ink = lum < 145
     ink = morphology.remove_small_objects(ink, max_size=20)
+    # Radius of the original ink, in full-resolution pixels, for stroke width.
+    thickness = distance_transform_edt(ink) * scale * 1.7
+
+    def stroke_width(pts, fallback):
+        mid = pts[len(pts) // 2] / scale
+        x = int(np.clip(mid[0], 0, thickness.shape[1] - 1))
+        y = int(np.clip(mid[1], 0, thickness.shape[0] - 1))
+        return float(np.clip(thickness[y, x], 0.55, 2.3)) if thickness[y, x] > 0.4 else fallback
+
     detail = morphology.skeletonize(ink) & ~morphology.dilation(edge, morphology.disk(2))
     shorts = [s for s in skeleton_strokes(detail, scale, 8) if 10 <= path_length(s) < MIN_CONTOUR]
     marks = suggestive_marks(shorts, rng)
@@ -342,12 +351,19 @@ def trace_room(source, hotspots, width, height, seed=11):
         grouped.setdefault(group_of(pts, hotspots), []).append(pts)
     for name in order_names:
         for pts in sorted(grouped.get(name, []), key=path_length, reverse=True):
-            width_px = 1.15 if path_length(pts) < 180 else 1.45
-            strokes.append(("contour", name, width_px, jitter(pts, rng, 0.4)))
+            strokes.append(("contour", name, stroke_width(pts, 1.25), jitter(pts, rng, 0.4)))
     for pts in marks:
-        strokes.append(("mark", group_of(pts, hotspots), 0.8, jitter(pts, rng, 0.25)))
-    for pts in hatches:
-        strokes.append(("hatch", group_of(pts, hotspots), 0.65, jitter(pts, rng, 0.3)))
+        strokes.append(("mark", group_of(pts, hotspots), stroke_width(pts, 0.75), jitter(pts, rng, 0.25)))
+    # Darker hatching last, so the shadow goes down after the outline.
+    def darkness(pts):
+        mid = pts[len(pts) // 2] / scale
+        x = int(np.clip(mid[0], 0, lum.shape[1] - 1))
+        y = int(np.clip(mid[1], 0, lum.shape[0] - 1))
+        return lum[y, x]
+
+    for pts in sorted(hatches, key=darkness, reverse=True):
+        kind = "hatch"
+        strokes.append((kind, group_of(pts, hotspots), stroke_width(pts, 0.65), jitter(pts, rng, 0.3)))
 
     counts = {}
     for kind, _, _, _ in strokes:
