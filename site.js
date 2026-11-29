@@ -37,6 +37,12 @@
       var name = group && group.draw ? group.draw : "making";
       text.style.animationDelay = (labelDelays[name] || 0.4) + "s";
     });
+    svg.querySelectorAll(".shade, .wash, .plate").forEach(function (el) {
+      if (el.closest(".hidden-hints")) return;
+      var group = (el.closest("[data-draw]") || {}).dataset;
+      var name = group && group.draw ? group.draw : "scene";
+      el.style.animationDelay = ((delays[name] || 0) + 0.72) + "s";
+    });
   }
 
   function visibleRoom() {

@@ -20,6 +20,7 @@ class Pen:
     def __init__(self, seed):
         self.rnd = random.Random(seed)
         self.paths = []
+        self.klass = "ink"
 
     def line(self, x1, y1, x2, y2, sw=2.25, amp=1.85, passes=2):
         dist = math.hypot(x2 - x1, y2 - y1) or 1
@@ -39,7 +40,7 @@ class Pen:
                 wobble = amp * 1.15
                 width = max(1.15, sw * 0.7)
             self.paths.append(
-                (self._wobble(x1 + ox, y1 + oy, x2 + ox, y2 + oy, wobble, steps), width)
+                (self._wobble(x1 + ox, y1 + oy, x2 + ox, y2 + oy, wobble, steps), width, self.klass)
             )
 
     def shade(self, x, y, w, h, n=14):
@@ -300,7 +301,7 @@ SHAPES = {
 }
 
 
-def arrow(x1, y1, x2, y2, bend, seed):
+def arrow(x1, y1, x2, y2, bend, seed, fine=False):
     p = Pen(seed)
     dist = math.hypot(x2 - x1, y2 - y1) or 1
     nx, ny = -(y2 - y1) / dist, (x2 - x1) / dist
@@ -314,25 +315,26 @@ def arrow(x1, y1, x2, y2, bend, seed):
             u * u * x1 + 2 * u * t * cx + t * t * x2,
             u * u * y1 + 2 * u * t * cy + t * t * y2,
         ))
-    p.poly(pts, sw=1.7, amp=0.75, passes=2)
+    sw = 1.2 if fine else 1.7
+    amp = 0.4 if fine else 0.75
+    passes = 1 if fine else 2
+    p.poly(pts, sw=sw, amp=amp, passes=passes)
     ang = math.atan2(pts[-1][1] - pts[-3][1], pts[-1][0] - pts[-3][0])
-    ah = 13
-    p.line(x2, y2, x2 - ah * math.cos(ang - 0.5), y2 - ah * math.sin(ang - 0.5), sw=1.7, amp=0.4)
-    p.line(x2, y2, x2 - ah * math.cos(ang + 0.5), y2 - ah * math.sin(ang + 0.5), sw=1.7, amp=0.4)
+    ah = 11 if fine else 13
+    p.line(x2, y2, x2 - ah * math.cos(ang - 0.45), y2 - ah * math.sin(ang - 0.45), sw=sw, amp=0.25, passes=1)
+    p.line(x2, y2, x2 - ah * math.cos(ang + 0.45), y2 - ah * math.sin(ang + 0.45), sw=sw, amp=0.25, passes=1)
     return p.paths
 
 
 def floor_and_cables(kind):
     p = Pen(41 if kind == "wide" else 47)
     if kind == "wide":
-        # One room: a faint wall dropping into a loose floor line.
-        floor_y = 752
-        p.line(36, 48, 30, floor_y + 2, sw=1.2, amp=1.8, passes=1)
-        p.line(44, 90, 38, floor_y - 30, sw=1.0, amp=1.5, passes=1)
-        p.line(28, floor_y, 1448, floor_y - 8, sw=1.45, amp=2.1, passes=2)
-        p.line(26, floor_y - 16, 36, floor_y + 8, sw=1.25, amp=0.7, passes=1)
-        shades = [(520, 736, 140, 32, 20), (640, 738, 340, 34, 28), (1276, 736, 140, 30, 16)]
-        cables = [((720, 728), 170, 2, 9), ((980, 734), 90, 2, 7)]
+        floor_y = 880
+        p.line(46, 28, 40, floor_y, sw=1.05, amp=0.55, passes=1)
+        p.line(40, floor_y, 1570, floor_y - 3, sw=1.15, amp=0.65, passes=1)
+        p.line(38, floor_y - 10, 48, floor_y + 6, sw=1.0, amp=0.4, passes=1)
+        shades = []
+        cables = []
     else:
         # Stacked panels: a short floor under each thing that stands, a wall tick behind the shelf.
         p.line(18, 36, 16, 300, sw=1.15, amp=1.5, passes=1)
@@ -356,73 +358,316 @@ def floor_and_cables(kind):
     return p.paths
 
 
+def oval(p, cx, cy, rx, ry, sw=1.25, amp=0.32):
+    pts = []
+    n = 30
+    for i in range(n + 1):
+        a = (i / n) * math.tau
+        pts.append((cx + math.cos(a) * rx, cy + math.sin(a) * ry))
+    p.poly(pts, sw=sw, amp=amp, passes=1)
+
+
+def quad(p, pts, sw=1.25, amp=0.32):
+    p.poly(list(pts) + [pts[0]], sw=sw, amp=amp, passes=1)
+
+
+def wash(p, pts):
+    d = "M {:.1f} {:.1f}".format(*pts[0])
+    for x, y in pts[1:]:
+        d += " L {:.1f} {:.1f}".format(x, y)
+    d += " Z"
+    p.paths.append((d, 0.4, "wash"))
+
+
+def graphite(p, x, y, w, h, gap=4.5, tilt=6):
+    saved = p.klass
+    p.klass = "shade"
+    yy = 0.0
+    while yy < h:
+        p.line(x, y + yy, x + w, y + yy + tilt, sw=0.65, amp=0.12, passes=1)
+        yy += gap
+    p.klass = saved
+
+
+def vase(p, x, y, h, w):
+    oval(p, x, y + 7, w * 0.52, w * 0.16, sw=1.15)
+    p.poly(
+        [
+            (x - w * 0.42, y + 9),
+            (x - w * 0.72, y + h * 0.48),
+            (x - w * 0.38, y + h),
+            (x + w * 0.38, y + h),
+            (x + w * 0.72, y + h * 0.48),
+            (x + w * 0.42, y + 9),
+        ],
+        sw=1.2,
+        amp=0.28,
+        passes=1,
+    )
+    p.line(x - w * 0.32, y + h + 1, x + w * 0.32, y + h + 2, sw=1.15, amp=0.25, passes=1)
+    saved = p.klass
+    p.klass = "shade"
+    for i in range(7):
+        yy = y + 16 + i * (h / 8)
+        p.line(x + 2, yy, x + w * 0.42, yy + 3, sw=0.6, amp=0.12, passes=1)
+    p.klass = saved
+
+
+def camera_fine(p, x, y):
+    quad(p, [(x, y + 16), (x + 78, y + 12), (x + 82, y + 48), (x + 2, y + 52)], sw=1.25)
+    p.poly([(x + 18, y + 16), (x + 22, y + 2), (x + 48, y + 1), (x + 52, y + 15)], sw=1.15, amp=0.25, passes=1)
+    oval(p, x + 40, y + 34, 14, 12, sw=1.3)
+    oval(p, x + 40, y + 34, 7, 6, sw=1.05)
+    oval(p, x + 40, y + 34, 2.4, 2.2, sw=0.9)
+    graphite(p, x + 48, y + 20, 28, 26, gap=4, tilt=2)
+
+
+def dress_sketch(p, x, y, s=1):
+    p.poly(
+        [
+            (x, y),
+            (x - 7 * s, y + 8 * s),
+            (x - 16 * s, y + 16 * s),
+            (x - 12 * s, y + 46 * s),
+            (x + 12 * s, y + 46 * s),
+            (x + 16 * s, y + 16 * s),
+            (x + 7 * s, y + 8 * s),
+            (x, y),
+        ],
+        sw=0.85,
+        amp=0.2,
+        passes=1,
+    )
+
+
+def jewel_sketch(p, x, y, s=1):
+    oval(p, x, y, 12 * s, 7 * s, sw=0.85, amp=0.2)
+    p.line(x, y + 6 * s, x, y + 16 * s, sw=0.8, amp=0.2, passes=1)
+    oval(p, x, y + 22 * s, 5 * s, 7 * s, sw=0.85, amp=0.2)
+
+
+def making_world():
+    p = Pen(81)
+    oval(p, 290, 730, 220, 74, sw=1.45, amp=0.28)
+    oval(p, 290, 744, 220, 74, sw=1.1, amp=0.28)
+    p.poly([(268, 792), (312, 792), (330, 868), (250, 868), (268, 792)], sw=1.3, amp=0.3, passes=1)
+    oval(p, 290, 872, 86, 16, sw=1.25, amp=0.28)
+    graphite(p, 120, 760, 340, 48, gap=6, tilt=4)
+    # decks
+    quad(p, [(145, 668), (430, 654), (448, 716), (132, 728)], sw=1.3)
+    oval(p, 215, 692, 36, 15, sw=1.25)
+    oval(p, 215, 692, 10, 4.5, sw=1.0)
+    oval(p, 355, 686, 36, 15, sw=1.25)
+    oval(p, 355, 686, 10, 4.5, sw=1.0)
+    for kx in (262, 282, 302):
+        oval(p, kx, 698, 5, 3, sw=0.95)
+    p.line(190, 676, 236, 688, sw=1.0, amp=0.25, passes=1)
+    p.line(330, 670, 376, 682, sw=1.0, amp=0.25, passes=1)
+    vase(p, 430, 648, 92, 32)
+    vase(p, 188, 690, 58, 24)
+    quad(p, [(155, 752), (245, 742), (252, 818), (148, 826)], sw=1.05)
+    dress_sketch(p, 198, 756, 0.95)
+    quad(p, [(255, 768), (345, 760), (350, 828), (248, 836)], sw=1.05)
+    jewel_sketch(p, 298, 784, 0.9)
+    camera_fine(p, 360, 755)
+    return p.paths
+
+
+def sheet(p, pts, lines=4):
+    quad(p, pts, sw=1.0, amp=0.25)
+    x1, y1 = pts[0]
+    x2, y2 = pts[1]
+    for i in range(lines):
+        t = 0.28 + i * 0.14
+        p.line(
+            x1 + (pts[3][0] - x1) * t,
+            y1 + (pts[3][1] - y1) * t,
+            x2 + (pts[2][0] - x2) * t,
+            y2 + (pts[2][1] - y2) * t,
+            sw=0.7,
+            amp=0.15,
+            passes=1,
+        )
+
+
+def writing_world():
+    p = Pen(82)
+    top = [(700, 690), (1140, 655), (1185, 790), (675, 825)]
+    quad(p, top, sw=1.45, amp=0.3)
+    p.line(718, 820, 700, 878, sw=1.4, amp=0.35, passes=1)
+    p.line(740, 818, 726, 876, sw=1.15, amp=0.3, passes=1)
+    p.line(1155, 788, 1172, 876, sw=1.4, amp=0.35, passes=1)
+    p.line(1132, 786, 1148, 874, sw=1.15, amp=0.3, passes=1)
+    graphite(p, 730, 800, 400, 22, gap=5, tilt=3)
+    sheet(p, [(740, 700), (900, 688), (915, 760), (735, 772)], 4)
+    sheet(p, [(880, 710), (1040, 698), (1055, 778), (870, 790)], 5)
+    sheet(p, [(760, 748), (940, 738), (950, 802), (750, 810)], 3)
+    # chair sits left of this desk, seat opening toward the papers
+    chair_fine(p, 545, 762)
+    return p.paths
+
+
+def chair_fine(p, x, y):
+    p.line(x + 4, y - 150, x - 4, y + 118, sw=1.7, amp=0.35, passes=1)
+    p.line(x + 18, y - 144, x + 12, y + 112, sw=1.4, amp=0.3, passes=1)
+    p.line(x + 36, y - 128, x + 32, y + 108, sw=1.25, amp=0.3, passes=1)
+    p.line(x + 2, y - 148, x + 40, y - 122, sw=1.55, amp=0.3, passes=1)
+    p.line(x + 16, y - 132, x + 22, y - 8, sw=1.15, amp=0.25, passes=1)
+    p.line(x, y + 4, x + 96, y + 18, sw=1.65, amp=0.3, passes=1)
+    p.line(x + 30, y - 4, x + 112, y + 8, sw=1.35, amp=0.28, passes=1)
+    p.line(x + 96, y + 18, x + 112, y + 8, sw=1.2, amp=0.25, passes=1)
+    p.line(x + 4, y + 14, x + 94, y + 28, sw=1.35, amp=0.28, passes=1)
+    p.line(x + 90, y + 18, x + 98, y + 120, sw=1.65, amp=0.32, passes=1)
+    p.line(x + 106, y + 12, x + 116, y + 116, sw=1.4, amp=0.3, passes=1)
+    p.line(x + 8, y + 62, x + 92, y + 72, sw=1.15, amp=0.25, passes=1)
+    graphite(p, x + 8, y + 20, 70, 36, gap=5, tilt=3)
+
+
+def building_world():
+    p = Pen(83)
+    quad(p, [(1160, 720), (1560, 705), (1585, 820), (1145, 838)], sw=1.45, amp=0.28)
+    p.line(1175, 830, 1162, 878, sw=1.35, amp=0.3, passes=1)
+    p.line(1194, 828, 1184, 876, sw=1.15, amp=0.28, passes=1)
+    p.line(1548, 812, 1564, 876, sw=1.35, amp=0.3, passes=1)
+    p.line(1528, 810, 1542, 874, sw=1.15, amp=0.28, passes=1)
+    def monitor(x, y, w, h):
+        quad(p, [(x, y), (x + w, y + 4), (x + w + 4, y + h), (x - 2, y + h - 4)], sw=1.3)
+        inset = [(x + 7, y + 8), (x + w - 8, y + 11), (x + w - 5, y + h - 10), (x + 6, y + h - 12)]
+        wash(p, inset)
+        quad(p, inset, sw=0.9, amp=0.2)
+        p.line(x + w * 0.45, y + h, x + w * 0.48, y + h + 28, sw=1.15, amp=0.25, passes=1)
+        p.line(x + w * 0.3, y + h + 28, x + w * 0.7, y + h + 30, sw=1.1, amp=0.25, passes=1)
+        graphite(p, x + w * 0.72, y + 10, w * 0.22, h - 18, gap=4, tilt=2)
+    monitor(1188, 520, 130, 150)
+    monitor(1330, 490, 155, 175)
+    monitor(1495, 545, 78, 140)
+    # keyboard
+    quad(p, [(1288, 760), (1488, 752), (1496, 778), (1284, 786)], sw=1.1)
+    saved = p.klass
+    x = 1300
+    while x < 1475:
+        p.line(x, 764, x + 6, 763, sw=0.7, amp=0.1, passes=1)
+        x += 11
+    # cables
+    p.klass = "ink"
+    p.curve([(1360, 690), (1340, 740), (1300, 800), (1280, 860)], sw=1.0, amp=0.35, passes=1)
+    p.curve([(1460, 700), (1500, 760), (1520, 830), (1505, 870)], sw=1.0, amp=0.35, passes=1)
+    p.klass = saved
+    return p.paths
+
+
+def pin_world():
+    p = Pen(84)
+    quad(p, [(690, 64), (980, 52), (992, 230), (678, 242)], sw=1.35, amp=0.3)
+    quad(p, [(706, 80), (966, 70), (976, 214), (694, 224)], sw=1.0, amp=0.25)
+    graphite(p, 720, 90, 230, 120, gap=7, tilt=4)
+    def note(pts):
+        quad(p, pts, sw=1.0, amp=0.22)
+        for i in range(3):
+            t = 0.35 + i * 0.16
+            p.line(
+                pts[0][0] + (pts[3][0] - pts[0][0]) * t,
+                pts[0][1] + (pts[3][1] - pts[0][1]) * t,
+                pts[1][0] + (pts[2][0] - pts[1][0]) * t,
+                pts[1][1] + (pts[2][1] - pts[1][1]) * t,
+                sw=0.65,
+                amp=0.12,
+                passes=1,
+            )
+        oval(p, (pts[0][0] + pts[1][0]) / 2, pts[0][1] + 4, 3.2, 3.2, sw=0.9)
+    note([(730, 96), (820, 88), (828, 150), (724, 158)])
+    note([(840, 86), (930, 92), (922, 148), (832, 142)])
+    note([(760, 160), (900, 154), (908, 210), (754, 216)])
+    p.curve([(770, 100), (860, 120), (900, 96)], sw=0.8, amp=0.25, passes=1)
+    return p.paths
+
+
+def frame_world():
+    p = Pen(85)
+    outer = [(1288, 58), (1528, 48), (1542, 400), (1272, 414)]
+    inner = [(1312, 86), (1504, 78), (1514, 372), (1296, 384)]
+    quad(p, outer, sw=1.55, amp=0.28)
+    quad(p, inner, sw=1.15, amp=0.25)
+    graphite(p, 1296, 70, 28, 320, gap=5, tilt=2)
+    graphite(p, 1508, 64, 26, 320, gap=5, tilt=-2)
+    return p.paths
+
+
+SHAPES.update(
+    {
+        "making_world": making_world,
+        "writing_world": writing_world,
+        "building_world": building_world,
+        "pin_world": pin_world,
+        "frame_world": frame_world,
+    }
+)
+
+
 # name, x, y, scale, rotate
 WIDE = {
-    "view": (1460, 820),
+    "view": (1600, 960),
     "objects": [
         {
             "id": "making",
             "href": "making/",
             "label": "Making",
             "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
-            "label_at": (64, 700),
-            "label_rot": -6,
-            "underline": 190,
-            "hit": (40, 250, 480, 490),
-            "parts": [("shelf", 72, 500, 1.8, -0.6), ("camera", 112, 385, 1.8, -1.2), ("pot", 292, 387, 1.8, 2)],
-            "arrow": (175, 668, 190, 575, 22, 101),
+            "label_at": (48, 520),
+            "label_rot": -4,
+            "underline": 180,
+            "hit": (40, 470, 520, 430),
+            "parts": [("making_world", 0, 0, 1, 0)],
+            "arrow": (160, 500, 200, 640, 18, 101, True),
         },
         {
             "id": "writing",
             "href": "writing/",
             "label": "Writing",
             "aria": "Writing. Essays.",
-            "label_at": (500, 378),
-            "label_rot": 3,
-            "underline": 186,
-            "hit": (480, 340, 280, 430),
-            "parts": [("chair", 548, 630, 1, 0)],
-            "arrow": (640, 412, 590, 520, 16, 102),
+            "label_at": (760, 500),
+            "label_rot": -2,
+            "underline": 180,
+            "hit": (500, 460, 720, 440),
+            "parts": [("writing_world", 0, 0, 1, 0)],
+            "arrow": (820, 540, 880, 660, 16, 102, True),
         },
         {
             "id": "building",
             "href": "building/",
             "label": "Building",
             "aria": "Building. Projects, code, and startups.",
-            "label_at": (820, 392),
-            "label_rot": -3,
-            "underline": 210,
-            "hit": (680, 300, 460, 500),
-            "parts": [
-                ("desk", 700, 612, 1, -0.4),
-                ("laptop", 740, 594, 1, -1),
-                ("player", 900, 504, 1, 1.5),
-            ],
-            "arrow": (900, 428, 930, 478, 16, 103),
+            "label_at": (1040, 430),
+            "label_rot": -2,
+            "underline": 200,
+            "hit": (1080, 400, 520, 500),
+            "parts": [("building_world", 0, 0, 1, 0)],
+            "arrow": (1120, 470, 1175, 530, 14, 103, True),
         },
         {
             "id": "now",
             "href": "now/",
             "label": "Now",
             "aria": "Now. What's happening right now.",
-            "label_at": (1020, 150),
-            "label_rot": 4,
-            "underline": 96,
-            "hit": (700, 50, 460, 240),
-            "parts": [("pin", 720, 78, 1, -0.7)],
-            "arrow": (1010, 178, 962, 148, -14, 104),
+            "label_at": (1020, 120),
+            "label_rot": 3,
+            "underline": 90,
+            "hit": (660, 40, 460, 230),
+            "parts": [("pin_world", 0, 0, 1, 0)],
+            "arrow": (1010, 150, 990, 140, -10, 104, True),
         },
         {
             "id": "about",
             "href": "about/",
             "label": "About",
-            "aria": "About. A short bio, with a CV inside.",
-            "label_at": (1048, 400),
-            "label_rot": -5,
-            "underline": 150,
-            "hit": (1020, 90, 420, 680),
-            "parts": [("door", 1268, 176, 1, 0.3)],
-            "arrow": (1160, 428, 1236, 468, 14, 105),
+            "aria": "About. A framed painting, opening the bio and CV.",
+            "label_at": (1100, 200),
+            "label_rot": -3,
+            "underline": 140,
+            "hit": (1080, 40, 500, 400),
+            "parts": [("frame_world", 0, 0, 1, 0)],
+            "image": {"href": "assets/about/painting.webp", "x": 1318, "y": 92, "w": 186, "h": 274},
+            "arrow": (1180, 230, 1268, 220, 12, 105, True),
         },
     ],
 }
@@ -500,12 +745,16 @@ STACK = {
 
 def paths_xml(paths):
     buckets = {}
-    for d, sw in paths:
-        key = round(sw * 2) / 2
+    for item in paths:
+        if len(item) == 3:
+            d, sw, cls = item
+        else:
+            d, sw, cls = item[0], item[1], "ink"
+        key = (round(float(sw) * 2) / 2, cls)
         buckets.setdefault(key, []).append(d)
     return "".join(
-        f'<path class="ink" d="{" ".join(ds)}" stroke-width="{sw:.2f}"/>'
-        for sw, ds in buckets.items()
+        f'<path class="{cls}" d="{" ".join(ds)}" stroke-width="{sw:.2f}"/>'
+        for (sw, cls), ds in buckets.items()
     )
 
 
@@ -516,8 +765,13 @@ def group_for(name, x, y, scale, rot):
 
 def object_xml(obj):
     art = "".join(group_for(*part) for part in obj["parts"])
-    ax1, ay1, ax2, ay2, bend, seed = obj["arrow"]
-    arrows = paths_xml(arrow(ax1, ay1, ax2, ay2, bend, seed))
+    im = obj.get("image")
+    if im:
+        art += (
+            f'<image class="plate" href="{im["href"]}" x="{im["x"]}" y="{im["y"]}" '
+            f'width="{im["w"]}" height="{im["h"]}" preserveAspectRatio="xMidYMid slice"/>'
+        )
+    arrows = paths_xml(arrow(*obj["arrow"]))
     lx, ly = obj["label_at"]
     ul = obj["underline"]
     hx, hy, hw, hh = obj["hit"]

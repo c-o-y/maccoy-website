@@ -188,7 +188,7 @@ p {
 }
 
 .room-wide {
-  width: min(calc(100vw - 4.2rem), calc((100dvh - 1rem) * 1460 / 820));
+  width: min(calc(100vw - 4.2rem), calc((100dvh - 1rem) * 1600 / 960));
   height: auto;
   margin: 0;
 }
@@ -204,6 +204,23 @@ p {
   stroke: var(--ink);
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.shade {
+  fill: none;
+  stroke: #4a4d58;
+  stroke-linecap: round;
+  opacity: 0.72;
+}
+
+.wash {
+  fill: #d4d6da;
+  stroke: none;
+  opacity: 0.92;
+}
+
+.plate {
+  opacity: 1;
 }
 
 .hidden-hints {
@@ -255,9 +272,12 @@ p {
   transform-origin: center;
 }
 
-.room.is-drawing .label {
+.room.is-drawing .label,
+.room.is-drawing .shade,
+.room.is-drawing .wash,
+.room.is-drawing .plate {
   opacity: 0;
-  animation: ink-in 0.45s ease forwards;
+  animation: ink-in 0.5s ease forwards;
 }
 
 @keyframes draw {

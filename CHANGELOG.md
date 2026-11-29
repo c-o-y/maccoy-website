@@ -5,3 +5,4 @@
 - v2: Rougher centred room drawing, handwritten room text, sketch audio player. Not published.
 - v3: One room with a floor and wall corner, a larger shelf, lighter gallery frames. Not published.
 - v4: Wall brackets on the shelf, clearer labels, a sturdier chair turned toward the desk. Not published.
+- v5: Finer pencil room: making table, paper-covered desk, monitor desk, framed painting. Not published.
