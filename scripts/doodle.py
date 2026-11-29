@@ -121,10 +121,11 @@ def shelf():
     p.line(224, -9, 218, 8, sw=1.7, amp=0.7, passes=1)
     p.line(18, 2, 170, -3, sw=1.15, amp=1.0, passes=1)
     p.line(40, 8, 120, 5, sw=1.05, amp=0.8, passes=1)
-    for bx in (38, 168):
-        p.poly([(bx, 12), (bx - 16, 52), (bx + 24, 54), (bx + 12, 10)], sw=2.0, amp=1.25)
-        p.line(bx - 10, 30, bx + 16, 32, sw=1.45, amp=0.9)
-        p.line(bx - 2, 18, bx + 4, 44, sw=1.25, amp=0.75, passes=1)
+    # Small wall brackets: a plate on the wall and a short diagonal, not legs.
+    for bx in (46, 168):
+        p.line(bx, -6, bx + 2, 26, sw=1.9, amp=0.85)
+        p.line(bx + 1, 24, bx + 34, 8, sw=1.75, amp=0.8)
+        p.line(bx + 4, 10, bx + 32, 7, sw=1.3, amp=0.55, passes=1)
     return p.paths
 
 
@@ -156,20 +157,26 @@ def pot():
 
 
 def chair():
+    """Three-quarter view, seat opening toward the right (the desk)."""
     p = Pen(11)
-    p.line(12, -90, 4, 114, sw=2.4, amp=1.6)
-    p.line(22, -82, 16, 106, sw=1.8, amp=1.35)
-    p.line(8, -88, 46, -62, sw=2.25, amp=1.3)
-    p.line(16, -74, 42, -54, sw=1.6, amp=1.05)
-    p.line(26, -72, 24, -6, sw=1.65, amp=1.05)
-    p.line(33, -64, 31, -2, sw=1.3, amp=0.85, passes=1)
-    p.line(12, 4, 90, 16, sw=2.45, amp=1.4)
-    p.line(14, 14, 84, 26, sw=1.95, amp=1.2)
-    p.line(18, 24, 76, 34, sw=1.4, amp=0.95, passes=1)
-    p.line(78, 18, 88, 116, sw=2.3, amp=1.45)
-    p.line(88, 22, 98, 112, sw=1.7, amp=1.25)
-    p.line(14, 58, 82, 66, sw=1.6, amp=1.0)
-    p.line(10, 100, 90, 108, sw=1.45, amp=0.95, passes=1)
+    # Back posts. The right-hand one is farther, so the chair faces the desk.
+    p.line(6, -98, -2, 118, sw=2.7, amp=1.45)
+    p.line(20, -92, 14, 112, sw=2.2, amp=1.3)
+    p.line(40, -78, 36, 108, sw=1.85, amp=1.15)
+    p.line(4, -96, 44, -70, sw=2.5, amp=1.15)
+    p.line(14, -82, 40, -60, sw=1.75, amp=0.95)
+    p.line(18, -80, 16, 2, sw=1.8, amp=0.95)
+    p.line(30, -72, 28, 6, sw=1.5, amp=0.8)
+    # Seat plane, front edge toward the desk.
+    p.line(2, 8, 102, 22, sw=2.65, amp=1.25)
+    p.line(34, 0, 116, 12, sw=2.15, amp=1.1)
+    p.line(102, 22, 116, 12, sw=1.9, amp=0.7)
+    p.line(6, 18, 98, 32, sw=2.15, amp=1.05)
+    # Front legs, the pair nearer the desk.
+    p.line(92, 22, 100, 122, sw=2.6, amp=1.35)
+    p.line(108, 16, 118, 118, sw=2.2, amp=1.2)
+    p.line(10, 64, 96, 76, sw=1.75, amp=0.9)
+    p.line(4, 104, 102, 114, sw=1.65, amp=0.85)
     return p.paths
 
 
@@ -329,10 +336,10 @@ def floor_and_cables(kind):
     else:
         # Stacked panels: a short floor under each thing that stands, a wall tick behind the shelf.
         p.line(18, 36, 16, 300, sw=1.15, amp=1.5, passes=1)
-        p.line(14, 668, 340, 674, sw=1.35, amp=1.7, passes=2)
+        p.line(14, 758, 340, 764, sw=1.35, amp=1.7, passes=2)
         p.line(20, 1164, 400, 1172, sw=1.35, amp=1.7, passes=2)
-        p.line(120, 2044, 280, 2050, sw=1.35, amp=1.6, passes=2)
-        shades = [(150, 666, 140, 28, 14), (30, 1160, 260, 32, 18), (150, 2038, 110, 26, 10)]
+        p.line(120, 2072, 280, 2078, sw=1.35, amp=1.6, passes=2)
+        shades = [(150, 754, 140, 28, 14), (30, 1160, 260, 32, 18), (150, 2066, 110, 26, 10)]
         cables = [((48, 1190), 150, 2, 8)]
     for x, y, w, h, n in shades:
         p.shade(x, y, w, h, n)
@@ -358,64 +365,64 @@ WIDE = {
             "href": "making/",
             "label": "Making",
             "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
-            "label_at": (70, 680),
-            "label_rot": -7,
+            "label_at": (64, 700),
+            "label_rot": -6,
             "underline": 190,
-            "hit": (40, 250, 460, 460),
+            "hit": (40, 250, 480, 490),
             "parts": [("shelf", 72, 500, 1.8, -0.6), ("camera", 112, 385, 1.8, -1.2), ("pot", 292, 387, 1.8, 2)],
-            "arrow": (175, 650, 200, 540, 30, 101),
+            "arrow": (175, 668, 190, 575, 22, 101),
         },
         {
             "id": "writing",
             "href": "writing/",
             "label": "Writing",
             "aria": "Writing. Essays.",
-            "label_at": (500, 400),
-            "label_rot": 4,
+            "label_at": (500, 378),
+            "label_rot": 3,
             "underline": 186,
-            "hit": (490, 360, 250, 410),
-            "parts": [("chair", 560, 636, 1, 1)],
-            "arrow": (640, 430, 590, 560, 18, 102),
+            "hit": (480, 340, 280, 430),
+            "parts": [("chair", 548, 630, 1, 0)],
+            "arrow": (640, 412, 590, 520, 16, 102),
         },
         {
             "id": "building",
             "href": "building/",
             "label": "Building",
             "aria": "Building. Projects, code, and startups.",
-            "label_at": (790, 430),
+            "label_at": (820, 392),
             "label_rot": -3,
             "underline": 210,
-            "hit": (640, 300, 460, 500),
+            "hit": (680, 300, 460, 500),
             "parts": [
                 ("desk", 700, 612, 1, -0.4),
                 ("laptop", 740, 594, 1, -1),
                 ("player", 900, 504, 1, 1.5),
             ],
-            "arrow": (900, 455, 940, 530, 22, 103),
+            "arrow": (900, 428, 930, 478, 16, 103),
         },
         {
             "id": "now",
             "href": "now/",
             "label": "Now",
             "aria": "Now. What's happening right now.",
-            "label_at": (980, 168),
-            "label_rot": 5,
+            "label_at": (1020, 150),
+            "label_rot": 4,
             "underline": 96,
-            "hit": (700, 60, 420, 230),
+            "hit": (700, 50, 460, 240),
             "parts": [("pin", 720, 78, 1, -0.7)],
-            "arrow": (990, 198, 910, 160, -18, 104),
+            "arrow": (1010, 178, 962, 148, -14, 104),
         },
         {
             "id": "about",
             "href": "about/",
             "label": "About",
             "aria": "About. A short bio, with a CV inside.",
-            "label_at": (1088, 392),
-            "label_rot": -6,
+            "label_at": (1048, 400),
+            "label_rot": -5,
             "underline": 150,
-            "hit": (1060, 90, 380, 620),
+            "hit": (1020, 90, 420, 680),
             "parts": [("door", 1268, 176, 1, 0.3)],
-            "arrow": (1188, 430, 1368, 490, 18, 105),
+            "arrow": (1160, 428, 1236, 468, 14, 105),
         },
     ],
 }
@@ -428,64 +435,64 @@ STACK = {
             "href": "making/",
             "label": "Making",
             "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
-            "label_at": (36, 312),
-            "label_rot": -6,
+            "label_at": (36, 360),
+            "label_rot": -5,
             "underline": 168,
-            "hit": (12, 36, 430, 310),
-            "parts": [("shelf", 36, 210, 1.55, -0.6), ("camera", 68, 111, 1.55, -1.2), ("pot", 220, 112, 1.55, 2)],
-            "arrow": (140, 292, 155, 230, 18, 201),
+            "hit": (12, 30, 430, 370),
+            "parts": [("shelf", 36, 188, 1.55, -0.6), ("camera", 68, 89, 1.55, -1.2), ("pot", 220, 90, 1.55, 2)],
+            "arrow": (150, 338, 160, 268, 16, 201),
         },
         {
             "id": "writing",
             "href": "writing/",
             "label": "Writing",
             "aria": "Writing. Essays.",
-            "label_at": (36, 420),
-            "label_rot": 4,
+            "label_at": (36, 500),
+            "label_rot": 3,
             "underline": 180,
-            "hit": (12, 390, 430, 340),
-            "parts": [("chair", 150, 560, 1.0, 0.6)],
-            "arrow": (160, 448, 190, 520, 14, 202),
+            "hit": (12, 460, 430, 360),
+            "parts": [("chair", 150, 640, 1.0, 0)],
+            "arrow": (170, 528, 180, 575, 12, 202),
         },
         {
             "id": "building",
             "href": "building/",
             "label": "Building",
             "aria": "Building. Projects, code, and startups.",
-            "label_at": (28, 820),
+            "label_at": (28, 880),
             "label_rot": -3,
             "underline": 200,
-            "hit": (8, 760, 440, 420),
+            "hit": (8, 820, 440, 400),
             "parts": [
                 ("desk", 28, 1040, 0.95, -0.4),
                 ("laptop", 58, 1022, 0.82, -0.6),
                 ("player", 248, 958, 0.82, 1.2),
             ],
-            "arrow": (230, 850, 300, 980, 26, 203),
+            "arrow": (200, 910, 260, 960, 16, 203),
         },
         {
             "id": "now",
             "href": "now/",
             "label": "Now",
             "aria": "Now. What's happening right now.",
-            "label_at": (28, 1288),
-            "label_rot": 4,
+            "label_at": (28, 1248),
+            "label_rot": 3,
             "underline": 90,
-            "hit": (12, 1220, 430, 300),
-            "parts": [("pin", 80, 1360, 1.05, -0.5)],
-            "arrow": (100, 1310, 170, 1400, 18, 204),
+            "hit": (12, 1200, 430, 340),
+            "parts": [("pin", 80, 1388, 1.05, -0.5)],
+            "arrow": (110, 1280, 150, 1355, 14, 204),
         },
         {
             "id": "about",
             "href": "about/",
             "label": "About",
             "aria": "About. A short bio, with a CV inside.",
-            "label_at": (28, 1660),
-            "label_rot": -5,
+            "label_at": (28, 1620),
+            "label_rot": -4,
             "underline": 140,
-            "hit": (8, 1600, 440, 460),
-            "parts": [("door", 160, 1760, 0.5, 0.3)],
-            "arrow": (155, 1688, 230, 1860, 18, 205),
+            "hit": (8, 1560, 440, 500),
+            "parts": [("door", 160, 1788, 0.5, 0.3)],
+            "arrow": (150, 1655, 200, 1748, 12, 205),
         },
     ],
 }
