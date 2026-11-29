@@ -8,6 +8,14 @@
   src: url("fonts/caveat-latin.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: "Patrick Hand";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/patrick-hand-latin.woff2") format("woff2");
+}
+
 :root {
   --ink: #16181f;
   --paper: #f3efe4;
@@ -47,7 +55,7 @@ body {
       var(--rule) calc(var(--line) - 1px),
       var(--rule) var(--line)
     );
-  font-family: "Liberation Serif", Georgia, serif;
+  font-family: "Patrick Hand", "Caveat", cursive;
   line-height: var(--line);
 }
 
@@ -84,8 +92,13 @@ button:focus-visible {
 }
 
 .home {
-  width: min(76rem, 100%);
-  padding: 0.75rem 0.75rem 2.5rem 2.6rem;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.7rem 0.4rem 2.5rem;
 }
 
 h1,
@@ -175,8 +188,9 @@ p {
 }
 
 .room-wide {
-  width: min(1100px, 100%);
-  margin: 0 auto;
+  width: min(calc(100vw - 4.2rem), calc((100dvh - 1rem) * 1460 / 820));
+  height: auto;
+  margin: 0;
 }
 
 .room-stack {
@@ -358,9 +372,108 @@ p {
   display: block;
 }
 
-audio {
-  width: min(100%, 24rem);
-  margin: 0.15rem 0;
+.player {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 26rem;
+  margin: 0.15rem 0 0.25rem;
+  position: relative;
+}
+
+.play {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.play svg {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+
+.play path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.play .icon-pause {
+  display: none;
+}
+
+.play.is-playing .icon-play {
+  display: none;
+}
+
+.play.is-playing .icon-pause {
+  display: block;
+}
+
+.seek {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.seek::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--ink);
+}
+
+.seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.seek::-moz-range-track {
+  height: 2px;
+  background: var(--ink);
+  border: 0;
+}
+
+.seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.time {
+  min-width: 5.6rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  text-align: right;
+}
+
+.native-audio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
 }
 
 .note,
@@ -400,7 +513,7 @@ audio {
 .cap .mat,
 .role,
 .meta {
-  font-family: "Liberation Serif", Georgia, serif;
+  font-family: "Patrick Hand", "Caveat", cursive;
   font-size: 1rem;
   line-height: var(--line);
 }
@@ -492,7 +605,7 @@ dialog button {
 .cap-alt {
   display: block;
   color: var(--muted);
-  font-family: "Liberation Serif", Georgia, serif;
+  font-family: "Patrick Hand", "Caveat", cursive;
   font-size: 1rem;
 }
 
@@ -520,6 +633,8 @@ dialog button {
   }
 
   .home {
+    min-height: 0;
+    display: block;
     padding: 0.35rem 0.4rem 2rem 1.35rem;
   }
 
@@ -545,6 +660,11 @@ dialog button {
 
   .cover {
     max-width: 10rem;
+  }
+
+  .time {
+    min-width: 4.8rem;
+    font-size: 1.05rem;
   }
 }
 

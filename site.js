@@ -75,6 +75,60 @@
     window.setTimeout(go, 700);
   });
 
+  function fmt(seconds) {
+    if (!isFinite(seconds) || seconds < 0) seconds = 0;
+    var whole = Math.floor(seconds);
+    var m = Math.floor(whole / 60);
+    var s = whole % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  document.querySelectorAll(".player").forEach(function (root) {
+    var audio = root.querySelector("audio");
+    var btn = root.querySelector(".play");
+    var seek = root.querySelector(".seek");
+    var time = root.querySelector(".time");
+    if (!audio || !btn || !seek) return;
+    var dragging = false;
+
+    function duration() {
+      return isFinite(audio.duration) ? audio.duration : 0;
+    }
+
+    function paint() {
+      var d = duration();
+      var c = audio.currentTime || 0;
+      if (!dragging && d) seek.value = String(Math.round((c / d) * 1000));
+      if (time) time.textContent = fmt(c) + " / " + fmt(d);
+      seek.setAttribute("aria-valuenow", seek.value);
+      seek.setAttribute("aria-valuetext", fmt(c) + " of " + fmt(d));
+      var playing = !audio.paused && !audio.ended;
+      btn.classList.toggle("is-playing", playing);
+      btn.setAttribute("aria-label", playing ? "Pause" : "Play");
+    }
+
+    btn.addEventListener("click", function () {
+      if (audio.paused || audio.ended) {
+        var pending = audio.play();
+        if (pending && pending.catch) pending.catch(function () {});
+      } else {
+        audio.pause();
+      }
+    });
+    seek.addEventListener("pointerdown", function () { dragging = true; });
+    window.addEventListener("pointerup", function () { dragging = false; });
+    seek.addEventListener("input", function () {
+      var d = duration();
+      if (!d) return;
+      audio.currentTime = (Number(seek.value) / 1000) * d;
+      paint();
+    });
+    ["timeupdate", "loadedmetadata", "durationchange", "play", "pause", "ended"].forEach(function (name) {
+      audio.addEventListener(name, paint);
+    });
+    paint();
+  });
+
   var pieces = Array.prototype.slice.call(document.querySelectorAll("[data-piece]"));
   var dialog = document.querySelector(".lightbox");
   if (!pieces.length || !dialog) return;

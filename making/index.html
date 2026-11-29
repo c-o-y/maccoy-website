@@ -27,9 +27,22 @@
           </div>
           <div>
             <h3>Untitled</h3>
-            <audio controls preload="metadata" src="../assets/audio/placeholder.wav">
-              <a href="../assets/audio/placeholder.wav">Placeholder track</a>
-            </audio>
+            <div class="player">
+              <button type="button" class="play" aria-label="Play">
+                <svg class="icon-play" viewBox="0 0 44 44" aria-hidden="true">
+                  <path d="M22 5 C 33 6, 39 14, 39 22 C 40 32, 32 39, 22 39 C 11 40, 5 32, 5 22 C 4 12, 12 5, 22 5"/>
+                  <path d="M18 15 L 30 22 L 18 29"/>
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 44 44" aria-hidden="true">
+                  <path d="M22 5 C 33 6, 39 14, 39 22 C 40 32, 32 39, 22 39 C 11 40, 5 32, 5 22 C 4 12, 12 5, 22 5"/>
+                  <path d="M17 15 L 17 29"/>
+                  <path d="M27 15 L 27 29"/>
+                </svg>
+              </button>
+              <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" aria-valuetext="0:00 of 0:00">
+              <span class="time">0:00 / 0:00</span>
+              <audio class="native-audio" preload="metadata" src="../assets/audio/placeholder.wav"></audio>
+            </div>
             <p class="note">Cover art slot. A short note about the track goes here.</p>
           </div>
         </article>

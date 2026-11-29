@@ -21,16 +21,40 @@ class Pen:
         self.rnd = random.Random(seed)
         self.paths = []
 
-    def line(self, x1, y1, x2, y2, sw=2.15, amp=1.25, passes=2):
-        dist = math.hypot(x2 - x1, y2 - y1)
-        steps = max(2, int(dist / 16))
+    def line(self, x1, y1, x2, y2, sw=2.25, amp=1.85, passes=2):
+        dist = math.hypot(x2 - x1, y2 - y1) or 1
+        ang = math.atan2(y2 - y1, x2 - x1)
+        px, py = -math.sin(ang), math.cos(ang)
+        steps = max(2, int(dist / 14))
         for p in range(passes):
-            ox = 0 if p == 0 else self.rnd.uniform(-0.85, 0.85)
-            oy = 0 if p == 0 else self.rnd.uniform(-0.85, 0.85)
-            wobble = amp if p == 0 else amp * 1.2
-            width = sw if p == 0 else max(1.15, sw * 0.78)
+            if p == 0:
+                ox = oy = 0
+                wobble = amp
+                width = sw
+            else:
+                mag = self.rnd.uniform(1.8, 3.4)
+                if self.rnd.random() < 0.5:
+                    mag = -mag
+                ox, oy = px * mag, py * mag
+                wobble = amp * 1.15
+                width = max(1.15, sw * 0.7)
             self.paths.append(
                 (self._wobble(x1 + ox, y1 + oy, x2 + ox, y2 + oy, wobble, steps), width)
+            )
+
+    def shade(self, x, y, w, h, n=14):
+        for _ in range(n):
+            x1 = x + self.rnd.uniform(0, w)
+            y1 = y + self.rnd.uniform(0, h)
+            length = self.rnd.uniform(12, max(16, min(w * 0.45, 34)))
+            self.line(
+                x1,
+                y1,
+                x1 + length,
+                y1 + self.rnd.uniform(-2, 7),
+                sw=1.15,
+                amp=0.85,
+                passes=1,
             )
 
     def poly(self, pts, sw=2.15, amp=1.25, passes=2):
@@ -90,138 +114,169 @@ class Pen:
 
 def shelf():
     p = Pen(2)
-    p.line(-8, 0, 214, -5, sw=2.35, amp=1.45)
-    p.line(-6, 8, 216, 3, sw=2.0, amp=1.35)
-    p.line(-8, 0, -5, 9, sw=1.6, amp=0.6, passes=1)
-    p.line(214, -5, 216, 4, sw=1.6, amp=0.6, passes=1)
-    p.line(24, 2, 150, -1, sw=1.15, amp=0.8, passes=1)
-    for bx in (36, 158):
-        p.poly([(bx, 8), (bx - 10, 40), (bx + 18, 42), (bx + 8, 7)], sw=1.7, amp=1.05)
-        p.line(bx - 6, 24, bx + 12, 25, sw=1.25, amp=0.7, passes=1)
+    p.line(-12, -3, 224, -9, sw=2.5, amp=1.9)
+    p.line(-8, 7, 226, 1, sw=2.15, amp=1.65)
+    p.line(-4, 14, 220, 8, sw=1.45, amp=1.25, passes=1)
+    p.line(-12, -3, -4, 14, sw=1.7, amp=0.7, passes=1)
+    p.line(224, -9, 218, 8, sw=1.7, amp=0.7, passes=1)
+    p.line(18, 2, 170, -3, sw=1.15, amp=1.0, passes=1)
+    p.line(40, 8, 120, 5, sw=1.05, amp=0.8, passes=1)
+    for bx in (38, 168):
+        p.poly([(bx, 12), (bx - 16, 52), (bx + 24, 54), (bx + 12, 10)], sw=2.0, amp=1.25)
+        p.line(bx - 10, 30, bx + 16, 32, sw=1.45, amp=0.9)
+        p.line(bx - 2, 18, bx + 4, 44, sw=1.25, amp=0.75, passes=1)
     return p.paths
 
 
 def camera():
     p = Pen(5)
-    p.box(0, 16, 70, 40, sw=2.15, amp=1.15)
-    p.poly([(18, 16), (20, 4), (46, 3), (50, 16)], sw=1.85, amp=1.0)
-    p.circ(36, 36, 13, sw=2.15, amp=0.9)
-    p.circ(36, 36, 6, sw=1.45, amp=0.6, passes=1)
-    p.line(28, 30, 32, 27, sw=1.15, amp=0.4, passes=1)
-    p.line(8, 24, 18, 23, sw=1.1, amp=0.5, passes=1)
+    p.box(0, 18, 82, 46, sw=2.25, amp=1.35)
+    p.poly([(18, 18), (20, 2), (50, 1), (54, 18)], sw=2.05, amp=1.15)
+    p.box(26, 3, 18, 12, sw=1.45, amp=0.75)
+    p.circ(42, 42, 16, sw=2.3, amp=1.05)
+    p.circ(42, 42, 10, sw=1.65, amp=0.75)
+    p.circ(42, 42, 4, sw=1.35, amp=0.4, passes=1)
+    p.line(8, 30, 24, 28, sw=1.2, amp=0.55, passes=1)
+    p.circ(68, 30, 2.6, sw=1.25, amp=0.3, passes=1)
+    p.line(2, 24, 2, 36, sw=1.55, amp=0.45, passes=1)
     return p.paths
 
 
 def pot():
     p = Pen(9)
-    p.circ(26, 12, 16, sw=1.7, amp=0.7)
-    # squash the rim by drawing a flatter second ellipse as a line pair
-    p.curve([(10, 12), (18, 6), (34, 6), (42, 12)], sw=1.8, amp=0.8)
-    p.curve([(8, 14), (2, 30), (12, 46), (26, 50)], sw=2.05, amp=1.15)
-    p.curve([(44, 14), (52, 28), (42, 46), (26, 50)], sw=2.05, amp=1.15)
-    p.line(14, 48, 38, 49, sw=1.7, amp=0.8, passes=1)
-    p.line(16, 16, 36, 15, sw=1.15, amp=0.6, passes=1)
-    p.curve([(18, 22), (16, 34), (22, 40)], sw=1.1, amp=0.7, passes=1)
+    p.curve([(4, 16), (16, 4), (38, 4), (52, 16)], sw=2.2, amp=1.1)
+    p.curve([(8, 18), (18, 24), (38, 24), (48, 17)], sw=1.65, amp=0.85)
+    p.curve([(6, 18), (-2, 34), (8, 50), (28, 58)], sw=2.25, amp=1.4)
+    p.curve([(50, 18), (60, 32), (50, 50), (28, 58)], sw=2.25, amp=1.4)
+    p.line(12, 56, 44, 57, sw=2.0, amp=0.85)
+    p.line(16, 62, 40, 63, sw=1.45, amp=0.65, passes=1)
+    p.curve([(20, 28), (16, 40), (24, 48)], sw=1.15, amp=0.85, passes=1)
+    p.line(32, 30, 36, 46, sw=1.05, amp=0.7, passes=1)
     return p.paths
 
 
 def chair():
     p = Pen(11)
-    p.line(12, -86, 6, 108, sw=2.25, amp=1.4)
-    p.line(22, -78, 18, 102, sw=1.7, amp=1.25)
-    p.line(10, -84, 40, -66, sw=2.15, amp=1.15)
-    p.line(18, -70, 38, -56, sw=1.45, amp=0.9, passes=1)
-    p.line(14, 6, 86, 16, sw=2.3, amp=1.2)
-    p.line(16, 16, 80, 26, sw=1.75, amp=1.1)
-    p.line(20, 10, 70, 16, sw=1.1, amp=0.7, passes=1)
-    p.line(78, 18, 88, 112, sw=2.15, amp=1.3)
-    p.line(88, 22, 98, 108, sw=1.6, amp=1.15)
-    p.line(16, 58, 82, 66, sw=1.45, amp=0.9, passes=1)
+    p.line(12, -90, 4, 114, sw=2.4, amp=1.6)
+    p.line(22, -82, 16, 106, sw=1.8, amp=1.35)
+    p.line(8, -88, 46, -62, sw=2.25, amp=1.3)
+    p.line(16, -74, 42, -54, sw=1.6, amp=1.05)
+    p.line(26, -72, 24, -6, sw=1.65, amp=1.05)
+    p.line(33, -64, 31, -2, sw=1.3, amp=0.85, passes=1)
+    p.line(12, 4, 90, 16, sw=2.45, amp=1.4)
+    p.line(14, 14, 84, 26, sw=1.95, amp=1.2)
+    p.line(18, 24, 76, 34, sw=1.4, amp=0.95, passes=1)
+    p.line(78, 18, 88, 116, sw=2.3, amp=1.45)
+    p.line(88, 22, 98, 112, sw=1.7, amp=1.25)
+    p.line(14, 58, 82, 66, sw=1.6, amp=1.0)
+    p.line(10, 100, 90, 108, sw=1.45, amp=0.95, passes=1)
     return p.paths
 
 
 def desk():
     p = Pen(13)
-    p.line(-4, 0, 348, -8, sw=2.4, amp=1.5)
-    p.line(0, 9, 344, 1, sw=1.9, amp=1.35)
-    p.line(-4, 0, 2, 10, sw=1.5, amp=0.5, passes=1)
-    p.line(348, -8, 342, 2, sw=1.5, amp=0.5, passes=1)
-    p.line(28, 10, 16, 128, sw=2.15, amp=1.3)
-    p.line(40, 9, 30, 124, sw=1.6, amp=1.15)
-    p.line(312, 2, 328, 122, sw=2.15, amp=1.3)
-    p.line(298, 3, 314, 118, sw=1.6, amp=1.1)
-    p.box(70, 22, 108, 34, sw=1.45, amp=1.0)
-    p.line(118, 36, 128, 38, sw=1.2, amp=0.5, passes=1)
-    p.line(40, 4, 250, -2, sw=1.05, amp=0.7, passes=1)
+    p.line(-8, -2, 360, -14, sw=2.55, amp=1.75)
+    p.line(-2, 8, 354, -2, sw=2.1, amp=1.5)
+    p.line(4, 16, 348, 6, sw=1.5, amp=1.2, passes=1)
+    p.line(-8, -2, 2, 16, sw=1.65, amp=0.55, passes=1)
+    p.line(360, -14, 350, 6, sw=1.65, amp=0.55, passes=1)
+    p.line(28, 16, 12, 136, sw=2.25, amp=1.45)
+    p.line(40, 14, 26, 130, sw=1.7, amp=1.25)
+    p.line(6, 132, 32, 140, sw=1.75, amp=0.75, passes=1)
+    p.line(318, 4, 338, 128, sw=2.25, amp=1.45)
+    p.line(304, 6, 322, 124, sw=1.7, amp=1.2)
+    p.line(314, 124, 346, 132, sw=1.75, amp=0.75, passes=1)
+    p.line(32, 22, 308, 12, sw=1.4, amp=1.05, passes=1)
+    p.box(68, 28, 124, 42, sw=1.65, amp=1.1)
+    p.circ(128, 50, 4.2, sw=1.5, amp=0.45, passes=1)
+    p.line(48, 2, 250, -8, sw=1.1, amp=0.9, passes=1)
     return p.paths
 
 
 def laptop():
     p = Pen(17)
-    p.poly([(6, 8), (118, 0), (128, 18), (0, 26), (6, 8)], sw=2.05, amp=1.05)
-    p.line(22, 14, 104, 8, sw=1.2, amp=0.6, passes=1)
-    p.line(30, 18, 96, 14, sw=1.05, amp=0.55, passes=1)
-    p.poly([(12, 6), (22, -70), (108, -82), (116, -2)], sw=2.15, amp=1.1)
-    p.poly([(28, -6), (36, -56), (96, -64), (102, -8)], sw=1.4, amp=0.85, passes=1)
-    p.line(10, 8, 24, 6, sw=1.15, amp=0.4, passes=1)
+    p.poly([(4, 10), (124, 0), (136, 22), (-2, 32), (4, 10)], sw=2.2, amp=1.2)
+    x = 16
+    while x < 108:
+        p.line(x, 16, x + 8, 15, sw=1.15, amp=0.35, passes=1)
+        x += 12
+    p.box(50, 20, 26, 8, sw=1.25, amp=0.5)
+    p.poly([(14, 8), (24, -78), (116, -92), (124, 0)], sw=2.3, amp=1.25)
+    p.poly([(30, -4), (38, -62), (104, -72), (110, -6)], sw=1.5, amp=0.95)
+    p.line(8, 10, 30, 6, sw=1.55, amp=0.5)
+    p.circ(18, 9, 2.3, sw=1.2, amp=0.3, passes=1)
     return p.paths
 
 
 def player():
     p = Pen(19)
-    p.box(0, 0, 124, 92, sw=2.1, amp=1.1)
-    p.circ(56, 50, 30, sw=2.05, amp=0.95)
-    p.circ(56, 50, 9, sw=1.4, amp=0.55, passes=1)
-    p.line(98, 16, 74, 40, sw=1.85, amp=0.8)
-    p.line(74, 40, 66, 48, sw=1.55, amp=0.6, passes=1)
-    p.circ(98, 16, 4.5, sw=1.35, amp=0.4, passes=1)
-    p.circ(108, 72, 4.5, sw=1.3, amp=0.4, passes=1)
-    p.circ(112, 56, 3.2, sw=1.15, amp=0.35, passes=1)
-    p.line(10, 12, 48, 8, sw=1.05, amp=0.6, passes=1)
+    p.box(0, 0, 136, 100, sw=2.25, amp=1.25)
+    p.line(10, 98, 18, 108, sw=1.55, amp=0.45, passes=1)
+    p.line(118, 98, 128, 108, sw=1.55, amp=0.45, passes=1)
+    p.circ(60, 54, 34, sw=2.2, amp=1.1)
+    p.circ(60, 54, 24, sw=1.4, amp=0.75, passes=1)
+    p.circ(60, 54, 14, sw=1.3, amp=0.6, passes=1)
+    p.circ(60, 54, 4.5, sw=1.45, amp=0.35, passes=1)
+    p.line(108, 16, 80, 44, sw=2.05, amp=0.9)
+    p.line(80, 44, 70, 54, sw=1.75, amp=0.65)
+    p.circ(108, 16, 5.2, sw=1.55, amp=0.4)
+    p.line(68, 52, 62, 60, sw=1.45, amp=0.4, passes=1)
+    p.circ(118, 78, 5.2, sw=1.45, amp=0.4, passes=1)
+    p.circ(122, 58, 3.5, sw=1.25, amp=0.35, passes=1)
+    p.line(12, 14, 50, 10, sw=1.1, amp=0.65, passes=1)
     return p.paths
 
 
 def pinboard():
     p = Pen(23)
-    p.box(0, 0, 214, 156, sw=2.15, amp=1.15)
-    for _ in range(6):
-        x = p.rnd.uniform(16, 190)
-        y = p.rnd.uniform(16, 136)
-        p.line(x, y, x + p.rnd.uniform(-14, 18), y + p.rnd.uniform(-6, 8), sw=1.0, amp=0.7, passes=1)
+    p.box(-6, -6, 230, 170, sw=2.35, amp=1.3)
+    p.box(6, 6, 206, 148, sw=1.55, amp=1.05)
+    for _ in range(8):
+        x = p.rnd.uniform(20, 190)
+        y = p.rnd.uniform(18, 132)
+        p.line(x, y, x + p.rnd.uniform(8, 18), y + p.rnd.uniform(-4, 5), sw=1.05, amp=0.65, passes=1)
 
     def note(x, y, w, h, deg):
         a = math.radians(deg)
         c, s = math.cos(a), math.sin(a)
         ox, oy = x + w / 2, y + h / 2
-        corners = [(x, y), (x + w, y), (x + w, y + h), (x, y + h), (x, y)]
-        spun = []
-        for px, py in corners:
-            dx, dy = px - ox, py - oy
-            spun.append((ox + dx * c - dy * s, oy + dx * s + dy * c))
-        p.poly(spun, sw=1.55, amp=0.85, passes=2)
-        pinx, piny = spun[0][0] + 8, spun[0][1] + 6
-        p.circ(ox, y + 4, 3.1, sw=1.25, amp=0.35, passes=1)
 
-    note(22, 28, 62, 46, -7)
-    note(96, 22, 54, 40, 5)
-    note(48, 86, 70, 44, -3)
-    # a pin string, loose
-    p.curve([(52, 34), (110, 48), (150, 36)], sw=1.05, amp=0.7, passes=1)
+        def spin(px, py):
+            dx, dy = px - ox, py - oy
+            return (ox + dx * c - dy * s, oy + dx * s + dy * c)
+
+        corners = [spin(*pt) for pt in ((x, y), (x + w, y), (x + w, y + h), (x, y + h), (x, y))]
+        p.poly(corners, sw=1.7, amp=0.95, passes=2)
+        a1, a2 = spin(x + 8, y + 16), spin(x + w - 8, y + 18)
+        b1, b2 = spin(x + 8, y + 28), spin(x + w - 14, y + 30)
+        p.line(*a1, *a2, sw=1.15, amp=0.6, passes=1)
+        p.line(*b1, *b2, sw=1.1, amp=0.55, passes=1)
+        pin = spin(x + w / 2, y + 3)
+        p.circ(pin[0], pin[1], 3.3, sw=1.35, amp=0.35, passes=1)
+
+    note(18, 26, 68, 50, -8)
+    note(100, 18, 58, 44, 6)
+    note(46, 84, 78, 48, -3)
+    p.curve([(48, 32), (112, 50), (156, 34)], sw=1.1, amp=0.75, passes=1)
     return p.paths
 
 
 def door():
     p = Pen(29)
-    p.box(0, 0, 124, 560, sw=2.3, amp=1.25)
-    p.box(16, 22, 92, 210, sw=1.65, amp=1.0)
-    p.box(16, 258, 92, 230, sw=1.65, amp=1.0)
-    p.circ(100, 292, 9, sw=1.9, amp=0.55)
-    p.circ(100, 292, 3.4, sw=1.25, amp=0.3, passes=1)
-    for hy in (48, 280, 500):
-        p.line(-4, hy, 10, hy + 1, sw=1.55, amp=0.4, passes=1)
-        p.line(-4, hy + 8, 10, hy + 9, sw=1.35, amp=0.4, passes=1)
-    p.line(36, 70, 40, 190, sw=1.0, amp=0.9, passes=1)
-    p.line(34, 320, 42, 470, sw=1.0, amp=0.85, passes=1)
+    p.box(-12, -10, 152, 586, sw=2.45, amp=1.35)
+    p.box(6, 6, 116, 552, sw=2.15, amp=1.2)
+    p.box(20, 26, 88, 200, sw=1.75, amp=1.05)
+    p.box(30, 42, 68, 168, sw=1.25, amp=0.8)
+    p.box(20, 252, 88, 236, sw=1.75, amp=1.05)
+    p.box(30, 270, 68, 200, sw=1.25, amp=0.8)
+    p.circ(104, 308, 12, sw=2.05, amp=0.6)
+    p.circ(104, 308, 5, sw=1.6, amp=0.4)
+    p.line(104, 300, 122, 294, sw=2.05, amp=0.55)
+    for hy in (54, 292, 512):
+        p.line(-10, hy, 12, hy + 1, sw=1.75, amp=0.45)
+        p.line(-10, hy + 11, 12, hy + 12, sw=1.5, amp=0.4, passes=1)
+    p.line(40, 78, 46, 200, sw=1.05, amp=1.0, passes=1)
+    p.line(38, 330, 48, 490, sw=1.05, amp=0.95, passes=1)
     return p.paths
 
 
@@ -263,17 +318,13 @@ def arrow(x1, y1, x2, y2, bend, seed):
 def floor_and_cables(kind):
     p = Pen(41 if kind == "wide" else 47)
     if kind == "wide":
-        clusters = [(430, 735, 90), (700, 748, 120), (980, 742, 70), (1260, 730, 60)]
-        cables = [((760, 690), 150, 2, 10), ((990, 700), 90, 2, 8)]
+        shades = [(470, 668, 150, 36, 16), (690, 728, 300, 40, 22), (1268, 668, 130, 32, 12)]
+        cables = [((760, 700), 160, 2, 11), ((1000, 712), 80, 2, 8)]
     else:
-        clusters = [(160, 700, 70), (36, 1200, 160), (160, 2060, 50)]
-        cables = [((60, 1210), 140, 2, 8)]
-    for x, y, w in clusters:
-        for i in range(5):
-            yy = y + i * 4.5 + p.rnd.uniform(-1, 1)
-            x1 = x + p.rnd.uniform(-6, 10)
-            x2 = x + w * p.rnd.uniform(0.45, 1.0)
-            p.line(x1, yy, x2, yy, sw=1.2, amp=0.85, passes=1)
+        shades = [(140, 680, 130, 32, 12), (24, 1172, 250, 40, 16), (150, 2048, 90, 28, 8)]
+        cables = [((50, 1218), 150, 2, 9)]
+    for x, y, w, h, n in shades:
+        p.shade(x, y, w, h, n)
     for (x, y), length, waves, amp in cables:
         pts = []
         steps = waves * 7
@@ -289,7 +340,7 @@ def floor_and_cables(kind):
 
 # name, x, y, scale, rotate
 WIDE = {
-    "view": (1460, 880),
+    "view": (1460, 820),
     "objects": [
         {
             "id": "making",
@@ -430,10 +481,14 @@ STACK = {
 
 
 def paths_xml(paths):
-    parts = []
+    buckets = {}
     for d, sw in paths:
-        parts.append(f'<path class="ink" d="{d}" stroke-width="{sw:.2f}"/>')
-    return "".join(parts)
+        key = round(sw * 2) / 2
+        buckets.setdefault(key, []).append(d)
+    return "".join(
+        f'<path class="ink" d="{" ".join(ds)}" stroke-width="{sw:.2f}"/>'
+        for sw, ds in buckets.items()
+    )
 
 
 def group_for(name, x, y, scale, rot):

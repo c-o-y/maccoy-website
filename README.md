@@ -1,6 +1,6 @@
 # Notebook
 
-Draft 1 of a personal site. The homepage is a ballpoint doodle of a room on lined paper. Five parts of the drawing are links:
+A personal site. The homepage is a ballpoint doodle of a room on lined paper, and nothing else. Five parts of the drawing are links:
 
 | Link | Page | What it holds |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Tags and history are not rewritten or deleted. To look at an older version, chec
 
 ## Edit the words
 
-v1 is static HTML, so the pages do not need a build. The files in `content/` are the source a later connector should read. Until that is wired, change the words in both places: the content file, and the matching page.
+The pages are static HTML, so they do not need a build. The files in `content/` are the source a later connector should read. Until that is wired, change the words in both places: the content file, and the matching page.
 
 | Room | Page | Stub |
 | --- | --- | --- |
@@ -78,4 +78,6 @@ On a normal visit the room draws itself in, a hovered object wiggles and gains a
 
 ## Type
 
-Labels and headings use [Caveat](https://fonts.google.com/specimen/Caveat), shipped as `fonts/caveat-latin.woff2` under the SIL Open Font License. See `fonts/OFL.txt`.
+Labels and headings use [Caveat](https://fonts.google.com/specimen/Caveat) (`fonts/caveat-latin.woff2`, see `fonts/OFL.txt`). Room text uses [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) (`fonts/patrick-hand-latin.woff2`, see `fonts/OFL-PatrickHand.txt`). Both are under the SIL Open Font License.
+
+The music player is drawn controls in the page. A native `audio` element sits underneath them and is what actually plays.
