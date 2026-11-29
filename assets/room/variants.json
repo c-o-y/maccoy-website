@@ -3,10 +3,15 @@
     {
       "id": "study",
       "source": "assets/room/sources/study.jpg",
-      "image": "assets/room/room.webp",
-      "lines": "assets/room/room-lines.webp",
+      "image": "assets/room/study.webp",
+      "lines": "assets/room/study-lines.webp",
       "strokes": "assets/room/study.svg",
-      "frame": [1048, 84, 136, 124],
+      "frame": [
+        1048,
+        84,
+        136,
+        124
+      ],
       "width": 1280,
       "height": 720,
       "hotspots": [
@@ -15,8 +20,16 @@
           "href": "making/",
           "label": "Making",
           "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
-          "hit": [20, 300, 500, 400],
-          "labelAt": [70, 200],
+          "hit": [
+            20,
+            300,
+            500,
+            400
+          ],
+          "labelAt": [
+            70,
+            200
+          ],
           "rotate": -7,
           "arrow": "M 175 248 C 200 290, 230 330, 250 360 M 250 360 L 238 348 M 250 360 L 236 358",
           "underline": "M 0 8 C 50 14, 110 6, 165 10"
@@ -26,8 +39,16 @@
           "href": "writing/",
           "label": "Writing",
           "aria": "Writing. Essays.",
-          "hit": [560, 400, 500, 170],
-          "labelAt": [470, 230],
+          "hit": [
+            560,
+            400,
+            500,
+            170
+          ],
+          "labelAt": [
+            470,
+            230
+          ],
           "rotate": 2,
           "arrow": "M 640 248 C 700 300, 760 360, 810 400 M 810 400 L 796 390 M 810 400 L 798 408",
           "underline": "M 0 8 C 50 14, 110 5, 170 11"
@@ -37,8 +58,16 @@
           "href": "building/",
           "label": "Building",
           "aria": "Building. Projects, code, and startups.",
-          "hit": [900, 250, 370, 420],
-          "labelAt": [760, 400],
+          "hit": [
+            900,
+            250,
+            370,
+            420
+          ],
+          "labelAt": [
+            760,
+            400
+          ],
           "rotate": -2,
           "arrow": "M 980 392 C 1040 370, 1080 350, 1100 345 M 1100 345 L 1086 336 M 1100 345 L 1088 354",
           "underline": "M 0 8 C 60 14, 130 4, 190 11"
@@ -48,8 +77,16 @@
           "href": "now/",
           "label": "Now",
           "aria": "Now. What's happening right now.",
-          "hit": [680, 70, 300, 190],
-          "labelAt": [520, 100],
+          "hit": [
+            680,
+            70,
+            300,
+            190
+          ],
+          "labelAt": [
+            520,
+            100
+          ],
           "rotate": 4,
           "arrow": "M 640 118 C 670 124, 700 130, 720 136 M 720 136 L 706 128 M 720 136 L 708 146",
           "underline": "M 0 8 C 24 12, 55 5, 78 10"
@@ -59,10 +96,462 @@
           "href": "about/",
           "label": "About",
           "aria": "About. A framed painting, opening the bio and CV.",
-          "hit": [1010, 30, 230, 230],
-          "labelAt": [860, 55],
+          "hit": [
+            1010,
+            30,
+            230,
+            230
+          ],
+          "labelAt": [
+            860,
+            55
+          ],
           "rotate": -4,
           "arrow": "M 990 78 C 1010 70, 1030 62, 1044 70 M 1044 70 L 1030 64 M 1044 70 L 1034 80",
+          "underline": "M 0 8 C 36 13, 80 4, 120 10"
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "source": "assets/room/sources/window.jpg",
+      "image": "assets/room/window.webp",
+      "lines": "assets/room/window-lines.webp",
+      "frame": [
+        1044,
+        78,
+        144,
+        132
+      ],
+      "width": 1280,
+      "height": 720,
+      "hotspots": [
+        {
+          "id": "making",
+          "href": "making/",
+          "label": "Making",
+          "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
+          "hit": [
+            0,
+            300,
+            530,
+            420
+          ],
+          "labelAt": [
+            36,
+            200
+          ],
+          "rotate": -6,
+          "arrow": "M 76 216 Q 141 318, 230 400 M 230 400 L 216 395 M 230 400 L 224 386",
+          "underline": "M 0 8 C 50 14, 110 6, 165 10"
+        },
+        {
+          "id": "writing",
+          "href": "writing/",
+          "label": "Writing",
+          "aria": "Writing. Essays.",
+          "hit": [
+            500,
+            390,
+            560,
+            300
+          ],
+          "labelAt": [
+            540,
+            350
+          ],
+          "rotate": 2,
+          "arrow": "M 580 366 Q 673 432, 780 470 M 780 470 L 765 471 M 780 470 L 769 460",
+          "underline": "M 0 8 C 50 14, 110 5, 170 11"
+        },
+        {
+          "id": "building",
+          "href": "building/",
+          "label": "Building",
+          "aria": "Building. Projects, code, and startups.",
+          "hit": [
+            930,
+            220,
+            350,
+            420
+          ],
+          "labelAt": [
+            760,
+            310
+          ],
+          "rotate": -3,
+          "arrow": "M 800 326 Q 952 324, 1100 290 M 1100 290 L 1088 299 M 1100 290 L 1085 287",
+          "underline": "M 0 8 C 60 14, 130 4, 190 11"
+        },
+        {
+          "id": "now",
+          "href": "now/",
+          "label": "Now",
+          "aria": "Now. What's happening right now.",
+          "hit": [
+            650,
+            55,
+            320,
+            200
+          ],
+          "labelAt": [
+            680,
+            40
+          ],
+          "rotate": 3,
+          "arrow": "M 720 56 Q 760 106, 820 130 M 820 130 L 805 130 M 820 130 L 809 119",
+          "underline": "M 0 8 C 24 12, 55 5, 78 10"
+        },
+        {
+          "id": "about",
+          "href": "about/",
+          "label": "About",
+          "aria": "About. A framed painting, opening the bio and CV.",
+          "hit": [
+            1020,
+            15,
+            250,
+            240
+          ],
+          "labelAt": [
+            860,
+            48
+          ],
+          "rotate": -4,
+          "arrow": "M 900 64 Q 996 103, 1100 110 M 1100 110 L 1086 115 M 1100 110 L 1086 103",
+          "underline": "M 0 8 C 36 13, 80 4, 120 10"
+        }
+      ]
+    },
+    {
+      "id": "loft",
+      "source": "assets/room/sources/loft.jpg",
+      "image": "assets/room/loft.webp",
+      "lines": "assets/room/loft-lines.webp",
+      "frame": [
+        86,
+        74,
+        156,
+        142
+      ],
+      "width": 1280,
+      "height": 720,
+      "hotspots": [
+        {
+          "id": "making",
+          "href": "making/",
+          "label": "Making",
+          "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
+          "hit": [
+            0,
+            340,
+            500,
+            380
+          ],
+          "labelAt": [
+            500,
+            470
+          ],
+          "rotate": -4,
+          "arrow": "M 500 486 Q 400 470, 300 450 M 300 450 L 314 442 M 300 450 L 312 462",
+          "underline": "M 0 8 C 50 14, 110 6, 165 10"
+        },
+        {
+          "id": "writing",
+          "href": "writing/",
+          "label": "Writing",
+          "aria": "Writing. Essays.",
+          "hit": [
+            700,
+            360,
+            560,
+            280
+          ],
+          "labelAt": [
+            980,
+            320
+          ],
+          "rotate": 3,
+          "arrow": "M 1020 336 Q 994 380, 1000 430 M 1000 430 L 992 417 M 1000 430 L 1004 415",
+          "underline": "M 0 8 C 50 14, 110 5, 170 11"
+        },
+        {
+          "id": "building",
+          "href": "building/",
+          "label": "Building",
+          "aria": "Building. Projects, code, and startups.",
+          "hit": [
+            490,
+            170,
+            430,
+            280
+          ],
+          "labelAt": [
+            600,
+            145
+          ],
+          "rotate": -2,
+          "arrow": "M 640 161 Q 658 206, 700 230 M 700 230 L 685 228 M 700 230 L 691 218",
+          "underline": "M 0 8 C 60 14, 130 4, 190 11"
+        },
+        {
+          "id": "now",
+          "href": "now/",
+          "label": "Now",
+          "aria": "Now. What's happening right now.",
+          "hit": [
+            240,
+            50,
+            290,
+            210
+          ],
+          "labelAt": [
+            360,
+            32
+          ],
+          "rotate": 2,
+          "arrow": "M 400 48 Q 384 84, 400 120 M 400 120 L 389 110 M 400 120 L 400 105",
+          "underline": "M 0 8 C 24 12, 55 5, 78 10"
+        },
+        {
+          "id": "about",
+          "href": "about/",
+          "label": "About",
+          "aria": "About. A framed painting, opening the bio and CV.",
+          "hit": [
+            20,
+            10,
+            240,
+            250
+          ],
+          "labelAt": [
+            8,
+            268
+          ],
+          "rotate": -5,
+          "arrow": "M 48 284 Q 106 243, 140 180 M 140 180 L 139 195 M 140 180 L 128 189",
+          "underline": "M 0 8 C 36 13, 80 4, 120 10"
+        }
+      ]
+    },
+    {
+      "id": "corner",
+      "source": "assets/room/sources/corner.jpg",
+      "image": "assets/room/corner.webp",
+      "lines": "assets/room/corner-lines.webp",
+      "frame": [
+        724,
+        62,
+        90,
+        132
+      ],
+      "width": 1280,
+      "height": 720,
+      "hotspots": [
+        {
+          "id": "making",
+          "href": "making/",
+          "label": "Making",
+          "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
+          "hit": [
+            500,
+            400,
+            700,
+            320
+          ],
+          "labelAt": [
+            430,
+            500
+          ],
+          "rotate": -3,
+          "arrow": "M 470 516 Q 585 534, 700 520 M 700 520 L 687 528 M 700 520 L 685 516",
+          "underline": "M 0 8 C 50 14, 110 6, 165 10"
+        },
+        {
+          "id": "writing",
+          "href": "writing/",
+          "label": "Writing",
+          "aria": "Writing. Essays.",
+          "hit": [
+            0,
+            240,
+            440,
+            360
+          ],
+          "labelAt": [
+            24,
+            175
+          ],
+          "rotate": -5,
+          "arrow": "M 64 191 Q 109 275, 180 340 M 180 340 L 166 335 M 180 340 L 174 326",
+          "underline": "M 0 8 C 50 14, 110 5, 170 11"
+        },
+        {
+          "id": "building",
+          "href": "building/",
+          "label": "Building",
+          "aria": "Building. Projects, code, and startups.",
+          "hit": [
+            850,
+            140,
+            420,
+            280
+          ],
+          "labelAt": [
+            1088,
+            58
+          ],
+          "rotate": -2,
+          "arrow": "M 1120 78 Q 1080 120, 1040 170 M 1040 170 L 1052 158 M 1040 170 L 1054 166",
+          "underline": "M 0 8 C 60 14, 130 4, 190 11"
+        },
+        {
+          "id": "now",
+          "href": "now/",
+          "label": "Now",
+          "aria": "Now. What's happening right now.",
+          "hit": [
+            380,
+            30,
+            250,
+            220
+          ],
+          "labelAt": [
+            210,
+            70
+          ],
+          "rotate": 4,
+          "arrow": "M 250 86 Q 362 124, 480 130 M 480 130 L 466 135 M 480 130 L 466 123",
+          "underline": "M 0 8 C 24 12, 55 5, 78 10"
+        },
+        {
+          "id": "about",
+          "href": "about/",
+          "label": "About",
+          "aria": "About. A framed painting, opening the bio and CV.",
+          "hit": [
+            660,
+            10,
+            210,
+            230
+          ],
+          "labelAt": [
+            960,
+            22
+          ],
+          "rotate": 1,
+          "arrow": "M 960 40 Q 880 70, 800 100 M 800 100 L 812 88 M 800 100 L 814 96",
+          "underline": "M 0 8 C 36 13, 80 4, 120 10"
+        }
+      ]
+    },
+    {
+      "id": "attic",
+      "source": "assets/room/sources/attic.jpg",
+      "image": "assets/room/attic.webp",
+      "lines": "assets/room/attic-lines.webp",
+      "frame": [
+        426,
+        66,
+        122,
+        164
+      ],
+      "width": 1280,
+      "height": 720,
+      "hotspots": [
+        {
+          "id": "making",
+          "href": "making/",
+          "label": "Making",
+          "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
+          "hit": [
+            760,
+            420,
+            500,
+            300
+          ],
+          "labelAt": [
+            680,
+            560
+          ],
+          "rotate": 3,
+          "arrow": "M 720 576 Q 815 563, 900 520 M 900 520 L 890 532 M 900 520 L 885 521",
+          "underline": "M 0 8 C 50 14, 110 6, 165 10"
+        },
+        {
+          "id": "writing",
+          "href": "writing/",
+          "label": "Writing",
+          "aria": "Writing. Essays.",
+          "hit": [
+            620,
+            260,
+            520,
+            250
+          ],
+          "labelAt": [
+            900,
+            198
+          ],
+          "rotate": -2,
+          "arrow": "M 940 216 Q 920 270, 900 330 M 900 330 L 888 318 M 900 330 L 902 316",
+          "underline": "M 0 8 C 50 14, 110 5, 170 11"
+        },
+        {
+          "id": "building",
+          "href": "building/",
+          "label": "Building",
+          "aria": "Building. Projects, code, and startups.",
+          "hit": [
+            0,
+            170,
+            440,
+            380
+          ],
+          "labelAt": [
+            24,
+            145
+          ],
+          "rotate": -6,
+          "arrow": "M 64 161 Q 112 223, 180 260 M 180 260 L 165 259 M 180 260 L 171 248",
+          "underline": "M 0 8 C 60 14, 130 4, 190 11"
+        },
+        {
+          "id": "now",
+          "href": "now/",
+          "label": "Now",
+          "aria": "Now. What's happening right now.",
+          "hit": [
+            390,
+            245,
+            300,
+            170
+          ],
+          "labelAt": [
+            700,
+            250
+          ],
+          "rotate": 3,
+          "arrow": "M 740 266 Q 646 272, 560 310 M 560 310 L 570 299 M 560 310 L 575 310",
+          "underline": "M 0 8 C 24 12, 55 5, 78 10"
+        },
+        {
+          "id": "about",
+          "href": "about/",
+          "label": "About",
+          "aria": "About. A framed painting, opening the bio and CV.",
+          "hit": [
+            370,
+            15,
+            230,
+            240
+          ],
+          "labelAt": [
+            230,
+            90
+          ],
+          "rotate": -4,
+          "arrow": "M 270 106 Q 359 129, 450 120 M 450 120 L 437 127 M 450 120 L 435 115",
           "underline": "M 0 8 C 36 13, 80 4, 120 10"
         }
       ]

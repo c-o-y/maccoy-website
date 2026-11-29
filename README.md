@@ -76,7 +76,7 @@ On a normal visit the desktop room sketches in: the lines wipe across, then the 
 
 ## Room variants
 
-`assets/room/variants.json` lists desktop rooms. Each entry has a source image, a traced stroke drawing, the pixel size, a frame rectangle for the painting, and the five hotspots. One variant is chosen at random on each load, and the previous pick is skipped when there is another. To add another, drop its source image in `assets/room/sources/`, append an entry, and run `python3 scripts/strokes.py --variants assets/room/variants.json`.
+`assets/room/variants.json` lists the five desktop rooms (study, window, loft, corner, attic). Each entry has a source image, the grey-paper drawing, a line layer, the pixel size, a frame rectangle, and the five hotspots. One variant is chosen at random on each load, and the previous pick is skipped when there is another. Only that room's images are requested. To add another, drop its source image in `assets/room/sources/`, append an entry, and run `python3 scripts/strokes.py --variants assets/room/variants.json`.
 
 `scripts/strokes.py` keeps contours and outlines, leaves some of them open, and limits shadow hatching to about 18 percent of the strokes. Tiny texture becomes a few marks. A handful of faint blue lines are the construction underdrawing. Colours live in the CSS variables at the top of `styles.css`.
 

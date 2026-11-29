@@ -7,3 +7,4 @@
 - v4: Wall brackets on the shelf, clearer labels, a sturdier chair turned toward the desk. Not published.
 - v5: Finer pencil room: making table, paper-covered desk, monitor desk, framed painting. Not published.
 - v6: Desktop homepage uses the pencil illustration, with the painting in the frame. Not published.
+- v7: Four more rooms — window, loft, corner, attic — on the grey, with the painting in each frame. Not published.

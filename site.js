@@ -136,15 +136,42 @@
   function applyVariant(variant) {
     var photo = document.querySelector(".room-photo");
     if (!photo) return;
-    var same = photo.getAttribute("data-variant") === variant.id;
     photo.setAttribute("data-variant", variant.id);
-    placePainting(photo, variant);
-    if (variant.strokes) loadStrokes(photo, variant.strokes);
-    if (same) return;
     var svg = photo.querySelector(".room-ui");
-    if (!svg) return;
-    svg.setAttribute("viewBox", "0 0 " + variant.width + " " + variant.height);
-    svg.innerHTML = variant.hotspots.map(renderSpot).join("");
+    if (svg) {
+      svg.setAttribute("viewBox", "0 0 " + variant.width + " " + variant.height);
+      svg.innerHTML = variant.hotspots.map(renderSpot).join("");
+    }
+    var shade = photo.querySelector(".room-shade");
+    var lines = photo.querySelector(".room-lines");
+    if (!shade || !lines) return;
+    var got = {};
+    function ready(which) {
+      got[which] = true;
+      if (!got.shade || !got.lines) return;
+      if (reduce || drawn) {
+        photo.classList.remove("is-drawing");
+        return;
+      }
+      photo.classList.remove("is-drawing");
+      void photo.offsetWidth;
+      photo.classList.add("is-drawing");
+      var at = new URLSearchParams(location.search).get("t");
+      if (at) {
+        requestAnimationFrame(function () {
+          photo.getAnimations({ subtree: true }).forEach(function (anim) {
+            anim.pause();
+            anim.currentTime = Number(at);
+          });
+        });
+      }
+    }
+    shade.onload = function () { ready("shade"); };
+    lines.onload = function () { ready("lines"); };
+    shade.src = variant.image;
+    lines.src = variant.lines;
+    if (shade.complete) ready("shade");
+    if (lines.complete) ready("lines");
   }
 
   var photo = document.querySelector(".room-photo");
@@ -161,11 +188,21 @@
     .then(function (data) {
       var list = data.variants || [];
       if (!list.length) return;
-      var last = "";
-      try { last = sessionStorage.getItem("room-variant") || ""; } catch (err) {}
-      var pool = list.filter(function (variant) { return variant.id !== last; });
-      if (!pool.length) pool = list;
-      var pick = pool[Math.floor(Math.random() * pool.length)];
+      var params = new URLSearchParams(location.search);
+      var forced = params.get("variant");
+      var pick = null;
+      if (forced) {
+        list.forEach(function (variant) {
+          if (variant.id === forced) pick = variant;
+        });
+      }
+      if (!pick) {
+        var last = "";
+        try { last = sessionStorage.getItem("room-variant") || ""; } catch (err) {}
+        var pool = list.filter(function (variant) { return variant.id !== last; });
+        if (!pool.length) pool = list;
+        pick = pool[Math.floor(Math.random() * pool.length)];
+      }
       try { sessionStorage.setItem("room-variant", pick.id); } catch (err) {}
       applyVariant(pick);
     })
