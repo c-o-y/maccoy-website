@@ -72,9 +72,11 @@ To add one:
 
 ## Motion
 
-On a normal visit the room draws itself in, a hovered object wiggles and gains an underline, and a click turns the page.
+On a normal visit the desktop room sketches in: the lines wipe across, then the shading fills. A hovered label wiggles and gains an underline, and a click turns the page. `prefers-reduced-motion` shows the finished room at once and skips the page turn. `?drawn=1` does the same, for review.
 
-`prefers-reduced-motion` skips the draw-in, the wiggle, and the page turn. The room is already there, and links go straight through. Adding `?drawn=1` to a URL does the same, for review.
+## Room variants
+
+`assets/room/variants.json` lists desktop rooms. Each entry has an image, a line layer, the pixel size, and the five hotspots. One variant is chosen at random on each load. To add another, drop its images in `assets/room/` and append an entry. Colours live in the CSS variables at the top of `styles.css`.
 
 ## Type
 

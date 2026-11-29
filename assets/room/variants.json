@@ -1,0 +1,68 @@
+{
+  "variants": [
+    {
+      "id": "study",
+      "image": "assets/room/room.webp",
+      "lines": "assets/room/room-lines.webp",
+      "width": 1280,
+      "height": 720,
+      "hotspots": [
+        {
+          "id": "making",
+          "href": "making/",
+          "label": "Making",
+          "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
+          "hit": [20, 300, 500, 400],
+          "labelAt": [70, 200],
+          "rotate": -7,
+          "arrow": "M 175 248 C 200 290, 230 330, 250 360 M 250 360 L 238 348 M 250 360 L 236 358",
+          "underline": "M 0 8 C 50 14, 110 6, 165 10"
+        },
+        {
+          "id": "writing",
+          "href": "writing/",
+          "label": "Writing",
+          "aria": "Writing. Essays.",
+          "hit": [560, 400, 500, 170],
+          "labelAt": [470, 230],
+          "rotate": 2,
+          "arrow": "M 640 248 C 700 300, 760 360, 810 400 M 810 400 L 796 390 M 810 400 L 798 408",
+          "underline": "M 0 8 C 50 14, 110 5, 170 11"
+        },
+        {
+          "id": "building",
+          "href": "building/",
+          "label": "Building",
+          "aria": "Building. Projects, code, and startups.",
+          "hit": [900, 250, 370, 420],
+          "labelAt": [760, 400],
+          "rotate": -2,
+          "arrow": "M 980 392 C 1040 370, 1080 350, 1100 345 M 1100 345 L 1086 336 M 1100 345 L 1088 354",
+          "underline": "M 0 8 C 60 14, 130 4, 190 11"
+        },
+        {
+          "id": "now",
+          "href": "now/",
+          "label": "Now",
+          "aria": "Now. What's happening right now.",
+          "hit": [680, 70, 300, 190],
+          "labelAt": [520, 100],
+          "rotate": 4,
+          "arrow": "M 640 118 C 670 124, 700 130, 720 136 M 720 136 L 706 128 M 720 136 L 708 146",
+          "underline": "M 0 8 C 24 12, 55 5, 78 10"
+        },
+        {
+          "id": "about",
+          "href": "about/",
+          "label": "About",
+          "aria": "About. A framed painting, opening the bio and CV.",
+          "hit": [1010, 30, 230, 230],
+          "labelAt": [860, 55],
+          "rotate": -4,
+          "arrow": "M 990 78 C 1010 70, 1030 62, 1044 70 M 1044 70 L 1030 64 M 1044 70 L 1034 80",
+          "underline": "M 0 8 C 36 13, 80 4, 120 10"
+        }
+      ]
+    }
+  ]
+}

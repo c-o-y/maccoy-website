@@ -52,6 +52,62 @@
     return wide;
   }
 
+  function renderSpot(spot) {
+    var hit = spot.hit;
+    var at = spot.labelAt;
+    return (
+      '<a class="spot" data-draw="' + spot.id + '" href="' + spot.href + '" data-turn aria-label="' + spot.aria + '">' +
+      "<title>" + spot.aria + "</title>" +
+      '<rect class="hit" x="' + hit[0] + '" y="' + hit[1] + '" width="' + hit[2] + '" height="' + hit[3] + '"/>' +
+      '<path class="arrow" d="' + spot.arrow + '"/>' +
+      '<g class="spot-label" transform="translate(' + at[0] + " " + at[1] + ") rotate(" + spot.rotate + ')">' +
+      '<text class="label" x="0" y="0">' + spot.label + "</text>" +
+      '<path class="underline" pathLength="1" d="' + spot.underline + '"/>' +
+      "</g></a>"
+    );
+  }
+
+  function applyVariant(variant) {
+    var photo = document.querySelector(".room-photo");
+    if (!photo || photo.getAttribute("data-variant") === variant.id) return;
+    photo.setAttribute("data-variant", variant.id);
+    var shade = photo.querySelector(".room-shade");
+    var lines = photo.querySelector(".room-lines");
+    if (shade) shade.src = variant.image;
+    if (lines) lines.src = variant.lines;
+    var svg = photo.querySelector(".room-ui");
+    if (!svg) return;
+    svg.setAttribute("viewBox", "0 0 " + variant.width + " " + variant.height);
+    svg.innerHTML = variant.hotspots.map(renderSpot).join("");
+  }
+
+  var photo = document.querySelector(".room-photo");
+  var sketchAt = new URLSearchParams(location.search).get("t");
+  if (photo && photo.getClientRects().length && (reduce || drawn)) {
+    photo.classList.remove("is-drawing");
+  }
+  if (photo && sketchAt && !drawn) {
+    requestAnimationFrame(function () {
+      photo.getAnimations({ subtree: true }).forEach(function (anim) {
+        anim.pause();
+        anim.currentTime = Number(sketchAt);
+      });
+    });
+  }
+  var hoverName = new URLSearchParams(location.search).get("hover");
+  if (hoverName) {
+    var hovered = document.querySelector('.spot[data-draw="' + hoverName + '"]');
+    if (hovered) hovered.classList.add("is-hover");
+  }
+  fetch("assets/room/variants.json")
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      var list = data.variants || [];
+      if (!list.length) return;
+      applyVariant(list[Math.floor(Math.random() * list.length)]);
+    })
+    .catch(function () {});
+
   arm(visibleRoom());
   var mq = window.matchMedia("(max-width: 860px)");
   if (mq.addEventListener) {

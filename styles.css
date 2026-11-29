@@ -17,11 +17,13 @@
 }
 
 :root {
-  --ink: #16181f;
-  --paper: #f3efe4;
-  --rule: rgba(116, 158, 196, 0.32);
-  --margin: rgba(196, 112, 112, 0.38);
-  --muted: #3e4150;
+  /* Swap these to try another pencil. */
+  --paper: #e9e8e5;
+  --paper-deep: #dcdbd8;
+  --ink: #2b2b2b;
+  --pencil: #3c5a86;
+  --pencil-soft: rgba(60, 90, 134, 0.14);
+  --muted: #5c5c5c;
   --line: 32px;
 }
 
@@ -40,21 +42,7 @@ body {
   min-height: 100vh;
   color: var(--ink);
   background-color: var(--paper);
-  background-image:
-    linear-gradient(
-      90deg,
-      transparent 2.4rem,
-      var(--margin) 2.4rem,
-      var(--margin) calc(2.4rem + 1px),
-      transparent calc(2.4rem + 1px)
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent calc(var(--line) - 1px),
-      var(--rule) calc(var(--line) - 1px),
-      var(--rule) var(--line)
-    );
+  background-image: linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
   font-family: "Patrick Hand", "Caveat", cursive;
   line-height: var(--line);
 }
@@ -64,12 +52,12 @@ body.turning {
 }
 
 a {
-  color: inherit;
+  color: var(--pencil);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--pencil);
   outline-offset: 3px;
 }
 
@@ -88,7 +76,7 @@ button:focus-visible {
 .sheet {
   width: min(46rem, calc(100% - 1.25rem));
   margin: 0 auto;
-  padding: 1.6rem 0.5rem 3rem 3.2rem;
+  padding: 1.6rem 1.4rem 3rem;
 }
 
 .home {
@@ -98,7 +86,8 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.4rem 0.7rem 0.4rem 2.5rem;
+  padding: 0;
+  background: transparent;
 }
 
 h1,
@@ -187,10 +176,90 @@ p {
   max-width: 100%;
 }
 
-.room-wide {
-  width: min(calc(100vw - 4.2rem), calc((100dvh - 1rem) * 1600 / 960));
+.room-photo {
+  position: relative;
+  width: min(1440px, 100%);
+  margin: 0 auto;
+}
+
+.room-art {
+  display: block;
+  width: 100%;
   height: auto;
-  margin: 0;
+}
+
+.room-ui {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.room-reveal {
+  position: relative;
+}
+
+.room-shade,
+.room-lines {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.room-lines {
+  position: relative;
+}
+
+.room-shade {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: fill;
+}
+
+.room-ui .label {
+  font-family: "Caveat", cursive;
+  font-size: 40px;
+  fill: var(--pencil);
+}
+
+.room-ui .arrow,
+.room-ui .underline {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.room-ui .underline {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.room-ui .hit {
+  fill: transparent;
+  stroke: transparent;
+}
+
+.spot {
+  cursor: pointer;
+}
+
+.spot:focus {
+  outline: none;
+}
+
+.spot:focus-visible .hit {
+  stroke: var(--pencil);
+  stroke-width: 1.4;
+  stroke-dasharray: 6 5;
+}
+
+.spot-label {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .room-stack {
@@ -263,7 +332,10 @@ p {
 }
 
 .obj:hover .underline,
-.obj:focus-visible .underline {
+.obj:focus-visible .underline,
+.spot:hover .underline,
+.spot:focus-visible .underline,
+.spot.is-hover .underline {
   stroke-dashoffset: 0;
 }
 
@@ -326,8 +398,67 @@ p {
   }
 
   .obj:hover .art,
-  .obj:focus-visible .art {
+  .obj:focus-visible .art,
+  .spot:hover .spot-label,
+  .spot:focus-visible .spot-label,
+  .spot.is-hover .spot-label {
     animation: wiggle 0.48s ease;
+  }
+
+  .room-photo.is-drawing .room-lines {
+    -webkit-mask-image: url("assets/room/wipe.png");
+    mask-image: url("assets/room/wipe.png");
+    -webkit-mask-size: 320% 100%;
+    mask-size: 320% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    -webkit-mask-mode: luminance;
+    mask-mode: luminance;
+    animation: pencil 2.15s linear forwards;
+  }
+
+  .room-photo.is-drawing .room-shade {
+    opacity: 0;
+    animation: fill 3.3s linear forwards;
+  }
+
+  .room-photo.is-drawing .room-ui {
+    opacity: 0;
+    animation: labels 3.3s linear forwards;
+  }
+}
+
+@keyframes fill {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  86%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes labels {
+  0%,
+  78% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes pencil {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
   }
 }
 
@@ -338,6 +469,19 @@ p {
     animation: none !important;
     stroke-dashoffset: 0 !important;
   }
+
+  .room-photo.is-drawing .room-shade,
+  .room-photo.is-drawing .room-ui {
+    opacity: 1;
+    animation: none !important;
+  }
+
+  .room-photo.is-drawing .room-lines {
+    animation: none !important;
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 0;
+  }
 }
 
 .leaf {
@@ -345,21 +489,7 @@ p {
   inset: 0;
   z-index: 20;
   background-color: var(--paper);
-  background-image:
-    linear-gradient(
-      90deg,
-      transparent 2.4rem,
-      var(--margin) 2.4rem,
-      var(--margin) calc(2.4rem + 1px),
-      transparent calc(2.4rem + 1px)
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent calc(var(--line) - 1px),
-      var(--rule) calc(var(--line) - 1px),
-      var(--rule) var(--line)
-    );
+  background-image: linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
   transform-origin: left center;
   animation: turn 0.52s ease-in forwards;
   box-shadow: 12px 0 28px rgba(30, 28, 22, 0.12);
@@ -578,13 +708,7 @@ dialog.lightbox {
   padding: 1rem 1.15rem 1.35rem;
   color: var(--ink);
   background-color: var(--paper);
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(var(--line) - 1px),
-    var(--rule) calc(var(--line) - 1px),
-    var(--rule) var(--line)
-  );
+  background-image: linear-gradient(180deg, var(--paper), var(--paper-deep));
   box-shadow: 0 18px 50px rgba(30, 28, 22, 0.18);
 }
 
@@ -634,36 +758,24 @@ dialog button {
     font-size: 17px;
   }
 
-  body {
-    background-image:
-      linear-gradient(
-        90deg,
-        transparent 1.15rem,
-        var(--margin) 1.15rem,
-        var(--margin) calc(1.15rem + 1px),
-        transparent calc(1.15rem + 1px)
-      ),
-      repeating-linear-gradient(
-        to bottom,
-        transparent 0,
-        transparent calc(var(--line) - 1px),
-        var(--rule) calc(var(--line) - 1px),
-        var(--rule) var(--line)
-      );
-  }
-
   .home {
     min-height: 0;
     display: block;
-    padding: 0.35rem 0.4rem 2rem 1.35rem;
+    padding: 0.35rem 0.4rem 2rem;
   }
 
   .sheet {
-    padding: 1rem 0.35rem 2.5rem 1.7rem;
+    padding: 1rem 1rem 2.5rem;
   }
 
+  .room-photo,
   .room-wide {
     display: none;
+  }
+
+  .home {
+    background-image: none;
+    background-color: transparent;
   }
 
   .room-stack {
