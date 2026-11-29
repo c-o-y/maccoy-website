@@ -318,11 +318,22 @@ def arrow(x1, y1, x2, y2, bend, seed):
 def floor_and_cables(kind):
     p = Pen(41 if kind == "wide" else 47)
     if kind == "wide":
-        shades = [(470, 668, 150, 36, 16), (690, 728, 300, 40, 22), (1268, 668, 130, 32, 12)]
-        cables = [((760, 700), 160, 2, 11), ((1000, 712), 80, 2, 8)]
+        # One room: a faint wall dropping into a loose floor line.
+        floor_y = 752
+        p.line(36, 48, 30, floor_y + 2, sw=1.2, amp=1.8, passes=1)
+        p.line(44, 90, 38, floor_y - 30, sw=1.0, amp=1.5, passes=1)
+        p.line(28, floor_y, 1448, floor_y - 8, sw=1.45, amp=2.1, passes=2)
+        p.line(26, floor_y - 16, 36, floor_y + 8, sw=1.25, amp=0.7, passes=1)
+        shades = [(520, 736, 140, 32, 20), (640, 738, 340, 34, 28), (1276, 736, 140, 30, 16)]
+        cables = [((720, 728), 170, 2, 9), ((980, 734), 90, 2, 7)]
     else:
-        shades = [(140, 680, 130, 32, 12), (24, 1172, 250, 40, 16), (150, 2048, 90, 28, 8)]
-        cables = [((50, 1218), 150, 2, 9)]
+        # Stacked panels: a short floor under each thing that stands, a wall tick behind the shelf.
+        p.line(18, 36, 16, 300, sw=1.15, amp=1.5, passes=1)
+        p.line(14, 668, 340, 674, sw=1.35, amp=1.7, passes=2)
+        p.line(20, 1164, 400, 1172, sw=1.35, amp=1.7, passes=2)
+        p.line(120, 2044, 280, 2050, sw=1.35, amp=1.6, passes=2)
+        shades = [(150, 666, 140, 28, 14), (30, 1160, 260, 32, 18), (150, 2038, 110, 26, 10)]
+        cables = [((48, 1190), 150, 2, 8)]
     for x, y, w, h, n in shades:
         p.shade(x, y, w, h, n)
     for (x, y), length, waves, amp in cables:
@@ -347,24 +358,24 @@ WIDE = {
             "href": "making/",
             "label": "Making",
             "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
-            "label_at": (78, 392),
-            "label_rot": -8,
-            "underline": 176,
-            "hit": (48, 150, 300, 280),
-            "parts": [("shelf", 80, 268, 1, -1.2), ("camera", 112, 214, 1, -2), ("pot", 214, 218, 1, 3)],
-            "arrow": (168, 368, 176, 278, 26, 101),
+            "label_at": (70, 680),
+            "label_rot": -7,
+            "underline": 190,
+            "hit": (40, 250, 460, 460),
+            "parts": [("shelf", 72, 500, 1.8, -0.6), ("camera", 112, 385, 1.8, -1.2), ("pot", 292, 387, 1.8, 2)],
+            "arrow": (175, 650, 200, 540, 30, 101),
         },
         {
             "id": "writing",
             "href": "writing/",
             "label": "Writing",
             "aria": "Writing. Essays.",
-            "label_at": (318, 448),
-            "label_rot": 6,
+            "label_at": (500, 400),
+            "label_rot": 4,
             "underline": 186,
-            "hit": (300, 390, 280, 360),
-            "parts": [("chair", 500, 560, 1, 1.4)],
-            "arrow": (430, 470, 540, 575, -28, 102),
+            "hit": (490, 360, 250, 410),
+            "parts": [("chair", 560, 636, 1, 1)],
+            "arrow": (640, 430, 590, 560, 18, 102),
         },
         {
             "id": "building",
@@ -376,9 +387,9 @@ WIDE = {
             "underline": 210,
             "hit": (640, 300, 460, 500),
             "parts": [
-                ("desk", 660, 612, 1, -0.6),
-                ("laptop", 700, 594, 1, -1),
-                ("player", 888, 516, 1, 2),
+                ("desk", 700, 612, 1, -0.4),
+                ("laptop", 740, 594, 1, -1),
+                ("player", 900, 504, 1, 1.5),
             ],
             "arrow": (900, 455, 940, 530, 22, 103),
         },
@@ -403,8 +414,8 @@ WIDE = {
             "label_rot": -6,
             "underline": 150,
             "hit": (1060, 90, 380, 620),
-            "parts": [("door", 1272, 96, 1, 0.4)],
-            "arrow": (1205, 400, 1360, 392, 20, 105),
+            "parts": [("door", 1268, 176, 1, 0.3)],
+            "arrow": (1188, 430, 1368, 490, 18, 105),
         },
     ],
 }
@@ -417,24 +428,24 @@ STACK = {
             "href": "making/",
             "label": "Making",
             "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
-            "label_at": (36, 300),
+            "label_at": (36, 312),
             "label_rot": -6,
             "underline": 168,
-            "hit": (16, 36, 420, 300),
-            "parts": [("shelf", 48, 168, 1.15, -1), ("camera", 78, 108, 1.15, -2), ("pot", 210, 112, 1.15, 2)],
-            "arrow": (150, 276, 168, 196, 22, 201),
+            "hit": (12, 36, 430, 310),
+            "parts": [("shelf", 36, 210, 1.55, -0.6), ("camera", 68, 111, 1.55, -1.2), ("pot", 220, 112, 1.55, 2)],
+            "arrow": (140, 292, 155, 230, 18, 201),
         },
         {
             "id": "writing",
             "href": "writing/",
             "label": "Writing",
             "aria": "Writing. Essays.",
-            "label_at": (36, 390),
+            "label_at": (36, 420),
             "label_rot": 4,
             "underline": 180,
-            "hit": (12, 340, 430, 340),
+            "hit": (12, 390, 430, 340),
             "parts": [("chair", 150, 560, 1.0, 0.6)],
-            "arrow": (150, 410, 190, 500, 16, 202),
+            "arrow": (160, 448, 190, 520, 14, 202),
         },
         {
             "id": "building",
