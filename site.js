@@ -160,7 +160,9 @@
       if (!pick) {
         var last = "";
         try { last = sessionStorage.getItem("room-variant") || ""; } catch (err) {}
-        var pool = list.filter(function (variant) { return variant.id !== last; });
+        var pool = list.filter(function (variant) {
+          return variant.pool !== false && variant.id !== last;
+        });
         if (!pool.length) pool = list;
         pick = pool[Math.floor(Math.random() * pool.length)];
       }

@@ -448,6 +448,7 @@
     },
     {
       "id": "corner",
+      "pool": false,
       "source": "assets/room/sources/corner.jpg",
       "image": "assets/room/corner.webp",
       "lines": "assets/room/corner-lines.webp",
@@ -560,6 +561,7 @@
     },
     {
       "id": "attic",
+      "pool": false,
       "source": "assets/room/sources/attic.jpg",
       "image": "assets/room/attic.webp",
       "lines": "assets/room/attic-lines.webp",

@@ -10,3 +10,4 @@
 - v7: Four more rooms — window, loft, corner, attic — on the grey, with the painting in each frame. Not published.
 - v8: Rooms draw themselves stroke by stroke, as a loose study. Not published.
 - v9: Strokes join into smooth, tapered gestures, each object keeps an outline, and the frame holds a graphite sketch of the painting. Not published.
+- v10: Smoother strokes, a figure in the frame, and the attic and corner left out of the rotation. Not published.

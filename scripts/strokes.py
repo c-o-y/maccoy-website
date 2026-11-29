@@ -261,12 +261,41 @@ def resample(pts, step=8.0):
     ])
 
 
-def ribbon_and_curve(pts, max_w):
+def curvature_noise(points):
+    """Heading change per 10px. A corner or a circle stays low; a scribble does not."""
+    pts = np.asarray(points, dtype=np.float64)
+    if len(pts) < 4:
+        return 0.0
+    delta = np.diff(pts, axis=0)
+    seg = np.hypot(delta[:, 0], delta[:, 1])
+    good = seg > 2.0
+    if int(good.sum()) < 3:
+        return 0.0
+    ang = np.arctan2(delta[good, 1], delta[good, 0])
+    turn = np.diff(ang)
+    turn = (turn + np.pi) % (2 * np.pi) - np.pi
+    return float(np.degrees(np.abs(turn)).sum() / max(path_length(pts) / 10.0, 1.0))
+
+
+def calm(points, window=9, eps=5.2):
+    """Fewer points, and a wider tolerance, so an edge is one smooth gesture."""
+    pts = np.asarray(points, dtype=np.float64)
+    if len(pts) < 3:
+        return pts
+    return rdp(smooth(pts, window), eps)
+
+
+def ribbon_and_curve(pts, max_w, faithful=False):
     """Smooth cubic through the gesture, plus a tapered filled outline."""
     length = path_length(np.asarray(pts, dtype=np.float64))
-    # Short gestures (a figure inside a small frame, a platter) keep their shape.
-    step = 9.0 if length > 90 else max(2.6, length / 7.0)
-    samples = resample(smooth(pts, 5 if length > 90 else 3), step)
+    if faithful:
+        # Hand-authored strokes stay close to the points that were drawn.
+        step = max(2.0, length / 12.0)
+        window = 3
+    else:
+        step = 12.0 if length > 80 else max(4.5, length / 5.5)
+        window = 9
+    samples = resample(smooth(pts, window), step)
     if len(samples) < 2:
         return None
     if len(samples) == 2:
@@ -299,6 +328,11 @@ def ribbon_and_curve(pts, max_w):
         normal = np.array([-tang[1], tang[0]])
         left.append(point + normal * (width / 2))
         right.append(point - normal * (width / 2))
+    left = np.asarray(left)
+    right = np.asarray(right)
+    if not faithful and len(left) > 7:
+        left = smooth(left, 5)
+        right = smooth(right, 5)
     outline = np.vstack([left, right[::-1]])
     return cubics, outline
 
@@ -504,8 +538,10 @@ def longest_closed(lum, scale, hotspots):
             if path_length(pts) >= 36:
                 closed.append(pts)
         closed.sort(key=path_length, reverse=True)
-        for pts in closed[:2]:
-            kept.append((spot["id"], smooth(pts, 5)))
+        for pts in closed[:1]:
+            pts = calm(pts, 7, 6.0)
+            if path_length(pts) >= 40 and curvature_noise(pts) <= 42:
+                kept.append((spot["id"], pts))
     return kept
 
 
@@ -542,56 +578,52 @@ def emphasis_outlines(variant_id):
     ]
 
 
-# A loose study of the painting, in a 100 by 82 box: a man in a hat walking
-# away, a dog beside him, a path, a few trees, and hatch for snow and shadow.
+def _oval(cx, cy, rx, ry, n=18):
+    t = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    return [(cx + rx * np.cos(a), cy + ry * np.sin(a)) for a in t]
+
+
+# Hand-drawn study of the painting, in a 0–100 box. Strokes stay separate so
+# the hat, coat, legs, dog and trees cannot close up into a face.
 PICTURE = [
-    ("picture", 0.9, [(4, 34), (28, 31), (52, 35), (76, 31), (98, 34)]),
-    ("picture", 0.8, [(8, 34), (10, 22), (6, 14), (16, 12), (22, 22), (14, 34)]),
-    ("picture", 0.75, [(70, 34), (72, 20), (78, 12), (86, 20), (80, 34)]),
-    ("picture", 0.65, [(88, 33), (92, 24), (97, 30)]),
-    ("picture", 0.85, [(12, 80), (32, 64), (44, 48), (48, 40)]),
-    ("picture", 0.85, [(90, 80), (70, 62), (58, 46), (54, 40)]),
-    ("picture", 1.05, [(26, 56), (18, 62), (22, 74), (36, 72), (38, 58), (30, 52)]),
-    ("picture", 0.75, [(20, 56), (14, 48), (20, 44), (28, 52)]),
-    ("picture", 0.5, [(22, 72), (20, 78)]),
-    ("picture", 1.2, [(40, 46), (38, 56), (42, 68), (62, 68), (66, 56), (64, 44), (52, 42)]),
-    ("picture", 0.8, [(46, 66), (44, 80)]),
-    ("picture", 0.8, [(58, 66), (60, 80)]),
-    ("picture-blue", 1.05, [(40, 44), (46, 38), (54, 35), (62, 38), (66, 44), (58, 47), (46, 47)]),
-    ("picture-blue", 0.7, [(48, 38), (54, 32), (60, 38)]),
-    ("hatch", 0.5, [(10, 62), (24, 68)]),
-    ("hatch", 0.5, [(28, 78), (42, 74)]),
-    ("hatch", 0.5, [(64, 70), (78, 66)]),
-    ("hatch", 0.5, [(68, 78), (82, 74)]),
-    ("hatch", 0.45, [(46, 78), (58, 82)]),
+    ("picture", 0.8, [(2, 24), (98, 22)]),
+    ("picture", 0.75, [(14, 24), (13, 3)]),
+    ("picture", 0.55, [(13, 8), (4, 4)]),
+    ("picture", 0.55, [(13, 11), (23, 5)]),
+    ("picture", 0.7, [(74, 23), (75, 11)]),
+    ("picture", 0.5, [(75, 14), (82, 9)]),
+    ("picture", 0.75, [(88, 24), (89, 4)]),
+    ("picture", 0.55, [(89, 10), (80, 5)]),
+    ("picture", 0.55, [(89, 9), (97, 4)]),
+    ("picture", 0.75, [(6, 98), (36, 78)]),
+    ("picture", 0.75, [(94, 98), (66, 80)]),
+    ("picture", 1.15, [(36, 72), (34, 54), (38, 42), (50, 39), (62, 42), (66, 54), (64, 72)]),
+    ("picture", 0.95, [(44, 72), (40, 97)]),
+    ("picture", 0.95, [(56, 72), (60, 97)]),
+    ("picture", 0.9, [(30, 64), (16, 60), (8, 56), (5, 62), (12, 68), (26, 70)]),
+    ("picture", 0.55, [(12, 68), (11, 80)]),
+    ("picture", 0.55, [(22, 69), (23, 81)]),
+    ("picture", 0.5, [(28, 66), (34, 58)]),
+    ("picture-blue", 1.2, _oval(50, 40, 15, 3.6, 22)),
+    ("picture-blue", 0.95, _oval(50, 34.5, 6, 3.6, 16)),
+    ("hatch", 0.4, [(16, 90), (28, 94)]),
+    ("hatch", 0.4, [(72, 92), (84, 96)]),
 ]
 
 
 def picture_strokes(frame):
-    """Fit the painting study inside the frame opening."""
+    """Scale the hand-drawn study so it fills the frame opening."""
     if not frame or len(frame) != 4:
         return []
     x, y, w, h = frame
-    inset = 0.06
-    ax, ay = x + w * inset, y + h * inset
-    aw, ah = w * (1 - 2 * inset), h * (1 - 2 * inset)
-    scene_w, scene_h = 100.0, 82.0
-    if aw / max(ah, 1) > scene_w / scene_h:
-        sh = ah
-        sw = ah * scene_w / scene_h
-    else:
-        sw = aw
-        sh = sw * scene_h / scene_w
-    ox = ax + (aw - sw) / 2
-    oy = ay + (ah - sh) / 2
-    base = max(0.8, sw / 78.0)
+    inset = 0.07
+    ox, oy = x + w * inset, y + h * inset
+    sw, sh = w * (1 - 2 * inset), h * (1 - 2 * inset)
+    base = max(0.65, min(sw, sh) / 62.0)
     strokes = []
     for kind, scale, pts in PICTURE:
         arr = np.asarray(pts, dtype=np.float64)
-        mapped = np.column_stack([
-            ox + arr[:, 0] / scene_w * sw,
-            oy + arr[:, 1] / scene_h * sh,
-        ])
+        mapped = np.column_stack([ox + arr[:, 0] / 100.0 * sw, oy + arr[:, 1] / 100.0 * sh])
         strokes.append((kind, "about", base * scale, mapped))
     return strokes
 
@@ -654,7 +686,14 @@ def trace_room(source, hotspots, width, height, seed=11, frame=None, variant_id=
     edge = mag > np.percentile(mag, 93.5 if busy else 90)
     edge = morphology.remove_small_objects(edge, max_size=14)
     edge = morphology.skeletonize(edge)
-    raw = join_strokes(skeleton_strokes(edge, scale, 10), gap=12, max_ang=25)
+    raw = join_strokes(skeleton_strokes(edge, scale, 14), gap=16, max_ang=28)
+    kept_raw = []
+    for pts in raw:
+        pts = calm(pts, 9, 5.4)
+        if path_length(pts) < 40 or curvature_noise(pts) > 34:
+            continue
+        kept_raw.append(pts)
+    raw = kept_raw
 
     ghosts = []
     for pts in sorted(raw, key=path_length, reverse=True):
@@ -671,12 +710,14 @@ def trace_room(source, hotspots, width, height, seed=11, frame=None, variant_id=
 
     contours = []
     for pts in raw:
-        if path_length(pts) < 48 and not hits_hotspot(pts, hotspots):
+        if path_length(pts) < 70 and not hits_hotspot(pts, hotspots):
             continue
-        if path_length(pts) >= 28:
+        if path_length(pts) >= 44:
             contours.append(pts)
     for group, pts in object_silhouettes(lum, scale, hotspots, 100 if busy else 190):
-        contours.append(pts)
+        pts = calm(pts, 7, 4.8)
+        if path_length(pts) >= 36 and curvature_noise(pts) <= 46:
+            contours.append(pts)
     for group, pts in longest_closed(lum, scale, hotspots):
         contours.append(pts)
     emphasis = emphasis_outlines(variant_id)
@@ -712,7 +753,7 @@ def trace_room(source, hotspots, width, height, seed=11, frame=None, variant_id=
         grouped.setdefault(group_of(pts, hotspots), []).append(pts)
     for name in order_names:
         for pts in sorted(grouped.get(name, []), key=path_length, reverse=True):
-            strokes.append(("contour", name, stroke_width(pts, 1.25), jitter(pts, rng, 0.4)))
+            strokes.append(("contour", name, stroke_width(pts, 1.15), jitter(pts, rng, 0.12)))
     for pts in marks:
         strokes.append(("mark", group_of(pts, hotspots), stroke_width(pts, 0.75), jitter(pts, rng, 0.25)))
     # Darker hatching last, so the shadow goes down after the outline.
@@ -749,7 +790,8 @@ def write_svg(strokes, size, dest):
         "picture-blue": ("#3c5a86", 0.7),
     }
     for i, (kind, group, width, pts) in enumerate(strokes):
-        fitted = ribbon_and_curve(pts, max(width, 1.1 if kind == "contour" else 0.8))
+        faithful = str(kind).startswith("picture")
+        fitted = ribbon_and_curve(pts, max(width, 0.9 if faithful else (1.05 if kind == "contour" else 0.75)), faithful)
         if not fitted:
             continue
         cubics, outline = fitted
@@ -770,7 +812,7 @@ def write_svg(strokes, size, dest):
         "<defs>",
         '<filter id="pencil" x="-3%" y="-3%" width="106%" height="106%">',
         '<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="n"/>',
-        '<feDisplacementMap in="SourceGraphic" in2="n" scale="0.35" xChannelSelector="R" yChannelSelector="G"/>',
+        '<feDisplacementMap in="SourceGraphic" in2="n" scale="0.18" xChannelSelector="R" yChannelSelector="G"/>',
         "</filter>",
         *masks,
         "</defs>",
@@ -797,7 +839,8 @@ def write_preview(strokes, size, dest):
         "picture-blue": (60, 90, 134),
     }
     for kind, _, width, pts in strokes:
-        fitted = ribbon_and_curve(pts, max(width, 1.1 if kind == "contour" else 0.8))
+        faithful = str(kind).startswith("picture")
+        fitted = ribbon_and_curve(pts, max(width, 0.9 if faithful else (1.05 if kind == "contour" else 0.75)), faithful)
         if not fitted:
             continue
         _, outline = fitted
