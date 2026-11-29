@@ -196,8 +196,51 @@ p {
   overflow: visible;
 }
 
-.room-reveal {
+.room-stage {
   position: relative;
+  aspect-ratio: 1280 / 720;
+}
+
+.room-strokes {
+  position: absolute;
+  inset: 0;
+}
+
+.room-strokes svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.room-strokes path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.room-strokes path[data-kind="ghost"] {
+  stroke: var(--pencil);
+  opacity: 0.32;
+}
+
+.room-strokes path[data-kind="hatch"] {
+  opacity: 0.72;
+}
+
+.room-painting {
+  position: absolute;
+  left: 81.88%;
+  top: 11.67%;
+  width: 10.63%;
+  height: 17.22%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.room-photo:not(.is-drawing) .room-painting {
+  opacity: 1;
 }
 
 .room-shade,
@@ -426,7 +469,7 @@ p {
 
   .room-photo.is-drawing .room-ui {
     opacity: 0;
-    animation: labels 3.3s linear forwards;
+    animation: labels 5.6s linear forwards;
   }
 }
 

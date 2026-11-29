@@ -2,8 +2,11 @@
   "variants": [
     {
       "id": "study",
+      "source": "assets/room/sources/study.jpg",
       "image": "assets/room/room.webp",
       "lines": "assets/room/room-lines.webp",
+      "strokes": "assets/room/study.svg",
+      "frame": [1048, 84, 136, 124],
       "width": 1280,
       "height": 720,
       "hotspots": [

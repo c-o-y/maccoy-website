@@ -67,14 +67,80 @@
     );
   }
 
+  function placePainting(photo, variant) {
+    var paint = photo.querySelector(".room-painting");
+    var frame = variant.frame;
+    if (!paint || !frame || !variant.width || !variant.height) return;
+    paint.style.left = (frame[0] / variant.width * 100) + "%";
+    paint.style.top = (frame[1] / variant.height * 100) + "%";
+    paint.style.width = (frame[2] / variant.width * 100) + "%";
+    paint.style.height = (frame[3] / variant.height * 100) + "%";
+  }
+
+  function playStrokes(svg) {
+    var photo = svg.closest(".room-photo");
+    var paint = photo ? photo.querySelector(".room-painting") : null;
+    var paths = Array.prototype.slice.call(svg.querySelectorAll("path"));
+    if (!paths.length) return;
+    if (reduce || drawn || (photo && !photo.classList.contains("is-drawing"))) {
+      paths.forEach(function (p) {
+        p.style.animation = "none";
+        p.style.strokeDashoffset = "0";
+      });
+      if (paint) paint.style.opacity = "1";
+      return;
+    }
+    var lengths = paths.map(function (p) { return p.getTotalLength() || 1; });
+    var totalLen = lengths.reduce(function (sum, n) { return sum + n; }, 0);
+    var budget = 5.1;
+    var hands = 4;
+    var cursor = 0;
+    var last = 0;
+    paths.forEach(function (p, i) {
+      var dur = Math.max(0.11, (lengths[i] / totalLen) * budget * hands);
+      var delay = cursor;
+      cursor += dur / hands;
+      last = Math.max(last, delay + dur);
+      p.style.strokeDasharray = String(lengths[i]);
+      p.style.strokeDashoffset = String(lengths[i]);
+      p.style.animation = "draw " + dur.toFixed(3) + "s " + delay.toFixed(3) + "s linear forwards";
+    });
+    if (paint) {
+      paint.style.opacity = "0";
+      paint.style.animation = "ink-in 0.7s " + Math.max(0, last - 0.35).toFixed(3) + "s ease forwards";
+    }
+    var at = new URLSearchParams(location.search).get("t");
+    if (at) {
+      requestAnimationFrame(function () {
+        photo.getAnimations({ subtree: true }).forEach(function (anim) {
+          anim.pause();
+          anim.currentTime = Number(at);
+        });
+      });
+    }
+  }
+
+  function loadStrokes(photo, url) {
+    var host = photo.querySelector(".room-strokes");
+    if (!host) return;
+    fetch(url)
+      .then(function (res) { return res.text(); })
+      .then(function (markup) {
+        host.innerHTML = markup;
+        var svg = host.querySelector("svg");
+        if (svg) playStrokes(svg);
+      })
+      .catch(function () {});
+  }
+
   function applyVariant(variant) {
     var photo = document.querySelector(".room-photo");
-    if (!photo || photo.getAttribute("data-variant") === variant.id) return;
+    if (!photo) return;
+    var same = photo.getAttribute("data-variant") === variant.id;
     photo.setAttribute("data-variant", variant.id);
-    var shade = photo.querySelector(".room-shade");
-    var lines = photo.querySelector(".room-lines");
-    if (shade) shade.src = variant.image;
-    if (lines) lines.src = variant.lines;
+    placePainting(photo, variant);
+    if (variant.strokes) loadStrokes(photo, variant.strokes);
+    if (same) return;
     var svg = photo.querySelector(".room-ui");
     if (!svg) return;
     svg.setAttribute("viewBox", "0 0 " + variant.width + " " + variant.height);
@@ -82,17 +148,8 @@
   }
 
   var photo = document.querySelector(".room-photo");
-  var sketchAt = new URLSearchParams(location.search).get("t");
-  if (photo && photo.getClientRects().length && (reduce || drawn)) {
+  if (photo && (reduce || drawn)) {
     photo.classList.remove("is-drawing");
-  }
-  if (photo && sketchAt && !drawn) {
-    requestAnimationFrame(function () {
-      photo.getAnimations({ subtree: true }).forEach(function (anim) {
-        anim.pause();
-        anim.currentTime = Number(sketchAt);
-      });
-    });
   }
   var hoverName = new URLSearchParams(location.search).get("hover");
   if (hoverName) {
@@ -104,7 +161,13 @@
     .then(function (data) {
       var list = data.variants || [];
       if (!list.length) return;
-      applyVariant(list[Math.floor(Math.random() * list.length)]);
+      var last = "";
+      try { last = sessionStorage.getItem("room-variant") || ""; } catch (err) {}
+      var pool = list.filter(function (variant) { return variant.id !== last; });
+      if (!pool.length) pool = list;
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      try { sessionStorage.setItem("room-variant", pick.id); } catch (err) {}
+      applyVariant(pick);
     })
     .catch(function () {});
 
