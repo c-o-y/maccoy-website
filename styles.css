@@ -212,35 +212,14 @@ p {
   height: 100%;
 }
 
-.room-strokes path {
+.room-strokes path.ribbon {
+  stroke: none;
+}
+
+.room-strokes path.reveal {
   fill: none;
-  stroke: var(--ink);
+  stroke: #fff;
   stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.room-strokes path[data-kind="ghost"] {
-  stroke: var(--pencil);
-  opacity: 0.32;
-}
-
-.room-strokes path[data-kind="hatch"] {
-  opacity: 0.72;
-}
-
-.room-painting {
-  position: absolute;
-  left: 81.88%;
-  top: 11.67%;
-  width: 10.63%;
-  height: 17.22%;
-  object-fit: cover;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.room-photo:not(.is-drawing) .room-painting {
-  opacity: 1;
 }
 
 .room-reveal {

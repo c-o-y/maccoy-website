@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import distance_transform_edt, gaussian_filter, label
 from skimage import filters, morphology
+from skimage.measure import find_contours
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -176,10 +177,235 @@ def skeleton_strokes(mask, scale, min_len):
     for path in raw:
         pts = np.array(path, dtype=np.float64) * scale
         pts = smooth(pts, 3)
-        pts = rdp(pts, RDP_EPS * 0.85)
         if path_length(pts) >= min_len:
             strokes.append(pts)
     return strokes
+
+
+def _unit(v):
+    n = float(np.hypot(v[0], v[1]))
+    if n < 1e-6:
+        return np.array([1.0, 0.0])
+    return np.asarray(v, dtype=np.float64) / n
+
+
+def _angle(a, b):
+    d = float(np.clip(np.dot(_unit(a), _unit(b)), -1, 1))
+    return float(np.degrees(np.arccos(d)))
+
+
+def join_strokes(strokes, gap=12, max_ang=25):
+    """Chain segments that nearly touch and head the same way into one gesture."""
+    items = [np.asarray(s, dtype=np.float64) for s in strokes if len(s) >= 2]
+    cell = gap
+    while len(items) > 1:
+        ends = []
+        buckets = {}
+        for i, pts in enumerate(items):
+            for flip in (False, True):
+                A = pts[::-1] if flip else pts
+                tip = A[-1]
+                key = (int(tip[0] // cell), int(tip[1] // cell))
+                ends.append((i, flip, tip, A[-1] - A[max(0, len(A) - 4)]))
+                buckets.setdefault(key, []).append(len(ends) - 1)
+        best = None
+        for ei, (i, fi, tip, da) in enumerate(ends):
+            gx, gy = int(tip[0] // cell), int(tip[1] // cell)
+            for ox in (-1, 0, 1):
+                for oy in (-1, 0, 1):
+                    for ej in buckets.get((gx + ox, gy + oy), ()):
+                        j, fj, other, db = ends[ej]
+                        if i == j:
+                            continue
+                        dist = float(np.hypot(*(tip - other)))
+                        # The two tips head into the join, so their directions oppose.
+                        if dist > gap or _angle(da, -db) > max_ang:
+                            continue
+                        # ends store the tip we would connect, so both are "ends".
+                        # Connecting two ends means one stroke is flipped relative to the stored flip.
+                        if best is None or dist < best[0]:
+                            best = (dist, i, fi, j, fj)
+        if best is None:
+            break
+        _, i, fi, j, fj = best
+        # fi means items[i] was reversed to put this tip at the end.
+        # The other tip is also an end, so reverse j as stored, then reverse the whole
+        # second stroke so its tip becomes the start.
+        A = items[i][::-1] if fi else items[i]
+        B = items[j][::-1] if fj else items[j]
+        B = B[::-1]
+        merged = np.vstack([A, B[1:]]) if np.hypot(*(A[-1] - B[0])) < 1.5 else np.vstack([A, B])
+        for k in sorted((i, j), reverse=True):
+            items.pop(k)
+        items.append(merged)
+    return items
+
+
+def resample(pts, step=8.0):
+    pts = np.asarray(pts, dtype=np.float64)
+    if len(pts) < 2:
+        return pts
+    seg = np.hypot(*(np.diff(pts, axis=0).T))
+    dist = np.concatenate([[0.0], np.cumsum(seg)])
+    total = float(dist[-1])
+    if total < step * 1.5:
+        return pts
+    samples = np.arange(0, total, step)
+    if total - samples[-1] > step * 0.35:
+        samples = np.append(samples, total)
+    else:
+        samples[-1] = total
+    return np.column_stack([
+        np.interp(samples, dist, pts[:, 0]),
+        np.interp(samples, dist, pts[:, 1]),
+    ])
+
+
+def ribbon_and_curve(pts, max_w):
+    """Smooth cubic through the gesture, plus a tapered filled outline."""
+    length = path_length(np.asarray(pts, dtype=np.float64))
+    # Short gestures (a figure inside a small frame, a platter) keep their shape.
+    step = 9.0 if length > 90 else max(2.6, length / 7.0)
+    samples = resample(smooth(pts, 5 if length > 90 else 3), step)
+    if len(samples) < 2:
+        return None
+    if len(samples) == 2:
+        samples = np.vstack([samples[0], (samples[0] + samples[1]) / 2, samples[1]])
+    p = np.vstack([samples[0], samples, samples[-1]])
+    cubics = []
+    dense = []
+    for i in range(1, len(p) - 2):
+        p0, p1, p2, p3 = p[i - 1], p[i], p[i + 1], p[i + 2]
+        b1 = p1 + (p2 - p0) / 6.0
+        b2 = p2 - (p3 - p1) / 6.0
+        cubics.append((p1, b1, b2, p2))
+        for t in np.linspace(0, 1, 6, endpoint=False):
+            u = 1 - t
+            dense.append(u ** 3 * p1 + 3 * u ** 2 * t * b1 + 3 * u * t ** 2 * b2 + t ** 3 * p2)
+    dense.append(samples[-1])
+    dense = np.asarray(dense)
+    left, right = [], []
+    n = len(dense)
+    for i, point in enumerate(dense):
+        t = i / max(n - 1, 1)
+        width = max_w * (0.16 + 0.84 * np.sin(np.pi * t) ** 0.72)
+        if i == 0:
+            tang = dense[1] - dense[0]
+        elif i == n - 1:
+            tang = dense[-1] - dense[-2]
+        else:
+            tang = dense[i + 1] - dense[i - 1]
+        tang = _unit(tang)
+        normal = np.array([-tang[1], tang[0]])
+        left.append(point + normal * (width / 2))
+        right.append(point - normal * (width / 2))
+    outline = np.vstack([left, right[::-1]])
+    return cubics, outline
+
+
+def curve_d(cubics):
+    p0 = cubics[0][0]
+    cmds = [f"M {p0[0]:.1f} {p0[1]:.1f}"]
+    for _, b1, b2, b3 in cubics:
+        cmds.append(f"C {b1[0]:.1f} {b1[1]:.1f} {b2[0]:.1f} {b2[1]:.1f} {b3[0]:.1f} {b3[1]:.1f}")
+    return " ".join(cmds)
+
+
+def outline_d(poly):
+    cmds = [f"M {poly[0, 0]:.1f} {poly[0, 1]:.1f}"]
+    cmds.extend(f"L {x:.1f} {y:.1f}" for x, y in poly[1:])
+    cmds.append("Z")
+    return " ".join(cmds)
+
+
+def hits_hotspot(pts, hotspots, pad=28):
+    c = centroid(pts)
+    for spot in hotspots:
+        x, y, w, h = spot["hit"]
+        if x - pad <= c[0] <= x + w + pad and y - pad <= c[1] <= y + h + pad:
+            return True
+    return False
+
+
+def object_silhouettes(lum, scale, hotspots, level=190):
+    """A readable outline for each solid thing inside a portal."""
+    ink = gaussian_filter(lum, 0.5) < level
+    labeled, n = label(ink)
+    kept = []
+    for spot in hotspots:
+        x, y, w, h = spot["hit"]
+        found = []
+        for i in range(1, n + 1):
+            ys, xs = np.nonzero(labeled == i)
+            if len(xs) < 28:
+                continue
+            if not (x / scale <= xs.mean() <= (x + w) / scale and y / scale <= ys.mean() <= (y + h) / scale):
+                continue
+            y0, y1 = int(ys.min()), int(ys.max()) + 1
+            x0, x1 = int(xs.min()), int(xs.max()) + 1
+            if y1 - y0 < 3 or x1 - x0 < 3:
+                continue
+            crop = np.zeros((y1 - y0, x1 - x0), dtype=float)
+            crop[ys - y0, xs - x0] = 1
+            curves = find_contours(crop, 0.5)
+            if not curves:
+                continue
+            curve = max(curves, key=len)
+            outer = np.column_stack([curve[:, 1] + x0, curve[:, 0] + y0]) * scale
+            perim = max(path_length(outer) / scale, 1)
+            circ = 4 * np.pi * len(xs) / (perim * perim)
+            filled = len(xs) / perim > 2.0
+            if filled or circ > 0.28:
+                pts = outer
+            else:
+                bits = skeleton_strokes(crop.astype(bool), 1.0, 12)
+                if not bits:
+                    continue
+                pts = max(bits, key=path_length)
+                pts = np.column_stack([pts[:, 0] + x0, pts[:, 1] + y0]) * scale
+            if len(pts) > 24:
+                cut = max(3, len(pts) // 16)
+                pts = pts[cut:-cut]
+            if path_length(pts) >= 30:
+                found.append(pts)
+        found.sort(key=path_length, reverse=True)
+        for pts in found[:7]:
+            kept.append((spot["id"], smooth(pts, 5)))
+    # Dark compact things: turntables, a camera, a bowl. Their silhouette is the outline.
+    dark = gaussian_filter(lum, 0.8) < 72
+    labeled, n = label(dark)
+    for spot in hotspots:
+        x, y, w, h = spot["hit"]
+        blobs = []
+        for i in range(1, n + 1):
+            ys, xs = np.nonzero(labeled == i)
+            if not (28 <= len(xs) <= 900):
+                continue
+            if not (x / scale <= xs.mean() <= (x + w) / scale and y / scale <= ys.mean() <= (y + h) / scale):
+                continue
+            y0, y1 = int(ys.min()), int(ys.max()) + 1
+            x0, x1 = int(xs.min()), int(xs.max()) + 1
+            if y1 - y0 < 4 or x1 - x0 < 4:
+                continue
+            crop = np.zeros((y1 - y0, x1 - x0), dtype=float)
+            crop[ys - y0, xs - x0] = 1
+            curves = find_contours(crop, 0.5)
+            if not curves:
+                continue
+            curve = max(curves, key=len)
+            pts = np.column_stack([curve[:, 1] + x0, curve[:, 0] + y0]) * scale
+            perim = max(path_length(pts) / scale, 1)
+            circ = 4 * np.pi * len(xs) / (perim * perim)
+            if circ < 0.22 or path_length(pts) < 28:
+                continue
+            if len(pts) > 20:
+                cut = max(2, len(pts) // 18)
+                pts = pts[cut:-cut]
+            blobs.append(pts)
+        blobs.sort(key=path_length, reverse=True)
+        for pts in blobs[:4]:
+            kept.append((spot["id"], smooth(pts, 3)))
+    return kept
 
 
 def suggestive_marks(short_strokes, rng):
@@ -242,6 +468,134 @@ def polyline(points):
     return " ".join(cmds)
 
 
+def longest_closed(lum, scale, hotspots):
+    """The main closed silhouette inside each portal, kept even when it is short."""
+    blur = gaussian_filter(lum, 0.7)
+    mag = filters.sobel(blur)
+    h, w = lum.shape
+    kept = []
+    for spot in hotspots:
+        x, y, bw, bh = spot["hit"]
+        x0 = int(np.clip(x / scale, 0, w - 2))
+        y0 = int(np.clip(y / scale, 0, h - 2))
+        x1 = int(np.clip((x + bw) / scale, x0 + 2, w))
+        y1 = int(np.clip((y + bh) / scale, y0 + 2, h))
+        crop = mag[y0:y1, x0:x1]
+        if crop.size < 16:
+            continue
+        edge = crop > np.percentile(crop, 87)
+        edge = morphology.closing(edge, morphology.disk(1))
+        curves = find_contours(edge.astype(float), 0.5)
+        closed = []
+        for curve in curves:
+            if len(curve) < 16:
+                continue
+            gap = np.hypot(curve[0, 1] - curve[-1, 1], curve[0, 0] - curve[-1, 0])
+            if gap > 7:
+                continue
+            xs, ys = curve[:, 1], curve[:, 0]
+            span_w, span_h = float(xs.max() - xs.min()), float(ys.max() - ys.min())
+            if span_w < 14 or span_h < 10:
+                continue
+            if span_w > 0.94 * (x1 - x0) and span_h > 0.94 * (y1 - y0):
+                continue
+            step = max(1, len(curve) // 90)
+            pts = np.column_stack([xs[::step] + x0, ys[::step] + y0]) * scale
+            if path_length(pts) >= 36:
+                closed.append(pts)
+        closed.sort(key=path_length, reverse=True)
+        for pts in closed[:2]:
+            kept.append((spot["id"], smooth(pts, 5)))
+    return kept
+
+
+def _ellipse(cx, cy, rx, ry, n=26, wobble=1.3, phase=0.3):
+    t = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    x = cx + rx * np.cos(t) + wobble * np.sin(2 * t + phase)
+    y = cy + ry * np.sin(t) + wobble * 0.55 * np.cos(3 * t + phase)
+    return np.column_stack([x, y])
+
+
+def emphasis_outlines(variant_id):
+    """A few drawn silhouettes the edge pass loses on the ink study."""
+    if variant_id != "ink":
+        return []
+    vase = np.array(
+        [[158, 376], [146, 348], [154, 320], [172, 304], [192, 314], [198, 350], [186, 378]],
+        dtype=np.float64,
+    )
+    camera = np.array(
+        [[414, 376], [468, 370], [506, 384], [508, 430], [452, 442], [410, 424], [408, 392]],
+        dtype=np.float64,
+    )
+    board = np.array(
+        [[684, 144], [810, 136], [932, 148], [926, 228], [916, 304], [760, 310], [686, 292], [676, 200]],
+        dtype=np.float64,
+    )
+    return [
+        ("making", _ellipse(124, 376, 52, 15, phase=0.2)),
+        ("making", _ellipse(390, 366, 50, 14, phase=1.0)),
+        ("making", vase),
+        ("making", camera),
+        ("making", _ellipse(456, 408, 13, 11, n=16, wobble=0.5, phase=0.6)),
+        ("now", board),
+    ]
+
+
+# A loose study of the painting, in a 100 by 82 box: a man in a hat walking
+# away, a dog beside him, a path, a few trees, and hatch for snow and shadow.
+PICTURE = [
+    ("picture", 0.9, [(4, 34), (28, 31), (52, 35), (76, 31), (98, 34)]),
+    ("picture", 0.8, [(8, 34), (10, 22), (6, 14), (16, 12), (22, 22), (14, 34)]),
+    ("picture", 0.75, [(70, 34), (72, 20), (78, 12), (86, 20), (80, 34)]),
+    ("picture", 0.65, [(88, 33), (92, 24), (97, 30)]),
+    ("picture", 0.85, [(12, 80), (32, 64), (44, 48), (48, 40)]),
+    ("picture", 0.85, [(90, 80), (70, 62), (58, 46), (54, 40)]),
+    ("picture", 1.05, [(26, 56), (18, 62), (22, 74), (36, 72), (38, 58), (30, 52)]),
+    ("picture", 0.75, [(20, 56), (14, 48), (20, 44), (28, 52)]),
+    ("picture", 0.5, [(22, 72), (20, 78)]),
+    ("picture", 1.2, [(40, 46), (38, 56), (42, 68), (62, 68), (66, 56), (64, 44), (52, 42)]),
+    ("picture", 0.8, [(46, 66), (44, 80)]),
+    ("picture", 0.8, [(58, 66), (60, 80)]),
+    ("picture-blue", 1.05, [(40, 44), (46, 38), (54, 35), (62, 38), (66, 44), (58, 47), (46, 47)]),
+    ("picture-blue", 0.7, [(48, 38), (54, 32), (60, 38)]),
+    ("hatch", 0.5, [(10, 62), (24, 68)]),
+    ("hatch", 0.5, [(28, 78), (42, 74)]),
+    ("hatch", 0.5, [(64, 70), (78, 66)]),
+    ("hatch", 0.5, [(68, 78), (82, 74)]),
+    ("hatch", 0.45, [(46, 78), (58, 82)]),
+]
+
+
+def picture_strokes(frame):
+    """Fit the painting study inside the frame opening."""
+    if not frame or len(frame) != 4:
+        return []
+    x, y, w, h = frame
+    inset = 0.06
+    ax, ay = x + w * inset, y + h * inset
+    aw, ah = w * (1 - 2 * inset), h * (1 - 2 * inset)
+    scene_w, scene_h = 100.0, 82.0
+    if aw / max(ah, 1) > scene_w / scene_h:
+        sh = ah
+        sw = ah * scene_w / scene_h
+    else:
+        sw = aw
+        sh = sw * scene_h / scene_w
+    ox = ax + (aw - sw) / 2
+    oy = ay + (ah - sh) / 2
+    base = max(0.8, sw / 78.0)
+    strokes = []
+    for kind, scale, pts in PICTURE:
+        arr = np.asarray(pts, dtype=np.float64)
+        mapped = np.column_stack([
+            ox + arr[:, 0] / scene_w * sw,
+            oy + arr[:, 1] / scene_h * sh,
+        ])
+        strokes.append((kind, "about", base * scale, mapped))
+    return strokes
+
+
 def shadow_hatch(dark, scale, cap, rng):
     """A few parallel strokes inside the darkest masses, never a texture."""
     labeled, n = label(dark)
@@ -280,7 +634,7 @@ def shadow_hatch(dark, scale, cap, rng):
     return pieces[:cap]
 
 
-def trace_room(source, hotspots, width, height, seed=11):
+def trace_room(source, hotspots, width, height, seed=11, frame=None, variant_id=""):
     rng = np.random.default_rng(seed)
     rgb = np.array(Image.open(source).convert("RGB")).astype(np.float32)
     rgb = kill_paper_rules(rgb)
@@ -293,12 +647,14 @@ def trace_room(source, hotspots, width, height, seed=11):
     lum = np.array(small).astype(np.float32).mean(axis=2)
     scale = full_w / target_w
 
+    # A hatched wall would otherwise become a field of strokes. Keep only its strong edges.
+    busy = ((lum > 80) & (lum < 200)).mean() > 0.3
     blur = gaussian_filter(lum, 1.15)
     mag = filters.sobel(blur)
-    edge = mag > np.percentile(mag, 90)
+    edge = mag > np.percentile(mag, 93.5 if busy else 90)
     edge = morphology.remove_small_objects(edge, max_size=14)
     edge = morphology.skeletonize(edge)
-    raw = skeleton_strokes(edge, scale, MIN_CONTOUR)
+    raw = join_strokes(skeleton_strokes(edge, scale, 10), gap=12, max_ang=25)
 
     ghosts = []
     for pts in sorted(raw, key=path_length, reverse=True):
@@ -315,10 +671,15 @@ def trace_room(source, hotspots, width, height, seed=11):
 
     contours = []
     for pts in raw:
-        for piece in break_open(pts, rng):
-            piece = rdp(piece, RDP_EPS)
-            if path_length(piece) >= MIN_CONTOUR * 0.7:
-                contours.append(piece)
+        if path_length(pts) < 48 and not hits_hotspot(pts, hotspots):
+            continue
+        if path_length(pts) >= 28:
+            contours.append(pts)
+    for group, pts in object_silhouettes(lum, scale, hotspots, 100 if busy else 190):
+        contours.append(pts)
+    for group, pts in longest_closed(lum, scale, hotspots):
+        contours.append(pts)
+    emphasis = emphasis_outlines(variant_id)
 
     ink = lum < 145
     ink = morphology.remove_small_objects(ink, max_size=20)
@@ -364,6 +725,10 @@ def trace_room(source, hotspots, width, height, seed=11):
     for pts in sorted(hatches, key=darkness, reverse=True):
         kind = "hatch"
         strokes.append((kind, group_of(pts, hotspots), stroke_width(pts, 0.65), jitter(pts, rng, 0.3)))
+    for group, pts in emphasis:
+        strokes.append(("contour", group, 1.7, pts))
+    # The painting is drawn last, after the frame and the rest of the room.
+    strokes.extend(picture_strokes(frame))
 
     counts = {}
     for kind, _, _, _ in strokes:
@@ -373,24 +738,49 @@ def trace_room(source, hotspots, width, height, seed=11):
 
 def write_svg(strokes, size, dest):
     w, h = size
-    lines = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" class="room-strokes" aria-hidden="true">',
-        '<defs><filter id="pencil" x="-2%" y="-2%" width="104%" height="104%">',
-        '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/>',
-        '<feDisplacementMap in="SourceGraphic" in2="n" scale="0.45" xChannelSelector="R" yChannelSelector="G"/>',
-        "</filter></defs>",
-        '<g filter="url(#pencil)">',
-    ]
+    masks = []
+    ribbons = []
+    colors = {
+        "ghost": ("#3c5a86", 0.30),
+        "contour": ("#2b2b2b", 0.9),
+        "mark": ("#2b2b2b", 0.72),
+        "hatch": ("#2b2b2b", 0.55),
+        "picture": ("#2b2b2b", 0.88),
+        "picture-blue": ("#3c5a86", 0.7),
+    }
     for i, (kind, group, width, pts) in enumerate(strokes):
-        d = polyline(pts)
-        lines.append(
-            f'<path data-order="{i}" data-kind="{kind}" data-group="{group}" '
-            f'd="{d}" stroke-width="{width:.2f}"/>'
+        fitted = ribbon_and_curve(pts, max(width, 1.1 if kind == "contour" else 0.8))
+        if not fitted:
+            continue
+        cubics, outline = fitted
+        masks.append(
+            f'<mask id="s{i}" maskUnits="userSpaceOnUse">'
+            f'<path class="reveal" data-order="{i}" d="{curve_d(cubics)}" '
+            f'fill="none" stroke="#fff" stroke-width="{max(width, 1.2) + 6:.1f}" stroke-linecap="round"/>'
+            f"</mask>"
         )
-    lines.append("</g></svg>")
+        fill, opacity = colors.get(kind, colors["contour"])
+        opacity = min(0.95, opacity + (0.04 if i % 3 == 0 else 0))
+        ribbons.append(
+            f'<path class="ribbon" data-order="{i}" data-kind="{kind}" data-group="{group}" '
+            f'd="{outline_d(outline)}" fill="{fill}" fill-opacity="{opacity:.2f}" mask="url(#s{i})"/>'
+        )
+    body = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" class="room-strokes" aria-hidden="true">',
+        "<defs>",
+        '<filter id="pencil" x="-3%" y="-3%" width="106%" height="106%">',
+        '<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="n"/>',
+        '<feDisplacementMap in="SourceGraphic" in2="n" scale="0.35" xChannelSelector="R" yChannelSelector="G"/>',
+        "</filter>",
+        *masks,
+        "</defs>",
+        '<g filter="url(#pencil)">',
+        *ribbons,
+        "</g></svg>",
+    ]
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text("\n".join(lines))
+    dest.write_text("\n".join(body))
     return dest
 
 
@@ -399,17 +789,19 @@ def write_preview(strokes, size, dest):
     im = Image.new("RGB", (w, h), (228, 227, 224))
     draw = ImageDraw.Draw(im)
     colors = {
-        "ghost": (60, 90, 134),
+        "ghost": (90, 110, 145),
         "contour": (43, 43, 43),
-        "mark": (43, 43, 43),
-        "hatch": (70, 70, 70),
+        "mark": (55, 55, 55),
+        "hatch": (90, 90, 90),
+        "picture": (43, 43, 43),
+        "picture-blue": (60, 90, 134),
     }
     for kind, _, width, pts in strokes:
-        if len(pts) < 2:
+        fitted = ribbon_and_curve(pts, max(width, 1.1 if kind == "contour" else 0.8))
+        if not fitted:
             continue
-        xy = [tuple(p) for p in pts]
-        fill = colors[kind]
-        draw.line(xy, fill=fill, width=max(1, int(round(width))))
+        _, outline = fitted
+        draw.polygon([tuple(p) for p in outline], fill=colors.get(kind, (43, 43, 43)))
     im.resize((1100, int(1100 * h / w)), Image.Resampling.LANCZOS).save(dest, quality=82)
 
 
@@ -437,7 +829,14 @@ def main():
                 print("skip missing", source)
                 continue
             dest = ROOT / variant["strokes"]
-            strokes, counts, size = trace_room(src, variant["hotspots"], variant["width"], variant["height"])
+            strokes, counts, size = trace_room(
+                src,
+                variant["hotspots"],
+                variant["width"],
+                variant["height"],
+                frame=variant.get("frame"),
+                variant_id=variant.get("id", ""),
+            )
             write_svg(strokes, size, dest)
             preview = Path("/tmp") / f"{variant['id']}-strokes.jpg"
             write_preview(strokes, size, preview)

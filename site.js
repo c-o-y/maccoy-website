@@ -67,27 +67,15 @@
     );
   }
 
-  function placePainting(photo, variant) {
-    var paint = photo.querySelector(".room-painting");
-    var frame = variant.frame;
-    if (!paint || !frame || !variant.width || !variant.height) return;
-    paint.style.left = (frame[0] / variant.width * 100) + "%";
-    paint.style.top = (frame[1] / variant.height * 100) + "%";
-    paint.style.width = (frame[2] / variant.width * 100) + "%";
-    paint.style.height = (frame[3] / variant.height * 100) + "%";
-  }
-
   function playStrokes(svg) {
     var photo = svg.closest(".room-photo");
-    var paint = photo ? photo.querySelector(".room-painting") : null;
-    var paths = Array.prototype.slice.call(svg.querySelectorAll("path"));
+    var paths = Array.prototype.slice.call(svg.querySelectorAll("path.reveal"));
     if (!paths.length) return;
     if (reduce || drawn) {
       paths.forEach(function (p) {
         p.style.animation = "none";
         p.style.strokeDashoffset = "0";
       });
-      if (paint) paint.style.opacity = "1";
       if (photo) photo.classList.remove("is-drawing");
       return;
     }
@@ -111,10 +99,6 @@
       p.style.strokeDashoffset = String(lengths[i]);
       p.style.animation = "draw " + dur.toFixed(3) + "s " + delay.toFixed(3) + "s linear forwards";
     });
-    if (paint) {
-      paint.style.opacity = "0";
-      paint.style.animation = "ink-in 0.7s " + Math.max(0, last - 0.35).toFixed(3) + "s ease forwards";
-    }
     var at = new URLSearchParams(location.search).get("t");
     if (at) {
       requestAnimationFrame(function () {
@@ -148,7 +132,6 @@
       svg.setAttribute("viewBox", "0 0 " + variant.width + " " + variant.height);
       svg.innerHTML = variant.hotspots.map(renderSpot).join("");
     }
-    placePainting(photo, variant);
     if (variant.strokes) loadStrokes(photo, variant.strokes);
   }
 
