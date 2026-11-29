@@ -1,0 +1,135 @@
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var drawn = new URLSearchParams(location.search).has("drawn");
+  var delays = {
+    scene: 0.02,
+    making: 0.12,
+    writing: 0.34,
+    building: 0.5,
+    now: 0.68,
+    about: 0.84
+  };
+  var labelDelays = {
+    making: 0.5,
+    writing: 0.72,
+    building: 0.9,
+    now: 1.05,
+    about: 1.2
+  };
+
+  function arm(svg) {
+    if (!svg || reduce || drawn || svg.dataset.armed) return;
+    if (!svg.getClientRects().length) return;
+    svg.dataset.armed = "1";
+    svg.classList.add("is-drawing");
+    svg.querySelectorAll(".ink").forEach(function (path) {
+      if (path.closest(".hidden-hints")) return;
+      var len = path.getTotalLength();
+      if (!len) return;
+      var group = (path.closest("[data-draw]") || {}).dataset;
+      var name = group && group.draw ? group.draw : "scene";
+      path.style.strokeDasharray = String(len);
+      path.style.strokeDashoffset = String(len);
+      path.style.animation = "draw 1s " + (delays[name] || 0) + "s ease forwards";
+    });
+    svg.querySelectorAll(".label").forEach(function (text) {
+      var group = (text.closest("[data-draw]") || {}).dataset;
+      var name = group && group.draw ? group.draw : "making";
+      text.style.animationDelay = (labelDelays[name] || 0.4) + "s";
+    });
+  }
+
+  function visibleRoom() {
+    var wide = document.querySelector(".room-wide");
+    var stack = document.querySelector(".room-stack");
+    if (stack && stack.getClientRects().length) return stack;
+    return wide;
+  }
+
+  arm(visibleRoom());
+  var mq = window.matchMedia("(max-width: 860px)");
+  if (mq.addEventListener) {
+    mq.addEventListener("change", function () {
+      var svg = visibleRoom();
+      if (svg && !svg.dataset.armed && !reduce && !drawn) arm(svg);
+    });
+  }
+
+  var turning = false;
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest("a[data-turn]");
+    if (!link) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+    if (reduce || drawn || turning) return;
+    event.preventDefault();
+    turning = true;
+    var leaf = document.createElement("div");
+    leaf.className = "leaf";
+    leaf.setAttribute("aria-hidden", "true");
+    document.body.classList.add("turning");
+    document.body.appendChild(leaf);
+    var go = function () {
+      window.location.href = link.href;
+    };
+    leaf.addEventListener("animationend", go, { once: true });
+    window.setTimeout(go, 700);
+  });
+
+  var pieces = Array.prototype.slice.call(document.querySelectorAll("[data-piece]"));
+  var dialog = document.querySelector(".lightbox");
+  if (!pieces.length || !dialog) return;
+
+  var titleEl = dialog.querySelector("[data-cap-title]");
+  var matEl = dialog.querySelector("[data-cap-mat]");
+  var altEl = dialog.querySelector("[data-cap-alt]");
+  var index = 0;
+  var lastTrigger = null;
+
+  function fill(i) {
+    index = (i + pieces.length) % pieces.length;
+    var piece = pieces[index];
+    var title = piece.getAttribute("data-title") || "";
+    var materials = piece.getAttribute("data-materials") || "";
+    var alt = piece.getAttribute("data-alt") || "";
+    titleEl.textContent = title;
+    matEl.textContent = materials;
+    altEl.textContent = alt;
+    dialog.setAttribute("aria-label", title + (materials ? ", " + materials : ""));
+  }
+
+  function openAt(i, trigger) {
+    lastTrigger = trigger || null;
+    fill(i);
+    if (!dialog.open) dialog.showModal();
+    var close = dialog.querySelector("[data-close]");
+    if (close) close.focus();
+  }
+
+  pieces.forEach(function (piece, i) {
+    piece.addEventListener("click", function () {
+      openAt(i, piece);
+    });
+  });
+
+  dialog.addEventListener("close", function () {
+    if (lastTrigger) lastTrigger.focus();
+  });
+
+  dialog.addEventListener("click", function (event) {
+    var button = event.target.closest("button");
+    if (!button) return;
+    if (button.hasAttribute("data-close")) dialog.close();
+    if (button.hasAttribute("data-prev")) fill(index - 1);
+    if (button.hasAttribute("data-next")) fill(index + 1);
+  });
+
+  dialog.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      fill(index + 1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      fill(index - 1);
+    }
+  });
+})();

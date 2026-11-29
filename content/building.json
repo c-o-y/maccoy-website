@@ -1,0 +1,23 @@
+{
+  "intro": "Projects, code, and small attempts at startups. Early, and fine with that.",
+  "projects": [
+    {
+      "title": "Untitled project",
+      "summary": "One sentence about what it is.",
+      "role": "Still finding my feet",
+      "links": [
+        { "label": "Site", "href": null },
+        { "label": "Code", "href": null }
+      ]
+    },
+    {
+      "title": "Another try",
+      "summary": "An idea. Not much built yet.",
+      "role": "Just me",
+      "links": [
+        { "label": "Site", "href": null },
+        { "label": "Code", "href": null }
+      ]
+    }
+  ]
+}

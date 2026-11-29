@@ -1,25 +1,18 @@
-# Your Name
+# Notebook
 
-A bare skeleton for a personal site. Plain HTML and one stylesheet, with no framework and no build step.
+Draft 1 of a personal site. The homepage is a ballpoint doodle of a room on lined paper. Five parts of the drawing are links:
 
-The landing page is a hub. Five rooms hang off it: Music, Ceramics, Fashion, Jewellery, and Photography. About, Contact, and CV sit in the shared header and footer.
+| Link | Page | What it holds |
+| --- | --- | --- |
+| Making | `/making/` | Music, pottery, clothing, jewellery, photography |
+| Writing | `/writing/` | Essays |
+| Building | `/building/` | Projects, code, startups |
+| Now | `/now/` | What is happening right now |
+| About | `/about/` | A short bio, and the CV |
 
-## Pages
+Placeholder copy only. No name, contact details, or real work yet.
 
-| File | What it is |
-| --- | --- |
-| `index.html` | Hub. Name, one-line intro, and five tiles. |
-| `music.html` | Room. Heading, intro, empty audio player area. |
-| `ceramics.html` | Room. Heading, intro, empty close-up gallery. |
-| `fashion.html` | Room. Heading, intro, empty lookbook. |
-| `jewellery.html` | Room. Heading, intro, empty close-up gallery. |
-| `photography.html` | Room. Heading, intro, empty full-bleed gallery. |
-| `about.html` | Placeholder biography. |
-| `contact.html` | Placeholder contact line. |
-| `cv.html` | Placeholder CV sections. |
-| `styles.css` | Shared layout and type. |
-
-Header and footer markup is repeated on each page so the site stays static. Replace the “Your Name” placeholder, the intro lines, and the empty format blocks when there is real work to put in.
+This draft is not published. Preview it on your own machine.
 
 ## Preview
 
@@ -31,4 +24,58 @@ python3 -m http.server 8741
 
 Open [http://127.0.0.1:8741](http://127.0.0.1:8741).
 
-Any static file server will do. The pages also open as files in a browser.
+## Versions
+
+Annotated git tags, one per version: `v0-skeleton`, `v1`, then `v2`, and so on. Each tag has one line in `CHANGELOG.md`.
+
+Tags and history are not rewritten or deleted. To look at an older version, check out its tag.
+
+## Edit the words
+
+v1 is static HTML, so the pages do not need a build. The files in `content/` are the source a later connector should read. Until that is wired, change the words in both places: the content file, and the matching page.
+
+| Room | Page | Stub |
+| --- | --- | --- |
+| Making | `making/index.html` | `content/making.json` |
+| Writing | `writing/index.html` | `content/writing/*.md` |
+| Building | `building/index.html` | `content/building.json` |
+| Now | `now/index.html` | `content/now.md` |
+| About | `about/index.html` | `content/about.md` |
+
+## Drop in files
+
+- Audio: put a file in `assets/audio/`, point the `<audio src>` in `making/index.html` at it, and set the same path on the track in `content/making.json`. `assets/audio/placeholder.wav` is two seconds of silence so the player has something to load.
+- Cover art and gallery images: put files in `assets/making/`. Swap a scribbled frame for an `<img>` with the `alt` text from `content/making.json`. Leave `image` or `cover` as `null` until then.
+- CV: replace `assets/cv.pdf`. About already links to that path.
+
+Empty frames are drawn on purpose. They are not broken images.
+
+## Hidden hints
+
+The homepage drawing has an empty layer for a few hand-picked doodles later. It is hidden, not a link, and not read aloud.
+
+There are two groups, one in each drawing:
+
+- `#hidden-hints` in the wide drawing, between `<!-- hidden-hints:wide:start -->` and `<!-- hidden-hints:wide:end -->`
+- `#hidden-hints-stack` in the phone drawing, between `<!-- hidden-hints:stack:start -->` and `<!-- hidden-hints:stack:end -->`
+
+Both use the class `hidden-hints` (`display: none` in `styles.css`) and `aria-hidden="true"`.
+
+To add one:
+
+1. Inside the group, add a few `<path class="ink" d="..." stroke-width="1.6">` strokes. Keep them sparse. No extra margin doodles.
+2. Put the hint in both drawings if it should show on a phone and on a desktop.
+3. When it should be seen, remove the class `hidden-hints` from that group. Remove `aria-hidden` only if the hint should be announced. It usually should not.
+4. Do not wrap the strokes in an `<a>`.
+
+`python3 scripts/doodle.py` rebuilds the room and keeps whatever is between those comments. Paths inside `.hidden-hints` are left out of the draw-in. After the class is removed, the next load draws them with the rest of the room.
+
+## Motion
+
+On a normal visit the room draws itself in, a hovered object wiggles and gains an underline, and a click turns the page.
+
+`prefers-reduced-motion` skips the draw-in, the wiggle, and the page turn. The room is already there, and links go straight through. Adding `?drawn=1` to a URL does the same, for review.
+
+## Type
+
+Labels and headings use [Caveat](https://fonts.google.com/specimen/Caveat), shipped as `fonts/caveat-latin.woff2` under the SIL Open Font License. See `fonts/OFL.txt`.

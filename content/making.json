@@ -1,0 +1,62 @@
+{
+  "intro": "Work that takes time with the hands. Music, pottery, clothes, jewellery, photographs. Nothing here yet.",
+  "works": [
+    {
+      "kind": "audio",
+      "practice": "Music",
+      "title": "Untitled",
+      "note": "Cover art slot. A short note about the track goes here.",
+      "audio": "assets/audio/placeholder.wav",
+      "cover": null,
+      "alt": "Empty frame for cover art."
+    },
+    {
+      "kind": "image",
+      "practice": "Pottery",
+      "title": "Untitled pot",
+      "materials": "Clay",
+      "image": null,
+      "alt": "Empty frame for a close-up of a pot."
+    },
+    {
+      "kind": "image",
+      "practice": "Pottery",
+      "title": "Untitled bowl",
+      "materials": "Clay",
+      "image": null,
+      "alt": "Empty frame for a close-up of a bowl."
+    },
+    {
+      "kind": "image",
+      "practice": "Clothing",
+      "title": "Untitled piece",
+      "materials": "Cloth",
+      "image": null,
+      "alt": "Empty frame for a photograph of a garment."
+    },
+    {
+      "kind": "image",
+      "practice": "Jewellery",
+      "title": "Untitled piece",
+      "materials": "Metal",
+      "image": null,
+      "alt": "Empty frame for a close-up of a piece of jewellery."
+    },
+    {
+      "kind": "image",
+      "practice": "Photography",
+      "title": "Untitled",
+      "materials": "Photograph",
+      "image": null,
+      "alt": "Empty frame for a photograph."
+    },
+    {
+      "kind": "image",
+      "practice": "Photography",
+      "title": "Untitled",
+      "materials": "Photograph",
+      "image": null,
+      "alt": "Empty frame for another photograph."
+    }
+  ]
+}
