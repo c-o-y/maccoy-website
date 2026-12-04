@@ -1,4 +1,4 @@
-/* Notebook draft. One stylesheet. Caveat is used under the SIL Open Font License. */
+/* Notebook draft. One stylesheet. Caveat, Patrick Hand, and La Belle Aurore are used under the SIL Open Font License. */
 
 @font-face {
   font-family: "Caveat";
@@ -14,6 +14,14 @@
   font-weight: 400;
   font-display: swap;
   src: url("fonts/patrick-hand-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "La Belle Aurore";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/labelleaurore-latin.woff2") format("woff2");
 }
 
 :root {
@@ -231,37 +239,38 @@ p {
 
 .hover-name {
   position: absolute;
-  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", "Liberation Serif", "DejaVu Serif", Georgia, serif;
-  font-style: italic;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  color: #3c5a86;
+  width: 158px;
+  height: 92px;
   opacity: 0;
-  transform: translateY(3px);
-  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
 }
 
 .hover-name.is-on {
   opacity: 1;
-  transform: none;
 }
 
-.room-strokes .ribbon {
-  transition: fill 0.2s ease;
+.hover-name .cloud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-.room-photo[data-hot="making"] .ribbon[data-group="making"],
-.room-photo[data-hot="writing"] .ribbon[data-group="writing"],
-.room-photo[data-hot="building"] .ribbon[data-group="building"],
-.room-photo[data-hot="now"] .ribbon[data-group="now"],
-.room-photo[data-hot="about"] .ribbon[data-group="about"],
-.room-photo[data-hot="making"] path.ink[data-group="making"],
-.room-photo[data-hot="writing"] path.ink[data-group="writing"],
-.room-photo[data-hot="building"] path.ink[data-group="building"],
-.room-photo[data-hot="now"] path.ink[data-group="now"],
-.room-photo[data-hot="about"] path.ink[data-group="about"] {
-  fill: #161616;
-  stroke: #161616;
+.hover-name .cloud-word {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -54%);
+  font-family: "La Belle Aurore", cursive;
+  font-size: 18px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #1a1a1a;
+  white-space: nowrap;
 }
 
 .room-ui .arrow,
@@ -313,14 +322,14 @@ p {
   cursor: pointer;
 }
 
-.spot:focus {
+.spot:focus,
+.spot:focus-visible {
   outline: none;
 }
 
-.spot:focus-visible .hit {
-  stroke: var(--pencil);
-  stroke-width: 1.4;
-  stroke-dasharray: 6 5;
+.spot:focus-visible .hit,
+.spot:hover .hit {
+  stroke: none;
 }
 
 .spot-label {

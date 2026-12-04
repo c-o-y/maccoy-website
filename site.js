@@ -54,11 +54,18 @@
 
   var coarse = window.matchMedia("(hover: none), (pointer: coarse)").matches;
 
+  var cloud =
+    '<svg class="cloud" viewBox="0 0 168 96" aria-hidden="true">' +
+    '<path fill="#f6f5f2" stroke="#1a1a1a" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" ' +
+    'd="M38 48 C30 36 42 22 56 25 C62 14 80 12 88 23 C100 10 126 14 130 29 C148 26 158 40 150 53 C160 65 148 80 130 77 C120 89 96 89 84 78 C66 91 42 84 36 70 C20 72 14 56 24 47 C16 42 24 34 38 48 Z"/>' +
+    '<ellipse cx="84" cy="84" rx="7.2" ry="5.2" fill="#f6f5f2" stroke="#1a1a1a" stroke-width="1.05"/>' +
+    '<ellipse cx="98" cy="91" rx="4.1" ry="3" fill="#f6f5f2" stroke="#1a1a1a" stroke-width="1"/>' +
+    "</svg>";
+
   function renderSpot(spot) {
     var hit = spot.hit;
     return (
       '<a class="spot" data-draw="' + spot.id + '" href="' + spot.href + '" data-turn aria-label="' + spot.aria + '">' +
-      "<title>" + spot.aria + "</title>" +
       '<rect class="hit" x="' + hit[0] + '" y="' + hit[1] + '" width="' + hit[2] + '" height="' + hit[3] + '"/>' +
       "</a>"
     );
@@ -66,17 +73,17 @@
 
   function renderNames(variant) {
     return variant.hotspots.map(function (spot) {
-      var x = (spot.labelAt[0] / variant.width * 100).toFixed(2);
-      var y = (spot.labelAt[1] / variant.height * 100).toFixed(2);
-      return '<span class="hover-name" data-draw="' + spot.id + '" style="left:' + x + "%;top:" + y + '%">' +
-        spot.label + "</span>";
+      var x = spot.labelAt[0] / variant.width * 100;
+      var y = spot.labelAt[1] / variant.height * 100;
+      var nudge = x > 78 ? "translate(-78%, -94%)" : "translate(-8%, -94%)";
+      return '<span class="hover-name" data-draw="' + spot.id + '" style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + "%;transform:" + nudge + '">' +
+        cloud + '<span class="cloud-word">' + spot.label + "</span></span>";
     }).join("");
   }
 
   function showName(photo, name) {
     if (!photo) return;
-    if (name) photo.setAttribute("data-hot", name);
-    else photo.removeAttribute("data-hot");
+    photo.removeAttribute("data-hot");
     photo.querySelectorAll(".hover-name").forEach(function (el) {
       el.classList.toggle("is-on", !!name && el.getAttribute("data-draw") === name);
     });
