@@ -13,3 +13,4 @@
 - v10: Smoother strokes, a figure in the frame, and the attic and corner left out of the rotation. Not published.
 - v11: Clean line-art rooms, the painting traced into each frame, and names only on hover. Not published.
 - v12: The original line art, traced closely enough to read, with labels on the objects. Not published.
+- v13: The room draws in about four seconds, each stroke gliding, and the door is gone. Not published.
