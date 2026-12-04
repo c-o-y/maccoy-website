@@ -218,8 +218,8 @@ p {
 
 .room-strokes path.reveal {
   fill: none;
-  stroke: #fff;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .hover-names {
@@ -254,8 +254,14 @@ p {
 .room-photo[data-hot="writing"] .ribbon[data-group="writing"],
 .room-photo[data-hot="building"] .ribbon[data-group="building"],
 .room-photo[data-hot="now"] .ribbon[data-group="now"],
-.room-photo[data-hot="about"] .ribbon[data-group="about"] {
+.room-photo[data-hot="about"] .ribbon[data-group="about"],
+.room-photo[data-hot="making"] path.ink[data-group="making"],
+.room-photo[data-hot="writing"] path.ink[data-group="writing"],
+.room-photo[data-hot="building"] path.ink[data-group="building"],
+.room-photo[data-hot="now"] path.ink[data-group="now"],
+.room-photo[data-hot="about"] path.ink[data-group="about"] {
   fill: #161616;
+  stroke: #161616;
 }
 
 .room-ui .arrow,

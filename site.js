@@ -111,20 +111,64 @@
       void photo.offsetWidth;
       photo.classList.add("is-drawing");
     }
-    var lengths = paths.map(function (p) { return p.getTotalLength() || 1; });
-    var totalLen = lengths.reduce(function (sum, n) { return sum + n; }, 0);
-    var budget = 5.1;
-    var hands = 4;
-    var cursor = 0;
-    var last = 0;
-    paths.forEach(function (p, i) {
-      var dur = Math.max(0.11, (lengths[i] / totalLen) * budget * hands);
-      var delay = cursor;
-      cursor += dur / hands;
-      last = Math.max(last, delay + dur);
-      p.style.strokeDasharray = String(lengths[i]);
-      p.style.strokeDashoffset = String(lengths[i]);
-      p.style.animation = "draw " + dur.toFixed(3) + "s " + delay.toFixed(3) + "s linear forwards";
+    var kindOf = {};
+    svg.querySelectorAll("path.ribbon").forEach(function (ribbon) {
+      kindOf[ribbon.getAttribute("data-order")] = ribbon.getAttribute("data-kind") || "";
+    });
+    var room = [];
+    var picture = [];
+    paths.forEach(function (p) {
+      var kind = kindOf[p.getAttribute("data-order")] || p.getAttribute("data-kind") || "";
+      if (kind.indexOf("picture") === 0) picture.push(p);
+      else room.push(p);
+    });
+    // One continuous glide per stroke. Many overlap; the room is done
+    // by ~3.7s and the painting, drawn last, finishes at ~4.5s.
+    function schedule(list, t0, t1) {
+      if (!list.length) return [];
+      var lengths = list.map(function (p) { return p.getTotalLength() || 1; });
+      var maxL = lengths.reduce(function (m, n) { return n > m ? n : m; }, 1);
+      var anims = [];
+      list.forEach(function (p, i) {
+        var rel = lengths[i] / maxL;
+        var dur = 0.42 + rel * 0.78;
+        var roomSpan = Math.max(0.2, t1 - t0);
+        if (dur > roomSpan) dur = roomSpan;
+        var latest = t1 - dur;
+        var delay = list.length === 1 ? t0 : t0 + (i / (list.length - 1)) * Math.max(0, latest - t0);
+        p.style.strokeDasharray = String(lengths[i]);
+        p.style.strokeDashoffset = String(lengths[i]);
+        anims.push(p.animate(
+          [{ strokeDashoffset: lengths[i] }, { strokeDashoffset: 0 }],
+          { duration: dur * 1000, delay: delay * 1000, easing: "ease-in-out", fill: "forwards" }
+        ));
+      });
+      return anims;
+    }
+    var anims = schedule(room, 0, 3.7).concat(schedule(picture, 2.6, 4.5));
+    document.body.setAttribute("data-anims", String(anims.length));
+    var t0 = performance.now();
+    var prev = t0;
+    var worst = 0;
+    var longFrames = 0;
+    var frames = 0;
+    function watch(now) {
+      frames += 1;
+      var dt = now - prev;
+      prev = now;
+      if (frames > 1) {
+        if (dt > worst) worst = dt;
+        if (dt > 24) longFrames += 1;
+      }
+      if (!document.body.getAttribute("data-draw-ms")) requestAnimationFrame(watch);
+    }
+    requestAnimationFrame(watch);
+    Promise.all(anims.map(function (a) { return a.finished.catch(function () {}); })).then(function () {
+      document.body.setAttribute("data-draw-ms", (performance.now() - t0).toFixed(0));
+      document.body.setAttribute("data-long-frames", String(longFrames));
+      document.body.setAttribute("data-worst-frame", worst.toFixed(1));
+      document.body.setAttribute("data-frames", String(frames));
+      if (photo) photo.classList.remove("is-drawing");
     });
     var at = new URLSearchParams(location.search).get("t");
     if (at) {

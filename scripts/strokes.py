@@ -797,30 +797,19 @@ def write_svg(strokes, size, dest):
         if not fitted:
             continue
         cubics, outline = fitted
-        masks.append(
-            f'<mask id="s{i}" maskUnits="userSpaceOnUse">'
-            f'<path class="reveal" data-order="{i}" d="{curve_d(cubics)}" '
-            f'fill="none" stroke="#fff" stroke-width="{max(width, 1.2) + 6:.1f}" stroke-linecap="round"/>'
-            f"</mask>"
-        )
         fill, opacity = colors.get(kind, colors["contour"])
         opacity = min(0.95, opacity + (0.04 if i % 3 == 0 else 0))
+        # One stroked path. Dashoffset can run on the visible stroke itself,
+        # which stays smooth; a mask around a filled ribbon only updated in jumps.
         ribbons.append(
-            f'<path class="ribbon" data-order="{i}" data-kind="{kind}" data-group="{group}" '
-            f'd="{outline_d(outline)}" fill="{fill}" fill-opacity="{opacity:.2f}" mask="url(#s{i})"/>'
+            f'<path class="ink reveal" data-order="{i}" data-kind="{kind}" data-group="{group}" '
+            f'd="{curve_d(cubics)}" fill="none" stroke="{fill}" stroke-opacity="{opacity:.2f}" '
+            f'stroke-width="{max(width, 0.9):.2f}" stroke-linecap="round" stroke-linejoin="round"/>'
         )
     body = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" class="room-strokes" aria-hidden="true">',
-        "<defs>",
-        '<filter id="pencil" x="-3%" y="-3%" width="106%" height="106%">',
-        '<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="n"/>',
-        '<feDisplacementMap in="SourceGraphic" in2="n" scale="0.18" xChannelSelector="R" yChannelSelector="G"/>',
-        "</filter>",
-        *masks,
-        "</defs>",
-        '<g filter="url(#pencil)">',
         *ribbons,
-        "</g></svg>",
+        "</svg>",
     ]
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
