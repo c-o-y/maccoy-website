@@ -959,7 +959,8 @@ def _painting_strokes(frame):
             mild.append(pts)
     if not mild and hat_pts is None:
         return []
-    kept = [p for p in mild if path_length(p) >= 22]
+    # The sketch is already sparse. Drop only the shortest ticks.
+    kept = [p for p in mild if path_length(p) >= 16]
     pieces = list(kept)
     if hat_pts is not None:
         pieces.append(hat_pts)
@@ -972,6 +973,46 @@ def _painting_strokes(frame):
     if hat_pts is not None and len(hat_pts) >= 4:
         strokes.append(("picture-blue", "about", 1.2, _fit_into(hat_pts, bounds, frame)))
     return strokes
+
+
+def _round_contours(source, hotspots):
+    """Closed round outlines, such as a platter or a lens, kept even when the skeleton breaks them."""
+    rgb = np.array(Image.open(source).convert("L"))
+    ink = rgb < 150
+    found = []
+    for spot in hotspots:
+        x, y, w, h = spot["hit"]
+        x0, y0 = max(0, int(x)), max(0, int(y))
+        x1, y1 = min(ink.shape[1], int(x + w)), min(ink.shape[0], int(y + h))
+        crop = ink[y0:y1, x0:x1]
+        if crop.size < 16:
+            continue
+        for curve in find_contours(crop.astype(float), 0.5):
+            if len(curve) < 36:
+                continue
+            pts = np.column_stack([curve[:, 1] + x0, curve[:, 0] + y0])
+            per = path_length(pts)
+            if per < 55 or float(np.hypot(*(pts[0] - pts[-1]))) > 8:
+                continue
+            area = 0.5 * abs(np.dot(pts[:, 0], np.roll(pts[:, 1], 1)) - np.dot(pts[:, 1], np.roll(pts[:, 0], 1)))
+            circ = 4 * np.pi * area / max(per * per, 1)
+            if circ < 0.55:
+                continue
+            step = max(1, len(pts) // 48)
+            found.append((circ, spot["id"], pts[::step]))
+    # The roundest mark in each place: a platter, a bowl, a lens.
+    found.sort(key=lambda item: item[0], reverse=True)
+    kept = []
+    per_region = {}
+    for _, region, pts in found:
+        c = pts.mean(axis=0)
+        if any(r == region and np.hypot(*(c - other.mean(axis=0))) < 18 for r, other in kept):
+            continue
+        if per_region.get(region, 0) >= 5:
+            continue
+        kept.append((region, pts))
+        per_region[region] = per_region.get(region, 0) + 1
+    return kept
 
 
 def trace_lineart(source, hotspots, frame, seed=11):
@@ -992,26 +1033,22 @@ def trace_lineart(source, hotspots, frame, seed=11):
             pts = rdp(smooth(pts, 3), 1.4)
             if len(pts) >= 2 and path_length(pts) >= 8:
                 joined.append((region, pts))
+    joined.extend(_round_contours(source, hotspots))
     if not joined:
         return [], {"line": 0}, (width, height)
-    # Each object keeps its longest strokes (the contour), then shorter
-    # ones fill out to about half of everything that was traced.
-    by_region = {}
-    for region, pts in joined:
-        by_region.setdefault(region, []).append(pts)
-    must = []
-    rest = []
-    for region, group in by_region.items():
-        group.sort(key=path_length, reverse=True)
-        keep_n = min(len(group), 6 if region != "scene" else 4)
-        must.extend((region, p) for p in group[:keep_n])
-        rest.extend((region, p) for p in group[keep_n:])
-    rest.sort(key=lambda item: path_length(item[1]), reverse=True)
-    target = int(round(0.55 * len(joined)))
-    extra = max(0, target - len(must))
-    kept = must + rest[:extra]
-    if len(kept) > int(0.60 * len(joined)) and rest:
-        kept = must + rest[: max(0, int(0.55 * len(joined)) - len(must))]
+    # Keep about two thirds: every long contour, plus the interior lines
+    # that identify an object. Only the shortest marks (beads, skyline) go.
+    lengths = np.array([path_length(p) for _, p in joined])
+    cutoff = float(np.percentile(lengths, 32))
+    cutoff = max(14.0, min(cutoff, float(np.percentile(lengths, 40))))
+    kept = [(r, p) for r, p in joined if path_length(p) >= cutoff]
+    ratio = len(kept) / len(joined)
+    if ratio < 0.60:
+        cutoff = float(np.percentile(lengths, 28))
+        kept = [(r, p) for r, p in joined if path_length(p) >= max(12.0, cutoff)]
+    elif ratio > 0.72:
+        cutoff = float(np.percentile(lengths, 38))
+        kept = [(r, p) for r, p in joined if path_length(p) >= cutoff]
     med = float(np.median([path_length(p) for _, p in kept])) if kept else 0
     outlines = [(r, p) for r, p in kept if path_length(p) >= med]
     details = [(r, p) for r, p in kept if path_length(p) < med]

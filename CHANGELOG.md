@@ -12,3 +12,4 @@
 - v9: Strokes join into smooth, tapered gestures, each object keeps an outline, and the frame holds a graphite sketch of the painting. Not published.
 - v10: Smoother strokes, a figure in the frame, and the attic and corner left out of the rotation. Not published.
 - v11: Clean line-art rooms, the painting traced into each frame, and names only on hover. Not published.
+- v12: The original line art, traced closely enough to read, with labels on the objects. Not published.
