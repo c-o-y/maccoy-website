@@ -52,19 +52,46 @@
     return wide;
   }
 
+  var coarse = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+
   function renderSpot(spot) {
     var hit = spot.hit;
-    var at = spot.labelAt;
     return (
       '<a class="spot" data-draw="' + spot.id + '" href="' + spot.href + '" data-turn aria-label="' + spot.aria + '">' +
       "<title>" + spot.aria + "</title>" +
       '<rect class="hit" x="' + hit[0] + '" y="' + hit[1] + '" width="' + hit[2] + '" height="' + hit[3] + '"/>' +
-      '<path class="arrow" d="' + spot.arrow + '"/>' +
-      '<g class="spot-label" transform="translate(' + at[0] + " " + at[1] + ") rotate(" + spot.rotate + ')">' +
-      '<text class="label" x="0" y="0">' + spot.label + "</text>" +
-      '<path class="underline" pathLength="1" d="' + spot.underline + '"/>' +
-      "</g></a>"
+      "</a>"
     );
+  }
+
+  function renderNames(variant) {
+    return variant.hotspots.map(function (spot) {
+      var x = (spot.labelAt[0] / variant.width * 100).toFixed(2);
+      var y = (spot.labelAt[1] / variant.height * 100).toFixed(2);
+      return '<span class="hover-name" data-draw="' + spot.id + '" style="left:' + x + "%;top:" + y + '%">' +
+        spot.label + "</span>";
+    }).join("");
+  }
+
+  function showName(photo, name) {
+    if (!photo) return;
+    if (name) photo.setAttribute("data-hot", name);
+    else photo.removeAttribute("data-hot");
+    photo.querySelectorAll(".hover-name").forEach(function (el) {
+      el.classList.toggle("is-on", !!name && el.getAttribute("data-draw") === name);
+    });
+  }
+
+  function bindSpots(photo) {
+    photo.querySelectorAll(".spot").forEach(function (spot) {
+      var name = spot.getAttribute("data-draw");
+      spot.addEventListener("mouseenter", function () { showName(photo, name); });
+      spot.addEventListener("mouseleave", function () {
+        if (document.activeElement !== spot) showName(photo, "");
+      });
+      spot.addEventListener("focus", function () { showName(photo, name); });
+      spot.addEventListener("blur", function () { showName(photo, ""); });
+    });
   }
 
   function playStrokes(svg) {
@@ -132,17 +159,17 @@
       svg.setAttribute("viewBox", "0 0 " + variant.width + " " + variant.height);
       svg.innerHTML = variant.hotspots.map(renderSpot).join("");
     }
+    var names = photo.querySelector(".hover-names");
+    if (names) names.innerHTML = renderNames(variant);
+    bindSpots(photo);
+    var hoverName = new URLSearchParams(location.search).get("hover");
+    if (hoverName) showName(photo, hoverName);
     if (variant.strokes) loadStrokes(photo, variant.strokes);
   }
 
   var photo = document.querySelector(".room-photo");
   if (photo && (reduce || drawn)) {
     photo.classList.remove("is-drawing");
-  }
-  var hoverName = new URLSearchParams(location.search).get("hover");
-  if (hoverName) {
-    var hovered = document.querySelector('.spot[data-draw="' + hoverName + '"]');
-    if (hovered) hovered.classList.add("is-hover");
   }
   fetch("assets/room/variants.json")
     .then(function (res) { return res.json(); })
@@ -185,6 +212,13 @@
     var link = event.target.closest("a[data-turn]");
     if (!link) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+    if (coarse && link.dataset.ready !== "1") {
+      event.preventDefault();
+      document.querySelectorAll(".spot").forEach(function (spot) { delete spot.dataset.ready; });
+      link.dataset.ready = "1";
+      showName(link.closest(".room-photo"), link.getAttribute("data-draw"));
+      return;
+    }
     if (reduce || drawn || turning) return;
     event.preventDefault();
     turning = true;

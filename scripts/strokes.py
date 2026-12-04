@@ -787,10 +787,12 @@ def write_svg(strokes, size, dest):
         "mark": ("#2b2b2b", 0.72),
         "hatch": ("#2b2b2b", 0.55),
         "picture": ("#2b2b2b", 0.88),
-        "picture-blue": ("#3c5a86", 0.7),
+        "picture-blue": ("#3c5a86", 0.78),
+        "line": ("#2b2b2b", 0.9),
+        "detail": ("#2b2b2b", 0.82),
     }
     for i, (kind, group, width, pts) in enumerate(strokes):
-        faithful = str(kind).startswith("picture")
+        faithful = str(kind).startswith("picture") or kind in ("line", "detail")
         fitted = ribbon_and_curve(pts, max(width, 0.9 if faithful else (1.05 if kind == "contour" else 0.75)), faithful)
         if not fitted:
             continue
@@ -837,9 +839,11 @@ def write_preview(strokes, size, dest):
         "hatch": (90, 90, 90),
         "picture": (43, 43, 43),
         "picture-blue": (60, 90, 134),
+        "line": (43, 43, 43),
+        "detail": (55, 55, 55),
     }
     for kind, _, width, pts in strokes:
-        faithful = str(kind).startswith("picture")
+        faithful = str(kind).startswith("picture") or kind in ("line", "detail")
         fitted = ribbon_and_curve(pts, max(width, 0.9 if faithful else (1.05 if kind == "contour" else 0.75)), faithful)
         if not fitted:
             continue
@@ -853,6 +857,185 @@ def load_variants(path):
     return data["variants"]
 
 
+def _region(pt, hotspots):
+    for spot in hotspots:
+        x, y, w, h = spot["hit"]
+        if x <= pt[0] <= x + w and y <= pt[1] <= y + h:
+            return spot["id"]
+    return "scene"
+
+
+def _split_regions(pts, hotspots):
+    """Cut a stroke where it crosses from one hotspot into another."""
+    if len(pts) < 2:
+        return []
+    parts = []
+    current = [pts[0]]
+    current_region = _region(pts[0], hotspots)
+    for point in pts[1:]:
+        region = _region(point, hotspots)
+        if region != current_region:
+            if len(current) >= 2:
+                parts.append((current_region, np.asarray(current, dtype=np.float64)))
+            current = [point]
+            current_region = region
+        else:
+            current.append(point)
+    if len(current) >= 2:
+        parts.append((current_region, np.asarray(current, dtype=np.float64)))
+    return parts
+
+
+def _trace_ink(source, min_len=8):
+    """Centerlines of clean black line art. No long-gesture merging."""
+    rgb = np.array(Image.open(source).convert("L"))
+    ink = rgb < 150
+    ink = morphology.remove_small_objects(ink, max_size=6)
+    skel = morphology.skeletonize(ink)
+    raw = skeleton_strokes(skel, 1.0, min_len)
+    return raw, rgb.shape[1], rgb.shape[0]
+
+
+def _hat_mask(source):
+    """The filled hat is the one solid black shape in the painting."""
+    rgb = np.array(Image.open(source).convert("L"))
+    ink = morphology.opening(rgb < 40, morphology.disk(3))
+    labeled, n = label(ink)
+    best = None
+    for i in range(1, n + 1):
+        ys, xs = np.nonzero(labeled == i)
+        area = len(xs)
+        if area < 120:
+            continue
+        bw = int(xs.max() - xs.min()) + 1
+        bh = int(ys.max() - ys.min()) + 1
+        solidity = area / max(bw * bh, 1)
+        if solidity < 0.45:
+            continue
+        if best is None or area > best[0]:
+            best = (area, i)
+    if best is None:
+        return np.zeros(rgb.shape, dtype=bool)
+    return morphology.dilation(labeled == best[1], morphology.disk(3))
+
+
+def _fit_into(pts, bounds, frame, inset=0.1):
+    x0, y0, x1, y1 = bounds
+    fx, fy, fw, fh = frame
+    aw, ah = fw * (1 - 2 * inset), fh * (1 - 2 * inset)
+    sw, sh = max(x1 - x0, 1), max(y1 - y0, 1)
+    scale = min(aw / sw, ah / sh)
+    ox = fx + fw * inset + (aw - sw * scale) / 2
+    oy = fy + fh * inset + (ah - sh * scale) / 2
+    return np.column_stack([
+        ox + (pts[:, 0] - x0) * scale,
+        oy + (pts[:, 1] - y0) * scale,
+    ])
+
+
+def _painting_strokes(frame):
+    """Trace the gestural painting and fit it inside the frame opening."""
+    src = ROOT / "assets/room/sources/lineart-painting.jpg"
+    if not src.exists() or not frame:
+        return []
+    raw, _, _ = _trace_ink(src, 6)
+    hat = _hat_mask(src)
+    curves = find_contours(hat.astype(float), 0.5) if hat.any() else []
+    hat_pts = None
+    if curves:
+        curve = max(curves, key=len)
+        hat_pts = np.column_stack([curve[:, 1], curve[:, 0]])
+        step = max(1, len(hat_pts) // 36)
+        hat_pts = hat_pts[::step]
+    mild = []
+    for pts in raw:
+        mid = pts[len(pts) // 2]
+        xi = int(np.clip(mid[0], 0, hat.shape[1] - 1))
+        yi = int(np.clip(mid[1], 0, hat.shape[0] - 1))
+        if hat[yi, xi]:
+            continue
+        pts = rdp(smooth(pts, 3), 1.3)
+        if path_length(pts) >= 14 and len(pts) >= 2:
+            mild.append(pts)
+    if not mild and hat_pts is None:
+        return []
+    kept = [p for p in mild if path_length(p) >= 22]
+    pieces = list(kept)
+    if hat_pts is not None:
+        pieces.append(hat_pts)
+    xs = np.concatenate([p[:, 0] for p in pieces])
+    ys = np.concatenate([p[:, 1] for p in pieces])
+    bounds = (float(xs.min()), float(ys.min()), float(xs.max()), float(ys.max()))
+    strokes = []
+    for pts in kept:
+        strokes.append(("picture", "about", 0.95, _fit_into(pts, bounds, frame)))
+    if hat_pts is not None and len(hat_pts) >= 4:
+        strokes.append(("picture-blue", "about", 1.2, _fit_into(hat_pts, bounds, frame)))
+    return strokes
+
+
+def trace_lineart(source, hotspots, frame, seed=11):
+    """Thin centerlines, tiny collinear joins only, then drop the small details."""
+    rng = np.random.default_rng(seed)
+    raw, width, height = _trace_ink(source, 8)
+    parts = []
+    for pts in raw:
+        parts.extend(_split_regions(pts, hotspots))
+    grouped = {}
+    for region, pts in parts:
+        grouped.setdefault(region, []).append(pts)
+    joined = []
+    for region, group in grouped.items():
+        # gap < 4px and nearly collinear. Each hotspot is joined on its own,
+        # so a stroke never bridges two objects.
+        for pts in join_strokes(group, gap=4, max_ang=12):
+            pts = rdp(smooth(pts, 3), 1.4)
+            if len(pts) >= 2 and path_length(pts) >= 8:
+                joined.append((region, pts))
+    if not joined:
+        return [], {"line": 0}, (width, height)
+    # Each object keeps its longest strokes (the contour), then shorter
+    # ones fill out to about half of everything that was traced.
+    by_region = {}
+    for region, pts in joined:
+        by_region.setdefault(region, []).append(pts)
+    must = []
+    rest = []
+    for region, group in by_region.items():
+        group.sort(key=path_length, reverse=True)
+        keep_n = min(len(group), 6 if region != "scene" else 4)
+        must.extend((region, p) for p in group[:keep_n])
+        rest.extend((region, p) for p in group[keep_n:])
+    rest.sort(key=lambda item: path_length(item[1]), reverse=True)
+    target = int(round(0.55 * len(joined)))
+    extra = max(0, target - len(must))
+    kept = must + rest[:extra]
+    if len(kept) > int(0.60 * len(joined)) and rest:
+        kept = must + rest[: max(0, int(0.55 * len(joined)) - len(must))]
+    med = float(np.median([path_length(p) for _, p in kept])) if kept else 0
+    outlines = [(r, p) for r, p in kept if path_length(p) >= med]
+    details = [(r, p) for r, p in kept if path_length(p) < med]
+
+    def emit(items, kind, width_px):
+        out = []
+        buckets = {name: [] for name in ("scene", "making", "writing", "building", "now", "about")}
+        for region, pts in items:
+            buckets.setdefault(region, []).append(pts)
+        for name in ("scene", "making", "writing", "building", "now", "about"):
+            for pts in sorted(buckets.get(name, []), key=path_length, reverse=True):
+                out.append((kind, name, width_px, jitter(pts, rng, 0.35)))
+        return out
+
+    strokes = emit(outlines, "line", 1.15)
+    strokes.extend(emit(details, "detail", 0.82))
+    strokes.extend(_painting_strokes(frame))
+    counts = {}
+    for kind, _, _, _ in strokes:
+        counts[kind] = counts.get(kind, 0) + 1
+    counts["ratio"] = round(len(kept) / len(joined), 2) if joined else 0
+    return strokes, counts, (width, height)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("source", nargs="?", help="Room image, unless --variants is set")
@@ -864,6 +1047,8 @@ def main():
 
     if args.variants:
         for variant in load_variants(args.variants):
+            if not variant.get("lineart"):
+                continue
             source = variant.get("source")
             if not source:
                 continue
@@ -872,13 +1057,11 @@ def main():
                 print("skip missing", source)
                 continue
             dest = ROOT / variant["strokes"]
-            strokes, counts, size = trace_room(
+            strokes, counts, size = trace_lineart(
                 src,
                 variant["hotspots"],
-                variant["width"],
-                variant["height"],
-                frame=variant.get("frame"),
-                variant_id=variant.get("id", ""),
+                variant.get("frame"),
+                seed=11 + sum(ord(c) for c in variant.get("id", "")),
             )
             write_svg(strokes, size, dest)
             preview = Path("/tmp") / f"{variant['id']}-strokes.jpg"

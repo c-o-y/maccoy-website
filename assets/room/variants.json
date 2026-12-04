@@ -1,6 +1,297 @@
 {
   "variants": [
     {
+      "id": "base",
+      "lineart": true,
+      "pool": true,
+      "source": "assets/room/sources/lineart-base.jpg",
+      "strokes": "assets/room/base.svg",
+      "frame": [
+        1078,
+        48,
+        144,
+        134
+      ],
+      "width": 1280,
+      "height": 720,
+      "hotspots": [
+        {
+          "id": "making",
+          "href": "making/",
+          "label": "Making",
+          "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
+          "hit": [
+            0,
+            300,
+            500,
+            420
+          ],
+          "labelAt": [
+            36,
+            160
+          ]
+        },
+        {
+          "id": "writing",
+          "href": "writing/",
+          "label": "Writing",
+          "aria": "Writing. Essays.",
+          "hit": [
+            520,
+            380,
+            580,
+            340
+          ],
+          "labelAt": [
+            420,
+            680
+          ]
+        },
+        {
+          "id": "building",
+          "href": "building/",
+          "label": "Building",
+          "aria": "Building. Projects, code, and startups.",
+          "hit": [
+            880,
+            210,
+            390,
+            210
+          ],
+          "labelAt": [
+            700,
+            300
+          ]
+        },
+        {
+          "id": "now",
+          "href": "now/",
+          "label": "Now",
+          "aria": "Now. What's happening right now.",
+          "hit": [
+            670,
+            50,
+            320,
+            200
+          ],
+          "labelAt": [
+            500,
+            36
+          ]
+        },
+        {
+          "id": "about",
+          "href": "about/",
+          "label": "About",
+          "aria": "About. A framed painting, opening the bio and CV.",
+          "hit": [
+            1040,
+            16,
+            230,
+            200
+          ],
+          "labelAt": [
+            840,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "lineart": true,
+      "pool": true,
+      "source": "assets/room/sources/lineart-window.jpg",
+      "strokes": "assets/room/window.svg",
+      "frame": [
+        1078,
+        54,
+        144,
+        124
+      ],
+      "width": 1280,
+      "height": 720,
+      "hotspots": [
+        {
+          "id": "making",
+          "href": "making/",
+          "label": "Making",
+          "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
+          "hit": [
+            10,
+            330,
+            480,
+            390
+          ],
+          "labelAt": [
+            36,
+            200
+          ]
+        },
+        {
+          "id": "writing",
+          "href": "writing/",
+          "label": "Writing",
+          "aria": "Writing. Essays.",
+          "hit": [
+            520,
+            380,
+            560,
+            330
+          ],
+          "labelAt": [
+            600,
+            680
+          ]
+        },
+        {
+          "id": "building",
+          "href": "building/",
+          "label": "Building",
+          "aria": "Building. Projects, code, and startups.",
+          "hit": [
+            860,
+            200,
+            400,
+            220
+          ],
+          "labelAt": [
+            700,
+            300
+          ]
+        },
+        {
+          "id": "now",
+          "href": "now/",
+          "label": "Now",
+          "aria": "Now. What's happening right now.",
+          "hit": [
+            650,
+            60,
+            300,
+            190
+          ],
+          "labelAt": [
+            660,
+            36
+          ]
+        },
+        {
+          "id": "about",
+          "href": "about/",
+          "label": "About",
+          "aria": "About. A framed painting, opening the bio and CV.",
+          "hit": [
+            1040,
+            20,
+            230,
+            200
+          ],
+          "labelAt": [
+            900,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loft",
+      "lineart": true,
+      "pool": true,
+      "source": "assets/room/sources/lineart-loft.jpg",
+      "strokes": "assets/room/loft.svg",
+      "frame": [
+        58,
+        54,
+        154,
+        144
+      ],
+      "width": 1280,
+      "height": 720,
+      "hotspots": [
+        {
+          "id": "making",
+          "href": "making/",
+          "label": "Making",
+          "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
+          "hit": [
+            0,
+            300,
+            500,
+            420
+          ],
+          "labelAt": [
+            500,
+            560
+          ]
+        },
+        {
+          "id": "writing",
+          "href": "writing/",
+          "label": "Writing",
+          "aria": "Writing. Essays.",
+          "hit": [
+            680,
+            370,
+            580,
+            340
+          ],
+          "labelAt": [
+            1000,
+            340
+          ]
+        },
+        {
+          "id": "building",
+          "href": "building/",
+          "label": "Building",
+          "aria": "Building. Projects, code, and startups.",
+          "hit": [
+            380,
+            170,
+            500,
+            200
+          ],
+          "labelAt": [
+            620,
+            150
+          ]
+        },
+        {
+          "id": "now",
+          "href": "now/",
+          "label": "Now",
+          "aria": "Now. What's happening right now.",
+          "hit": [
+            250,
+            40,
+            300,
+            200
+          ],
+          "labelAt": [
+            560,
+            36
+          ]
+        },
+        {
+          "id": "about",
+          "href": "about/",
+          "label": "About",
+          "aria": "About. A framed painting, opening the bio and CV.",
+          "hit": [
+            20,
+            20,
+            230,
+            210
+          ],
+          "labelAt": [
+            300,
+            20
+          ]
+        }
+      ]
+    },
+    {
       "id": "ink",
       "source": "assets/room/sources/ink.jpg",
       "strokes": "assets/room/ink.svg",
@@ -108,7 +399,8 @@
           "arrow": "M 980 62 Q 990 76, 996 94 M 996 94 L 984 88 M 996 94 L 990 82",
           "underline": "M 0 8 C 36 13, 80 4, 120 10"
         }
-      ]
+      ],
+      "pool": false
     },
     {
       "id": "study",
@@ -220,231 +512,8 @@
           "arrow": "M 990 78 C 1010 70, 1030 62, 1044 70 M 1044 70 L 1030 64 M 1044 70 L 1034 80",
           "underline": "M 0 8 C 36 13, 80 4, 120 10"
         }
-      ]
-    },
-    {
-      "id": "window",
-      "source": "assets/room/sources/window.jpg",
-      "image": "assets/room/window.webp",
-      "lines": "assets/room/window-lines.webp",
-      "frame": [
-        1056,
-        88,
-        124,
-        112
       ],
-      "width": 1280,
-      "height": 720,
-      "hotspots": [
-        {
-          "id": "making",
-          "href": "making/",
-          "label": "Making",
-          "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
-          "hit": [
-            0,
-            300,
-            530,
-            420
-          ],
-          "labelAt": [
-            36,
-            200
-          ],
-          "rotate": -6,
-          "arrow": "M 76 216 Q 141 318, 230 400 M 230 400 L 216 395 M 230 400 L 224 386",
-          "underline": "M 0 8 C 50 14, 110 6, 165 10"
-        },
-        {
-          "id": "writing",
-          "href": "writing/",
-          "label": "Writing",
-          "aria": "Writing. Essays.",
-          "hit": [
-            500,
-            390,
-            560,
-            300
-          ],
-          "labelAt": [
-            540,
-            350
-          ],
-          "rotate": 2,
-          "arrow": "M 580 366 Q 673 432, 780 470 M 780 470 L 765 471 M 780 470 L 769 460",
-          "underline": "M 0 8 C 50 14, 110 5, 170 11"
-        },
-        {
-          "id": "building",
-          "href": "building/",
-          "label": "Building",
-          "aria": "Building. Projects, code, and startups.",
-          "hit": [
-            930,
-            220,
-            350,
-            420
-          ],
-          "labelAt": [
-            760,
-            310
-          ],
-          "rotate": -3,
-          "arrow": "M 800 326 Q 952 324, 1100 290 M 1100 290 L 1088 299 M 1100 290 L 1085 287",
-          "underline": "M 0 8 C 60 14, 130 4, 190 11"
-        },
-        {
-          "id": "now",
-          "href": "now/",
-          "label": "Now",
-          "aria": "Now. What's happening right now.",
-          "hit": [
-            650,
-            55,
-            320,
-            200
-          ],
-          "labelAt": [
-            680,
-            40
-          ],
-          "rotate": 3,
-          "arrow": "M 720 56 Q 760 106, 820 130 M 820 130 L 805 130 M 820 130 L 809 119",
-          "underline": "M 0 8 C 24 12, 55 5, 78 10"
-        },
-        {
-          "id": "about",
-          "href": "about/",
-          "label": "About",
-          "aria": "About. A framed painting, opening the bio and CV.",
-          "hit": [
-            1020,
-            15,
-            250,
-            240
-          ],
-          "labelAt": [
-            860,
-            48
-          ],
-          "rotate": -4,
-          "arrow": "M 900 64 Q 970 92, 1046 116 M 1046 116 L 1032 112 M 1046 116 L 1036 106",
-          "underline": "M 0 8 C 36 13, 80 4, 120 10"
-        }
-      ],
-      "strokes": "assets/room/window.svg"
-    },
-    {
-      "id": "loft",
-      "source": "assets/room/sources/loft.jpg",
-      "image": "assets/room/loft.webp",
-      "lines": "assets/room/loft-lines.webp",
-      "frame": [
-        86,
-        74,
-        156,
-        142
-      ],
-      "width": 1280,
-      "height": 720,
-      "hotspots": [
-        {
-          "id": "making",
-          "href": "making/",
-          "label": "Making",
-          "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
-          "hit": [
-            0,
-            340,
-            500,
-            380
-          ],
-          "labelAt": [
-            500,
-            470
-          ],
-          "rotate": -4,
-          "arrow": "M 500 486 Q 400 470, 300 450 M 300 450 L 314 442 M 300 450 L 312 462",
-          "underline": "M 0 8 C 50 14, 110 6, 165 10"
-        },
-        {
-          "id": "writing",
-          "href": "writing/",
-          "label": "Writing",
-          "aria": "Writing. Essays.",
-          "hit": [
-            700,
-            360,
-            560,
-            280
-          ],
-          "labelAt": [
-            980,
-            320
-          ],
-          "rotate": 3,
-          "arrow": "M 1020 336 Q 994 380, 1000 430 M 1000 430 L 992 417 M 1000 430 L 1004 415",
-          "underline": "M 0 8 C 50 14, 110 5, 170 11"
-        },
-        {
-          "id": "building",
-          "href": "building/",
-          "label": "Building",
-          "aria": "Building. Projects, code, and startups.",
-          "hit": [
-            490,
-            170,
-            430,
-            280
-          ],
-          "labelAt": [
-            600,
-            145
-          ],
-          "rotate": -2,
-          "arrow": "M 640 161 Q 658 206, 700 230 M 700 230 L 685 228 M 700 230 L 691 218",
-          "underline": "M 0 8 C 60 14, 130 4, 190 11"
-        },
-        {
-          "id": "now",
-          "href": "now/",
-          "label": "Now",
-          "aria": "Now. What's happening right now.",
-          "hit": [
-            240,
-            50,
-            290,
-            210
-          ],
-          "labelAt": [
-            360,
-            32
-          ],
-          "rotate": 2,
-          "arrow": "M 400 48 Q 384 84, 400 120 M 400 120 L 389 110 M 400 120 L 400 105",
-          "underline": "M 0 8 C 24 12, 55 5, 78 10"
-        },
-        {
-          "id": "about",
-          "href": "about/",
-          "label": "About",
-          "aria": "About. A framed painting, opening the bio and CV.",
-          "hit": [
-            20,
-            10,
-            240,
-            250
-          ],
-          "labelAt": [
-            8,
-            268
-          ],
-          "rotate": -5,
-          "arrow": "M 48 284 Q 96 256, 140 224 M 140 224 L 128 230 M 140 224 L 132 236",
-          "underline": "M 0 8 C 36 13, 80 4, 120 10"
-        }
-      ],
-      "strokes": "assets/room/loft.svg"
+      "pool": false
     },
     {
       "id": "corner",

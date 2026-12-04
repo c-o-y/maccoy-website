@@ -222,6 +222,47 @@ p {
   stroke-linecap: round;
 }
 
+.hover-names {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hover-name {
+  position: absolute;
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", "Liberation Serif", "DejaVu Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: #3c5a86;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.hover-name.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.room-strokes .ribbon {
+  transition: fill 0.2s ease;
+}
+
+.room-photo[data-hot="making"] .ribbon[data-group="making"],
+.room-photo[data-hot="writing"] .ribbon[data-group="writing"],
+.room-photo[data-hot="building"] .ribbon[data-group="building"],
+.room-photo[data-hot="now"] .ribbon[data-group="now"],
+.room-photo[data-hot="about"] .ribbon[data-group="about"] {
+  fill: #161616;
+}
+
+.room-ui .arrow,
+.room-ui .spot-label {
+  display: none;
+}
+
 .room-reveal {
   position: relative;
   aspect-ratio: 1280 / 720;
