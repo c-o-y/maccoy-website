@@ -8,7 +8,7 @@ from PIL import Image
 from scipy.ndimage import maximum_filter
 
 ROOT = Path(__file__).resolve().parents[1]
-PAINT = ROOT / "assets/about/painting.webp"
+PAINT = ROOT / "assets/room/sources/lineart-painting.jpg"
 OUT = ROOT / "assets/room"
 
 # Inner opening of the carved frame, in source pixels: x, y, w, h.
@@ -133,14 +133,6 @@ def process(name, source):
 
 
 if __name__ == "__main__":
-    sources = {
-        "study": OUT / "sources/study.jpg",
-        "window": ROOT / "assets/room/sources/window.jpg",
-        "loft": ROOT / "assets/room/sources/loft.jpg",
-        "corner": ROOT / "assets/room/sources/corner.jpg",
-        "attic": ROOT / "assets/room/sources/attic.jpg",
-    }
-    import sys
-    wanted = sys.argv[1:] or list(sources)
-    for name in wanted:
-        process(name, sources[name])
+    raise SystemExit(
+        "The shaded room drawings were removed. The site draws the traced SVGs in assets/room/."
+    )

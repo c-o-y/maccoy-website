@@ -293,7 +293,6 @@
     },
     {
       "id": "ink",
-      "source": "assets/room/sources/ink.jpg",
       "strokes": "assets/room/ink.svg",
       "frame": [
         1004,
@@ -404,9 +403,6 @@
     },
     {
       "id": "study",
-      "source": "assets/room/sources/study.jpg",
-      "image": "assets/room/study.webp",
-      "lines": "assets/room/study-lines.webp",
       "strokes": "assets/room/study.svg",
       "frame": [
         1048,
@@ -518,9 +514,6 @@
     {
       "id": "corner",
       "pool": false,
-      "source": "assets/room/sources/corner.jpg",
-      "image": "assets/room/corner.webp",
-      "lines": "assets/room/corner-lines.webp",
       "frame": [
         724,
         62,
@@ -631,9 +624,6 @@
     {
       "id": "attic",
       "pool": false,
-      "source": "assets/room/sources/attic.jpg",
-      "image": "assets/room/attic.webp",
-      "lines": "assets/room/attic-lines.webp",
       "frame": [
         448,
         88,

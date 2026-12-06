@@ -1,20 +1,32 @@
-# Notebook
+# A room that draws itself
 
-A personal site. The homepage is a ballpoint doodle of a room on lined paper, and nothing else. Five parts of the drawing are links:
+A personal website drawn as a pencil sketch. On each load the room sketches itself in, stroke by stroke, and a refresh picks a different room.
 
-| Link | Page | What it holds |
-| --- | --- | --- |
-| Making | `/making/` | Music, pottery, clothing, jewellery, photography |
-| Writing | `/writing/` | Essays |
-| Building | `/building/` | Projects, code, startups |
-| Now | `/now/` | What is happening right now |
-| About | `/about/` | A short bio, and the CV |
+The homepage is only the drawing. Five objects are doors into the rest of the site: Making, Writing, Building, Now, and About. Nothing is labelled until you hover or focus an object. The name then fades in, in script, inside a small pencil thought-cloud.
 
-Placeholder copy only. No name, contact details, or real work yet.
+![Window room](docs/window.png)
 
-This draft is not published. Preview it on your own machine.
+![Base room](docs/base.png)
 
-## Preview
+![Loft room](docs/loft.png)
+
+## How the drawing works
+
+The rooms start as clean line art. A Python tracer turns each sheet into centerlines: the ink is skeletonized, walked into strokes, and fit as one continuous cubic path per stroke. Those paths are the SVG the page loads.
+
+Each stroke is hidden with `stroke-dashoffset` equal to its length, then revealed with the Web Animations API. The easing is ease-in-out, so a stroke glides instead of popping on. Several strokes move at once. Longer contours get a little more time than short marks. The furniture finishes in about 3.7 seconds. The sketch inside the frame is drawn last and finishes at about 4.5 seconds. In Chromium that pass holds 60 fps.
+
+Hover does not change the drawing. It only fades in the name, set in La Belle Aurore, inside a hand-drawn cloud with a paper fill and two small puffs toward the object.
+
+There is no backend. The CSS, JavaScript, fonts, and room SVGs can be inlined into a single HTML file that opens from disk.
+
+## Stack
+
+- Static HTML, CSS, and vanilla JavaScript. No framework, no build step for the site itself.
+- Room drawings are SVG. `scripts/strokes.py` traces the line art (Pillow, NumPy, SciPy, scikit-image).
+- Fonts, all under the SIL Open Font License: Caveat and Patrick Hand for the pages, La Belle Aurore for the hover clouds. Files are in `fonts/`.
+
+## Run locally
 
 From this directory:
 
@@ -22,66 +34,40 @@ From this directory:
 python3 -m http.server 8741
 ```
 
-Open [http://127.0.0.1:8741](http://127.0.0.1:8741).
+Open http://127.0.0.1:8741. Reload for another room. Add `?variant=window`, `?variant=base`, or `?variant=loft` to pick one. Add `?drawn=1` to skip the animation and show the finished drawing.
 
-## Versions
+## Project structure
 
-Annotated git tags, one per version: `v0-skeleton`, `v1`, then `v2`, and so on. Each tag has one line in `CHANGELOG.md`.
+| Path | What it is |
+| --- | --- |
+| `index.html` | The room |
+| `site.js` | Room choice, stroke timing, hover clouds, page turns |
+| `styles.css` | Paper, type, the cloud |
+| `making/`, `writing/`, `building/`, `now/`, `about/` | The five rooms |
+| `assets/room/` | Traced SVGs, line art, and `variants.json` |
+| `scripts/strokes.py` | Line art to SVG |
+| `fonts/` | Self-hosted faces and their licenses |
+| `docs/` | Still frames of the three rooms in rotation |
 
-Tags and history are not rewritten or deleted. To look at an older version, check out its tag.
+The rotation is the window, base, and loft rooms. Older rooms stay in the repo with `"pool": false`.
 
-## Edit the words
+## Version history
 
-The pages are static HTML, so they do not need a build. The files in `content/` are the source a later connector should read. Until that is wired, change the words in both places: the content file, and the matching page.
+Annotated tags. The site itself is not deployed.
 
-| Room | Page | Stub |
-| --- | --- | --- |
-| Making | `making/index.html` | `content/making.json` |
-| Writing | `writing/index.html` | `content/writing/*.md` |
-| Building | `building/index.html` | `content/building.json` |
-| Now | `now/index.html` | `content/now.md` |
-| About | `about/index.html` | `content/about.md` |
-
-## Drop in files
-
-- Audio: put a file in `assets/audio/`, point the `<audio src>` in `making/index.html` at it, and set the same path on the track in `content/making.json`. `assets/audio/placeholder.wav` is two seconds of silence so the player has something to load.
-- Cover art and gallery images: put files in `assets/making/`. Swap a scribbled frame for an `<img>` with the `alt` text from `content/making.json`. Leave `image` or `cover` as `null` until then.
-- CV: replace `assets/cv.pdf`. About already links to that path.
-
-Empty frames are drawn on purpose. They are not broken images.
-
-## Hidden hints
-
-The homepage drawing has an empty layer for a few hand-picked doodles later. It is hidden, not a link, and not read aloud.
-
-There are two groups, one in each drawing:
-
-- `#hidden-hints` in the wide drawing, between `<!-- hidden-hints:wide:start -->` and `<!-- hidden-hints:wide:end -->`
-- `#hidden-hints-stack` in the phone drawing, between `<!-- hidden-hints:stack:start -->` and `<!-- hidden-hints:stack:end -->`
-
-Both use the class `hidden-hints` (`display: none` in `styles.css`) and `aria-hidden="true"`.
-
-To add one:
-
-1. Inside the group, add a few `<path class="ink" d="..." stroke-width="1.6">` strokes. Keep them sparse. No extra margin doodles.
-2. Put the hint in both drawings if it should show on a phone and on a desktop.
-3. When it should be seen, remove the class `hidden-hints` from that group. Remove `aria-hidden` only if the hint should be announced. It usually should not.
-4. Do not wrap the strokes in an `<a>`.
-
-`python3 scripts/doodle.py` rebuilds the room and keeps whatever is between those comments. Paths inside `.hidden-hints` are left out of the draw-in. After the class is removed, the next load draws them with the rest of the room.
-
-## Motion
-
-On a normal visit the desktop room sketches in: the lines wipe across, then the shading fills. A hovered label wiggles and gains an underline, and a click turns the page. `prefers-reduced-motion` shows the finished room at once and skips the page turn. `?drawn=1` does the same, for review.
-
-## Room variants
-
-`assets/room/variants.json` lists the desktop rooms. The rotation is the window, base, and loft line drawings. Each entry has a source image, a traced stroke drawing, the pixel size, a frame rectangle, and five hotspots. The frame holds a traced sketch of the painting, drawn last, with the hat in blue. Names stay off the drawing until hover or keyboard focus, in a small italic serif. The ink study, the corner, and the attic stay in the repo with `"pool": false`. To add another, drop its line art in `assets/room/sources/`, append an entry with `"lineart": true`, and run `python3 scripts/strokes.py --variants assets/room/variants.json`.
-
-`scripts/strokes.py` keeps contours and outlines, leaves some of them open, and limits shadow hatching to about 18 percent of the strokes. Tiny texture becomes a few marks. A handful of faint blue lines are the construction underdrawing. Colours live in the CSS variables at the top of `styles.css`.
-
-## Type
-
-Labels and headings use [Caveat](https://fonts.google.com/specimen/Caveat) (`fonts/caveat-latin.woff2`, see `fonts/OFL.txt`). Room text uses [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) (`fonts/patrick-hand-latin.woff2`, see `fonts/OFL-PatrickHand.txt`). Both are under the SIL Open Font License.
-
-The music player is drawn controls in the page. A native `audio` element sits underneath them and is what actually plays.
+- v0-skeleton: Grey hub-and-rooms placeholder pages.
+- v1: Notebook draft. Scratchy room drawing, five rooms, content stubs.
+- v2: Rougher centred room drawing, handwritten room text, sketch audio player.
+- v3: One room with a floor and wall corner, a larger shelf, lighter gallery frames.
+- v4: Wall brackets on the shelf, clearer labels, a sturdier chair turned toward the desk.
+- v5: Finer pencil room: making table, paper-covered desk, monitor desk, framed painting.
+- v6: Desktop homepage uses the pencil illustration, with the painting in the frame.
+- v7: Four more rooms — window, loft, corner, attic — on the grey, with the painting in each frame.
+- v8: Rooms draw themselves stroke by stroke, as a loose study.
+- v9: Strokes join into smooth, tapered gestures, each object keeps an outline, and the frame holds a graphite sketch of the painting.
+- v10: Smoother strokes, a figure in the frame, and the attic and corner left out of the rotation.
+- v11: Clean line-art rooms, the painting traced into each frame, and names only on hover.
+- v12: The original line art, traced closely enough to read, with labels on the objects.
+- v13: The room draws in about four seconds, each stroke gliding, and the door is gone.
+- v14: A script name in a pencil cloud on hover, and the window wall left plain.
+- v15: Recruiter README and stills for the public source backup.

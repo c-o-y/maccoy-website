@@ -666,7 +666,6 @@ WIDE = {
             "underline": 140,
             "hit": (1080, 40, 500, 400),
             "parts": [("frame_world", 0, 0, 1, 0)],
-            "image": {"href": "assets/about/painting.webp", "x": 1318, "y": 92, "w": 186, "h": 274},
             "arrow": (1180, 230, 1268, 220, 12, 105, True),
         },
     ],
