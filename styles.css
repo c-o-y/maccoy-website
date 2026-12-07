@@ -322,8 +322,7 @@ p {
   cursor: pointer;
 }
 
-.spot:focus,
-.spot:focus-visible {
+.spot:focus:not(:focus-visible) {
   outline: none;
 }
 
