@@ -1,0 +1,9 @@
+{
+  "name": "elsewhere-atlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/offline.mjs ../index.html",
+    "build:worker": "node scripts/build.mjs"
+  }
+}

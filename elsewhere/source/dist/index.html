@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7efe3"><title>Elsewhere — MacCoy Weil</title>
+<meta name="description" content="Walk through MacCoy Weil’s illustrated archipelago of writing, music, pottery, design, and photography.">
+<link rel="icon" href="/art/mark.svg"><link rel="preload" as="image" href="/art/elsewhere.webp"><link rel="stylesheet" href="/style.css">
+</head><body>
+<header class="mast">
+<a class="brand" href="#world" aria-label="MacCoy Weil, world map"><span class="monogram">MW</span><span>MacCoy Weil</span></a>
+<nav aria-label="Primary"><a href="#world" data-nav="world">World map</a><a href="#about" data-nav="about">About</a><a href="#writing" data-nav="writing">Writing</a><a href="#creative" data-nav="creative">Creative works</a></nav>
+<button id="sound" class="sound"><span data-icon="sound"></span><span class="sound-label">Sound off</span></button>
+</header>
+<main id="main">
+<section id="atlas" aria-label="World map" hidden>
+<div id="plane"><img class="world-art" src="/art/elsewhere.webp" alt="Three suspended islands connected by impossibly tall bridges. An observatory to the west, a towering library in the north, and a waterwheel workshop to the east." draggable="false"><canvas id="sky" aria-hidden="true"></canvas>
+<div class="pins">
+<a class="pin observatory" href="#about"><i></i><span>The Observatory<small>ABOUT</small></span></a>
+<a class="pin library" href="#writing"><i></i><span>The Library<small>WRITING</small></span></a>
+<a class="pin workshop" href="#creative"><i></i><span>The Workshop<small>CREATIVE WORKS</small></span></a>
+</div></div>
+<div class="world-intro"><div class="kicker"><b></b> A PERSONAL ATLAS</div><h1>Elsewhere<span>.</span></h1>
+<p>A pencil-drawn world by MacCoy Weil.</p><a class="ink-button" href="#walk"><span data-icon="foot"></span>Enter on foot</a>
+</div>
+<div class="atlas-compass" aria-hidden="true"><small>N</small><span data-icon="compass"></span></div>
+<div class="map-tools"><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-reset" title="Fit map" aria-label="Fit map"><span data-icon="fit"></span></button><button type="button" id="zoom-in" aria-label="Zoom in">+</button></div>
+</section>
+<section id="onfoot" hidden aria-label="First-person world"><div id="walk-surface"></div><div class="walk-badge"><span class="signal"></span> On foot</div><button type="button" id="walk-help" class="walk-help" aria-label="Walking controls">?</button><div class="walk-guide" hidden><b>Walking controls</b><p>WASD or ↑ ↓ to walk. Drag or use ← → to look around. Hold Shift to run. Press E at a doorway.</p><p>On touchscreens, use the movement pad and drag the scenery to look.</p></div><button id="portal-enter" class="ink-button" hidden>Enter doorway</button></section>
+<section id="room" hidden></section>
+</main>
+<footer class="ledger"><button id="index-toggle" aria-expanded="false"><span data-icon="index"></span> World index</button><span id="foot-note">Select a destination or explore on foot.</span><span class="ledger-right"><span class="signal"></span><span id="current-location">Atlas view</span></span></footer>
+<dialog id="index-dialog"><div class="dialog-head"><span class="kicker">NAVIGATION</span><button data-close aria-label="Close index">×</button></div><h2>World index</h2><div id="index-list"></div><a class="editor-link" href="#editor"><span data-icon="pen"></span> Portfolio editor</a></dialog>
+<div id="announce" class="sr" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script></body></html>
