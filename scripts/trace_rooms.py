@@ -21,7 +21,7 @@ from skimage import morphology
 from skimage.measure import find_contours
 
 ROOT = Path(__file__).resolve().parents[1]
-INK = "#1C1C1C"
+INK = "#1E1E1E"
 BLUE = "#2B5B9E"
 
 # Ornate (or empty) frames to blank, then redraw as a thin double line.
@@ -33,6 +33,9 @@ ROOMS = {
         "blank": (1004, 28, 1214, 250),
         "frame": (1016, 40, 186, 190),
         "pool": True,
+        "low": 136,
+        "close": 2,
+        "bridge": 12,
     },
     "loft": {
         "source": "assets/room/sources/lineart-loft.jpg",
@@ -40,6 +43,9 @@ ROOMS = {
         "blank": (58, 34, 274, 296),
         "frame": (70, 46, 192, 228),
         "pool": True,
+        "low": 132,
+        "close": 1,
+        "bridge": 11,
     },
     "studio": {
         "source": "assets/room/sources/lineart-studio.jpg",
@@ -47,39 +53,55 @@ ROOMS = {
         "blank": (40, 56, 246, 246),
         "frame": (51, 67, 184, 168),
         "pool": True,
+        "low": 158,
+        "close": 2,
+        "bridge": 14,
     },
 }
 
 HOTSPOTS = {
     "base": [
-        ("making", "making/", "Making", "Making. Music, pottery, clothing, jewellery, and photography.", [8, 360, 490, 350], [36, 372], "above"),
-        ("writing", "writing/", "Writing", "Writing. Essays.", [500, 400, 470, 310], [530, 418], "above"),
-        ("building", "building/", "Building", "Building. Projects, code, and startups.", [880, 190, 390, 400], [900, 206], "above"),
-        ("now", "now/", "Now", "Now. What's happening right now.", [650, 70, 360, 230], [668, 82], "above"),
-        ("about", "about/", "About", "About. A framed sketch.", [1004, 24, 230, 230], [1000, 70], "left"),
+        ("making", "making/index.html", "Making", "Making. Music, pottery, clothing, jewellery, and photography.", [8, 360, 490, 350], [28, 300], "above"),
+        ("writing", "writing/index.html", "Writing", "Writing. Essays.", [500, 400, 470, 310], [640, 392], "above"),
+        ("building", "building/index.html", "Building", "Building. Projects, code, and startups.", [880, 190, 390, 400], [1090, 418], "above"),
+        ("now", "now/index.html", "Now", "Now. What's happening right now.", [650, 70, 360, 230], [700, 78], "above"),
+        ("about", "about/index.html", "About", "About. A framed sketch.", [1004, 24, 230, 230], [1108, 34], "above"),
     ],
     "loft": [
-        ("making", "making/", "Making", "Making. Music, pottery, clothing, jewellery, and photography.", [8, 320, 500, 390], [28, 340], "above"),
-        ("writing", "writing/", "Writing", "Writing. Essays.", [640, 390, 610, 320], [668, 408], "above"),
-        ("building", "building/", "Building", "Building. Projects, code, and startups.", [370, 150, 540, 310], [392, 166], "above"),
-        ("now", "now/", "Now", "Now. What's happening right now.", [290, 55, 400, 210], [308, 66], "above"),
-        ("about", "about/", "About", "About. A framed sketch.", [48, 30, 240, 270], [272, 64], "right"),
+        ("making", "making/index.html", "Making", "Making. Music, pottery, clothing, jewellery, and photography.", [8, 320, 500, 390], [16, 308], "above"),
+        ("writing", "writing/index.html", "Writing", "Writing. Essays.", [640, 390, 610, 320], [900, 368], "above"),
+        ("building", "building/index.html", "Building", "Building. Projects, code, and startups.", [370, 150, 540, 310], [860, 158], "above"),
+        ("now", "now/index.html", "Now", "Now. What's happening right now.", [290, 55, 400, 210], [360, 62], "above"),
+        ("about", "about/index.html", "About", "About. A framed sketch.", [48, 30, 240, 270], [150, 28], "above"),
     ],
     "studio": [
-        ("making", "making/", "Making", "Making. Music, pottery, clothing, jewellery, and photography.", [960, 300, 310, 380], [980, 318], "above"),
-        ("writing", "writing/", "Writing", "Writing. Essays.", [560, 400, 560, 300], [590, 418], "above"),
-        ("building", "building/", "Building", "Building. Projects, code, and startups.", [270, 190, 560, 280], [292, 204], "above"),
-        ("now", "now/", "Now", "Now. What's happening right now.", [268, 72, 300, 160], [284, 80], "above"),
-        ("about", "about/", "About", "About. A framed sketch.", [36, 52, 220, 200], [246, 84], "right"),
+        ("making", "making/index.html", "Making", "Making. Music, pottery, clothing, jewellery, and photography.", [960, 300, 310, 380], [1040, 290], "above"),
+        ("writing", "writing/index.html", "Writing", "Writing. Essays.", [560, 400, 560, 300], [430, 355], "above"),
+        ("building", "building/index.html", "Building", "Building. Projects, code, and startups.", [270, 190, 560, 280], [760, 155], "above"),
+        ("now", "now/index.html", "Now", "Now. What's happening right now.", [268, 72, 300, 160], [330, 78], "above"),
+        ("about", "about/index.html", "About", "About. A framed sketch.", [36, 52, 220, 200], [90, 258], "below"),
     ],
 }
 
 
-def preprocess(gray, speckle=6):
-    """Crisp threshold of the black line, with JPEG speckles gone."""
-    soft = gaussian_filter(gray.astype(np.float32), 0.35)
-    ink = soft < 100
-    return morphology.remove_small_objects(ink, max_size=speckle)
+def preprocess(gray, low=140, close=2, speckle=24):
+    """Keep thin pencil lines continuous, then drop JPEG speckles.
+
+    `gray` is already upscaled. `close` is the closing radius in upscaled pixels.
+    """
+    soft = gaussian_filter(gray.astype(np.float32), 0.7)
+    ink = soft < low
+    if close:
+        ink = morphology.closing(ink, morphology.disk(close))
+    ink = morphology.remove_small_objects(ink, max_size=speckle)
+    filled = binary_fill_holes(ink)
+    holes = filled & ~ink
+    labeled, n = label(holes)
+    for i in range(1, int(n) + 1):
+        region = labeled == i
+        if int(region.sum()) <= 28:
+            ink[region] = True
+    return ink
 
 
 def neighbors(skel):
@@ -260,6 +282,77 @@ def join_collinear(lines, max_turn=24, gap=2.2):
     return items
 
 
+def _outward(pts, at_start, k=6):
+    pts = np.asarray(pts, dtype=np.float64)
+    k = min(k, len(pts) - 1)
+    if at_start:
+        v = pts[0] - pts[k]
+    else:
+        v = pts[-1] - pts[-1 - k]
+    n = float(np.hypot(v[0], v[1]))
+    if n < 1e-6:
+        return np.zeros(2)
+    return v / n
+
+
+def bridge_gaps(lines, max_gap=24, max_turn=35):
+    """Join endpoints that continue each other across a short gap."""
+    items = [np.asarray(line, dtype=np.float64) for line in lines if len(line) >= 2]
+    cell = max(float(max_gap), 4.0)
+
+    def key_of(pt):
+        return (int(round(float(pt[0]) / cell)), int(round(float(pt[1]) / cell)))
+
+    guard = 0
+    while guard < 8:
+        guard += 1
+        ends = []
+        buckets = {}
+        for i, pts in enumerate(items):
+            for is_start in (True, False):
+                pt = pts[0 if is_start else -1]
+                rec = (i, is_start, pt, _outward(pts, is_start))
+                ends.append(rec)
+                buckets.setdefault(key_of(pt), []).append(rec)
+        candidates = []
+        for i, is_start, pt, vec in ends:
+            kx, ky = key_of(pt)
+            seen = set()
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    for j, js, jp, jv in buckets.get((kx + dx, ky + dy), []):
+                        if j <= i or (i, j) in seen:
+                            continue
+                        seen.add((i, j))
+                        dist = float(np.hypot(pt[0] - jp[0], pt[1] - jp[1]))
+                        if dist < 1.5 or dist > max_gap:
+                            continue
+                        if _turn(vec, jp - pt) > max_turn or _turn(jv, pt - jp) > max_turn:
+                            continue
+                        candidates.append((dist, i, is_start, j, js))
+        candidates.sort(key=lambda row: row[0])
+        used = set()
+        merges = []
+        for dist, i, si, j, sj in candidates:
+            if i in used or j in used:
+                continue
+            used.add(i)
+            used.add(j)
+            merges.append((i, si, j, sj))
+        if not merges:
+            break
+        drop = set()
+        extra = []
+        for ia, sa, ib, sb in merges:
+            a = items[ia][::-1] if sa else items[ia]
+            b = items[ib] if sb else items[ib][::-1]
+            extra.append(np.vstack([a, b]))
+            drop.add(ia)
+            drop.add(ib)
+        items = [pts for i, pts in enumerate(items) if i not in drop] + extra
+    return items
+
+
 def path_length(pts):
     if len(pts) < 2:
         return 0.0
@@ -329,22 +422,30 @@ def catmull(points):
     return " ".join(d)
 
 
-def trace_sheet(path, blank=None, spur=6, min_len=9, rdp_eps=1.35):
-    gray = np.array(Image.open(path).convert("L"))
-    ink = preprocess(gray)
+def trace_sheet(path, blank=None, scale=2, low=138, close=2, spur=8, bridge=12, min_len=17, rdp_eps=1.15):
+    """Upscale, close thin pencil, skeletonize, then bridge aligned gaps.
+
+    Coordinates come back in the original sheet's pixel space.
+    """
+    im = Image.open(path).convert("L")
+    w, h = im.size
+    big = im.resize((w * scale, h * scale), Image.Resampling.LANCZOS)
+    ink = preprocess(np.asarray(big), low=low, close=close, speckle=int(12 * scale * scale))
     if blank:
-        x0, y0, x1, y1 = blank
-        ink[y0:y1, x0:x1] = False
+        x0, y0, x1, y1 = [int(round(v * scale)) for v in blank]
+        ink[max(0, y0) : y1, max(0, x0) : x1] = False
     skel = morphology.skeletonize(ink)
-    skel = prune_spurs(skel, spur)
+    skel = prune_spurs(skel, int(spur * scale))
     lines = polylines(skel)
-    joined = join_collinear(lines, max_turn=26, gap=3.5)
+    joined = join_collinear(lines, max_turn=28, gap=2.2 * scale)
+    bridged = bridge_gaps(joined, max_gap=bridge * scale, max_turn=35)
     strokes = []
-    for pts in joined:
-        pts = rdp(smooth(pts, 3), rdp_eps)
+    for pts in bridged:
+        pts = np.asarray(pts, dtype=np.float64) / scale
+        pts = rdp(smooth(pts, 5), rdp_eps)
         if len(pts) >= 2 and path_length(pts) >= min_len:
             strokes.append(pts)
-    return strokes, gray.shape[1], gray.shape[0], ink
+    return strokes, w, h, ink
 
 
 def hat_mask(path):
@@ -371,7 +472,9 @@ def hat_mask(path):
 
 def trace_painting():
     src = ROOT / "assets/room/sources/lineart-painting.jpg"
-    strokes, w, h, _ = trace_sheet(src, blank=None, spur=5, min_len=9, rdp_eps=1.25)
+    strokes, w, h, _ = trace_sheet(
+        src, blank=None, scale=2, low=122, close=1, spur=5, bridge=6, min_len=8, rdp_eps=1.05
+    )
     hat = hat_mask(src)
     kept = []
     for pts in strokes:
@@ -430,17 +533,13 @@ def group_of(pts, hotspots):
     return max(counts, key=counts.get)
 
 
-def width_for(pts, ink):
-    # A centerline sits in the middle of the original stroke.
-    h, w = ink.shape
-    samples = pts[:: max(1, len(pts) // 8)]
-    # Fixed confident pencil weight, a touch heavier on long contours.
+def width_for(pts, ink=None):
     length = path_length(pts)
-    if length > 280:
-        return 1.35
-    if length > 90:
-        return 1.15
-    return 0.95
+    if length > 220:
+        return 1.32
+    if length > 70:
+        return 1.28
+    return 1.24
 
 
 def emit_svg(strokes, size, dest):
@@ -450,15 +549,12 @@ def emit_svg(strokes, size, dest):
     ]
     for i, stroke in enumerate(strokes):
         kind, group, width, pts, color = stroke
-        d = catmull(pts) if str(kind).startswith("picture") else poly_d(pts)
+        d = curve_d(pts)
         if not d:
             continue
-        opacity = 0.96 if kind == "structure" or length_ok(pts) else 0.88
-        if kind.startswith("picture"):
-            opacity = 0.94
         lines.append(
             f'<path class="ink reveal" data-order="{i}" data-kind="{kind}" data-group="{group}" '
-            f'd="{d}" stroke="{color}" stroke-opacity="{opacity:.2f}" stroke-width="{width:.2f}" '
+            f'd="{d}" stroke="{color}" stroke-opacity="1" stroke-width="{width:.2f}" '
             f'stroke-linecap="round" stroke-linejoin="round"/>'
         )
     lines.append("</svg>")
@@ -467,13 +563,52 @@ def emit_svg(strokes, size, dest):
     dest.write_text("\n".join(lines) + "\n")
 
 
-def length_ok(pts):
-    return path_length(pts) > 40
+def curve_d(points):
+    """Cubic Béziers, split at sharp corners so rectangles stay square."""
+    pts = np.asarray(points, dtype=np.float64)
+    if len(pts) < 2:
+        return ""
+    cuts = [0]
+    for i in range(1, len(pts) - 1):
+        if _turn(pts[i] - pts[i - 1], pts[i + 1] - pts[i]) > 46:
+            cuts.append(i)
+    cuts.append(len(pts) - 1)
+    d = [f"M {pts[0, 0]:.1f} {pts[0, 1]:.1f}"]
+    for a, b in zip(cuts, cuts[1:]):
+        seg = pts[a : b + 1]
+        if len(seg) < 2:
+            continue
+        chord = float(np.hypot(*(seg[-1] - seg[0])))
+        straight = chord < 1.2 or path_length(seg) / max(chord, 1e-6) < 1.04 or len(seg) <= 3
+        if straight:
+            for p, q in zip(seg, seg[1:]):
+                c1 = p + (q - p) / 3.0
+                c2 = p + 2.0 * (q - p) / 3.0
+                d.append(
+                    f"C {c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {q[0]:.1f} {q[1]:.1f}"
+                )
+            continue
+        seq = [tuple(seg[0])] + [tuple(p) for p in seg] + [tuple(seg[-1])]
+        for i in range(1, len(seq) - 2):
+            p0, p1, p2, p3 = seq[i - 1], seq[i], seq[i + 1], seq[i + 2]
+            c1 = (p1[0] + (p2[0] - p0[0]) / 6.0, p1[1] + (p2[1] - p0[1]) / 6.0)
+            c2 = (p2[0] - (p3[0] - p1[0]) / 6.0, p2[1] - (p3[1] - p1[1]) / 6.0)
+            d.append(
+                f"C {c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {p2[0]:.1f} {p2[1]:.1f}"
+            )
+    return " ".join(d)
 
 
 def room_strokes(room_id, spec, hotspots):
     src = ROOT / spec["source"]
-    raw, w, h, ink = trace_sheet(src, blank=spec["blank"])
+    raw, w, h, ink = trace_sheet(
+        src,
+        blank=spec["blank"],
+        low=spec.get("low", 138),
+        close=spec.get("close", 2),
+        bridge=spec.get("bridge", 12),
+        min_len=17,
+    )
     strokes = []
     buckets = {name: [] for name in ("scene", "making", "writing", "building", "now", "about")}
     for pts in raw:
@@ -499,8 +634,8 @@ def room_strokes(room_id, spec, hotspots):
         ],
         dtype=np.float64,
     )
-    strokes.append(("line", "about", 1.25, outer, INK))
-    strokes.append(("line", "about", 0.9, inner, INK))
+    strokes.append(("line", "about", 1.28, outer, INK))
+    strokes.append(("line", "about", 1.05, inner, INK))
     opening = (fx + inset + 4, fy + inset + 4, fw - 2 * inset - 8, fh - 2 * inset - 8)
     painting, _, _ = trace_painting()
     pieces = [pts for _, pts in painting]
@@ -512,7 +647,7 @@ def room_strokes(room_id, spec, hotspots):
         for kind, pts in painting:
             fitted = fit_into(pts, bounds, opening, inset=0.04)
             color = BLUE if kind == "picture-blue" else INK
-            weight = 1.15 if kind == "picture-blue" else 0.95
+            weight = 1.28 if kind == "picture-blue" else 1.22
             strokes.append((kind, "about", weight, fitted, color))
     return strokes, (w, h)
 
@@ -545,11 +680,11 @@ def portrait_strokes():
         ]
     )
     strokes.append(("line", "about", 1.35, outer, INK))
-    strokes.append(("line", "about", 0.9, inner, INK))
+    strokes.append(("line", "about", 1.1, inner, INK))
     for kind, pts in painting:
         fitted = fit_into(pts, bounds, opening, inset=0.06)
         color = BLUE if kind == "picture-blue" else INK
-        weight = 1.45 if kind == "picture-blue" else 1.15
+        weight = 1.4 if kind == "picture-blue" else 1.25
         strokes.append((kind, "about", weight, fitted, color))
     return strokes, (W, H)
 
@@ -590,10 +725,10 @@ def patch_variants():
                 "hotspots": [hotspot(row) for row in HOTSPOTS[vid]],
             }
         )
-    if "window" in by_id:
-        by_id["window"]["pool"] = False
-    if "stack" in by_id:
-        by_id["stack"]["pool"] = False
+    keep = set(ROOMS)
+    for variant in data["variants"]:
+        if variant.get("id") not in keep:
+            variant["pool"] = False
     path.write_text(json.dumps(data, indent=2) + "\n")
 
 

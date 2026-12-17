@@ -11,17 +11,16 @@
 <body>
   <div class="sheet">
     <header class="top">
-      <a class="back" href="../">Room</a>
+      <a class="back" href="../index.html">Room</a>
       <nav class="rooms" aria-label="Rooms">
-        <a href="../making/" aria-current="page">Making</a>
-        <a href="../writing/">Writing</a>
-        <a href="../building/">Building</a>
-        <a href="../now/">Now</a>
-        <a href="../about/">About</a>
+        <a href="../making/index.html" aria-current="page">Making</a>
+        <a href="../writing/index.html">Writing</a>
+        <a href="../building/index.html">Building</a>
+        <a href="../now/index.html">Now</a>
+        <a href="../about/index.html">About</a>
       </nav>
     </header>
     <main>
-      <p class="kicker">Room</p>
       <h1>Making</h1>
       <p class="lede">Music, pottery, clothing, jewellery, and photographs. The frames below are empty on purpose.</p>
       <nav class="jump" aria-label="On this page">
@@ -42,8 +41,8 @@
             <h3>Untitled</h3>
             <div class="player">
               <button type="button" class="play" aria-label="Play">
-                <svg class="icon-play" viewBox="0 0 40 40" aria-hidden="true"><path d="M16 13 L26 20 L16 27"/></svg>
-                <svg class="icon-pause" viewBox="0 0 40 40" aria-hidden="true"><path d="M16 14 L16 26"/><path d="M24 14 L24 26"/></svg>
+                <svg class="icon-play" viewBox="0 0 40 40" aria-hidden="true"><polygon points="16.5,13 27,20 16.5,27"/></svg>
+                <svg class="icon-pause" viewBox="0 0 40 40" aria-hidden="true"><rect x="14.5" y="13" width="3.2" height="14"/><rect x="22.3" y="13" width="3.2" height="14"/></svg>
               </button>
               <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" aria-valuetext="0:00 of 0:00">
               <span class="time">0:00 / 0:00</span>
@@ -60,8 +59,8 @@
             <h3>Second study</h3>
             <div class="player">
               <button type="button" class="play" aria-label="Play">
-                <svg class="icon-play" viewBox="0 0 40 40" aria-hidden="true"><path d="M16 13 L26 20 L16 27"/></svg>
-                <svg class="icon-pause" viewBox="0 0 40 40" aria-hidden="true"><path d="M16 14 L16 26"/><path d="M24 14 L24 26"/></svg>
+                <svg class="icon-play" viewBox="0 0 40 40" aria-hidden="true"><polygon points="16.5,13 27,20 16.5,27"/></svg>
+                <svg class="icon-pause" viewBox="0 0 40 40" aria-hidden="true"><rect x="14.5" y="13" width="3.2" height="14"/><rect x="22.3" y="13" width="3.2" height="14"/></svg>
               </button>
               <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" aria-valuetext="0:00 of 0:00">
               <span class="time">0:00 / 0:00</span>
@@ -76,30 +75,30 @@
         <h2 id="pottery-heading">Pottery</h2>
         <div class="gallery">
           <button type="button" class="piece" data-piece data-title="Untitled bowl" data-materials="Clay · [PLACEHOLDER]" data-alt="Empty frame for a bowl.">
-            <span class="slot ratio-45"><span class="ph">[PLACEHOLDER]</span></span>
-            <span class="cap"><span>Untitled bowl</span><span class="mat">Clay</span></span>
+            <span class="mat-frame"><span class="slot ratio-45"><span class="idx">01</span></span></span>
+            <span class="plate"><span class="plate-title">Untitled bowl</span><span class="plate-meta">Clay · [PLACEHOLDER]</span></span>
           </button>
           <button type="button" class="piece" data-piece data-title="Untitled cup" data-materials="Clay · [PLACEHOLDER]" data-alt="Empty frame for a cup.">
-            <span class="slot ratio-11"><span class="ph">[PLACEHOLDER]</span></span>
-            <span class="cap"><span>Untitled cup</span><span class="mat">Clay</span></span>
+            <span class="mat-frame"><span class="slot ratio-11"><span class="idx">02</span></span></span>
+            <span class="plate"><span class="plate-title">Untitled cup</span><span class="plate-meta">Clay · [PLACEHOLDER]</span></span>
           </button>
           <button type="button" class="piece" data-piece data-title="Untitled plate" data-materials="Clay · [PLACEHOLDER]" data-alt="Empty frame for a plate.">
-            <span class="slot ratio-32"><span class="ph">[PLACEHOLDER]</span></span>
-            <span class="cap"><span>Untitled plate</span><span class="mat">Clay</span></span>
+            <span class="mat-frame"><span class="slot ratio-32"><span class="idx">03</span></span></span>
+            <span class="plate"><span class="plate-title">Untitled plate</span><span class="plate-meta">Clay · [PLACEHOLDER]</span></span>
           </button>
         </div>
       </section>
 
       <section class="section" id="clothing" aria-labelledby="clothing-heading">
         <h2 id="clothing-heading">Clothing</h2>
-        <div class="gallery">
+        <div class="gallery wide">
           <button type="button" class="piece" data-piece data-title="Look 01" data-materials="Cloth · [PLACEHOLDER]" data-alt="Empty frame for a garment.">
-            <span class="slot ratio-45"><span class="ph">[PLACEHOLDER]</span></span>
-            <span class="cap"><span>Look 01</span><span class="mat">Cloth</span></span>
+            <span class="mat-frame"><span class="slot ratio-45"><span class="idx">01</span></span></span>
+            <span class="plate"><span class="plate-title">Look 01</span><span class="plate-meta">Cloth · [PLACEHOLDER]</span></span>
           </button>
           <button type="button" class="piece" data-piece data-title="Look 02" data-materials="Cloth · [PLACEHOLDER]" data-alt="Empty frame for another garment.">
-            <span class="slot ratio-11"><span class="ph">[PLACEHOLDER]</span></span>
-            <span class="cap"><span>Look 02</span><span class="mat">Cloth</span></span>
+            <span class="mat-frame"><span class="slot ratio-11"><span class="idx">02</span></span></span>
+            <span class="plate"><span class="plate-title">Look 02</span><span class="plate-meta">Cloth · [PLACEHOLDER]</span></span>
           </button>
         </div>
       </section>
@@ -108,12 +107,12 @@
         <h2 id="jewellery-heading">Jewellery</h2>
         <div class="gallery">
           <button type="button" class="piece" data-piece data-title="Untitled ring" data-materials="Metal · [PLACEHOLDER]" data-alt="Empty frame for a ring.">
-            <span class="slot ratio-11"><span class="ph">[PLACEHOLDER]</span></span>
-            <span class="cap"><span>Untitled ring</span><span class="mat">Metal</span></span>
+            <span class="mat-frame"><span class="slot ratio-11"><span class="idx">01</span></span></span>
+            <span class="plate"><span class="plate-title">Untitled ring</span><span class="plate-meta">Metal · [PLACEHOLDER]</span></span>
           </button>
           <button type="button" class="piece" data-piece data-title="Untitled chain" data-materials="Metal · [PLACEHOLDER]" data-alt="Empty frame for a chain.">
-            <span class="slot ratio-45"><span class="ph">[PLACEHOLDER]</span></span>
-            <span class="cap"><span>Untitled chain</span><span class="mat">Metal</span></span>
+            <span class="mat-frame"><span class="slot ratio-45"><span class="idx">02</span></span></span>
+            <span class="plate"><span class="plate-title">Untitled chain</span><span class="plate-meta">Metal · [PLACEHOLDER]</span></span>
           </button>
         </div>
       </section>
@@ -122,22 +121,22 @@
         <h2 id="photography-heading">Photography</h2>
         <div class="gallery">
           <button type="button" class="piece" data-piece data-title="Untitled, one" data-materials="Photograph · [PLACEHOLDER]" data-alt="Empty frame for a photograph.">
-            <span class="slot ratio-32"><span class="ph">[PLACEHOLDER]</span></span>
-            <span class="cap"><span>Untitled, one</span><span class="mat">Photograph</span></span>
+            <span class="mat-frame"><span class="slot ratio-32"><span class="idx">01</span></span></span>
+            <span class="plate"><span class="plate-title">Untitled, one</span><span class="plate-meta">Photograph · [PLACEHOLDER]</span></span>
           </button>
           <button type="button" class="piece" data-piece data-title="Untitled, two" data-materials="Photograph · [PLACEHOLDER]" data-alt="Empty frame for a vertical photograph.">
-            <span class="slot ratio-23"><span class="ph">[PLACEHOLDER]</span></span>
-            <span class="cap"><span>Untitled, two</span><span class="mat">Photograph</span></span>
+            <span class="mat-frame"><span class="slot ratio-23"><span class="idx">02</span></span></span>
+            <span class="plate"><span class="plate-title">Untitled, two</span><span class="plate-meta">Photograph · [PLACEHOLDER]</span></span>
           </button>
           <button type="button" class="piece" data-piece data-title="Untitled, three" data-materials="Photograph · [PLACEHOLDER]" data-alt="Empty frame for another photograph.">
-            <span class="slot ratio-32"><span class="ph">[PLACEHOLDER]</span></span>
-            <span class="cap"><span>Untitled, three</span><span class="mat">Photograph</span></span>
+            <span class="mat-frame"><span class="slot ratio-32"><span class="idx">03</span></span></span>
+            <span class="plate"><span class="plate-title">Untitled, three</span><span class="plate-meta">Photograph · [PLACEHOLDER]</span></span>
           </button>
         </div>
       </section>
     </main>
     <footer class="foot">
-      <a href="../">Back to the room</a>
+      <a href="../index.html">Back to the room</a>
     </footer>
   </div>
 

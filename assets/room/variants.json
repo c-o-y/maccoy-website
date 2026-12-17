@@ -17,7 +17,7 @@
       "hotspots": [
         {
           "id": "making",
-          "href": "making/",
+          "href": "making/index.html",
           "label": "Making",
           "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
           "hit": [
@@ -27,14 +27,14 @@
             350
           ],
           "labelAt": [
-            36,
-            372
+            28,
+            300
           ],
           "labelPlace": "above"
         },
         {
           "id": "writing",
-          "href": "writing/",
+          "href": "writing/index.html",
           "label": "Writing",
           "aria": "Writing. Essays.",
           "hit": [
@@ -44,14 +44,14 @@
             310
           ],
           "labelAt": [
-            530,
-            418
+            640,
+            392
           ],
           "labelPlace": "above"
         },
         {
           "id": "building",
-          "href": "building/",
+          "href": "building/index.html",
           "label": "Building",
           "aria": "Building. Projects, code, and startups.",
           "hit": [
@@ -61,14 +61,14 @@
             400
           ],
           "labelAt": [
-            900,
-            206
+            1090,
+            418
           ],
           "labelPlace": "above"
         },
         {
           "id": "now",
-          "href": "now/",
+          "href": "now/index.html",
           "label": "Now",
           "aria": "Now. What's happening right now.",
           "hit": [
@@ -78,14 +78,14 @@
             230
           ],
           "labelAt": [
-            668,
-            82
+            700,
+            78
           ],
           "labelPlace": "above"
         },
         {
           "id": "about",
-          "href": "about/",
+          "href": "about/index.html",
           "label": "About",
           "aria": "About. A framed sketch.",
           "hit": [
@@ -95,10 +95,10 @@
             230
           ],
           "labelAt": [
-            1000,
-            70
+            1108,
+            34
           ],
-          "labelPlace": "left"
+          "labelPlace": "above"
         }
       ]
     },
@@ -221,7 +221,7 @@
       "hotspots": [
         {
           "id": "making",
-          "href": "making/",
+          "href": "making/index.html",
           "label": "Making",
           "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
           "hit": [
@@ -231,14 +231,14 @@
             390
           ],
           "labelAt": [
-            28,
-            340
+            16,
+            308
           ],
           "labelPlace": "above"
         },
         {
           "id": "writing",
-          "href": "writing/",
+          "href": "writing/index.html",
           "label": "Writing",
           "aria": "Writing. Essays.",
           "hit": [
@@ -248,14 +248,14 @@
             320
           ],
           "labelAt": [
-            668,
-            408
+            900,
+            368
           ],
           "labelPlace": "above"
         },
         {
           "id": "building",
-          "href": "building/",
+          "href": "building/index.html",
           "label": "Building",
           "aria": "Building. Projects, code, and startups.",
           "hit": [
@@ -265,14 +265,14 @@
             310
           ],
           "labelAt": [
-            392,
-            166
+            860,
+            158
           ],
           "labelPlace": "above"
         },
         {
           "id": "now",
-          "href": "now/",
+          "href": "now/index.html",
           "label": "Now",
           "aria": "Now. What's happening right now.",
           "hit": [
@@ -282,14 +282,14 @@
             210
           ],
           "labelAt": [
-            308,
-            66
+            360,
+            62
           ],
           "labelPlace": "above"
         },
         {
           "id": "about",
-          "href": "about/",
+          "href": "about/index.html",
           "label": "About",
           "aria": "About. A framed sketch.",
           "hit": [
@@ -299,10 +299,10 @@
             270
           ],
           "labelAt": [
-            272,
-            64
+            150,
+            28
           ],
-          "labelPlace": "right"
+          "labelPlace": "above"
         }
       ]
     },
@@ -763,7 +763,7 @@
       "hotspots": [
         {
           "id": "making",
-          "href": "making/",
+          "href": "making/index.html",
           "label": "Making",
           "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
           "hit": [
@@ -773,14 +773,14 @@
             380
           ],
           "labelAt": [
-            980,
-            318
+            1040,
+            290
           ],
           "labelPlace": "above"
         },
         {
           "id": "writing",
-          "href": "writing/",
+          "href": "writing/index.html",
           "label": "Writing",
           "aria": "Writing. Essays.",
           "hit": [
@@ -790,14 +790,14 @@
             300
           ],
           "labelAt": [
-            590,
-            418
+            430,
+            355
           ],
           "labelPlace": "above"
         },
         {
           "id": "building",
-          "href": "building/",
+          "href": "building/index.html",
           "label": "Building",
           "aria": "Building. Projects, code, and startups.",
           "hit": [
@@ -807,14 +807,14 @@
             280
           ],
           "labelAt": [
-            292,
-            204
+            760,
+            155
           ],
           "labelPlace": "above"
         },
         {
           "id": "now",
-          "href": "now/",
+          "href": "now/index.html",
           "label": "Now",
           "aria": "Now. What's happening right now.",
           "hit": [
@@ -824,14 +824,14 @@
             160
           ],
           "labelAt": [
-            284,
-            80
+            330,
+            78
           ],
           "labelPlace": "above"
         },
         {
           "id": "about",
-          "href": "about/",
+          "href": "about/index.html",
           "label": "About",
           "aria": "About. A framed sketch.",
           "hit": [
@@ -841,10 +841,10 @@
             200
           ],
           "labelAt": [
-            246,
-            84
+            90,
+            258
           ],
-          "labelPlace": "right"
+          "labelPlace": "below"
         }
       ]
     }

@@ -83,6 +83,19 @@
     photo.querySelectorAll(".hover-name").forEach(function (el) {
       el.classList.toggle("is-on", !!name && el.getAttribute("data-draw") === name);
     });
+    photo.querySelectorAll(".room-strokes path").forEach(function (path) {
+      if (!path.dataset.baseWidth) path.dataset.baseWidth = path.getAttribute("stroke-width") || "1.28";
+      if (!path.dataset.baseStroke) path.dataset.baseStroke = path.getAttribute("stroke") || "#1E1E1E";
+      var on = !!name && path.getAttribute("data-group") === name;
+      if (on) {
+        var base = (path.dataset.baseStroke || "").toLowerCase();
+        path.style.stroke = base === "#2b5b9e" ? "#1A3E78" : "#0C0C0C";
+        path.style.strokeWidth = (parseFloat(path.dataset.baseWidth) + 0.25).toFixed(2);
+      } else {
+        path.style.stroke = "";
+        path.style.strokeWidth = "";
+      }
+    });
   }
 
   function bindSpots(photo) {
