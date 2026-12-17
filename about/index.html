@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='2' fill='%23141414'/%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>About</title>
@@ -10,22 +11,39 @@
 <body>
   <div class="sheet">
     <header class="top">
-      <a class="back" href="../" data-turn>
-        <svg viewBox="0 0 48 22" aria-hidden="true"><path d="M42 11 C 30 8, 18 15, 6 11" stroke-width="1.8"/><path d="M14 5 L 6 11 L 15 17" stroke-width="1.8"/></svg>
-        Back
-      </a>
+      <a class="back" href="../">Room</a>
+      <nav class="rooms" aria-label="Rooms">
+        <a href="../making/">Making</a>
+        <a href="../writing/">Writing</a>
+        <a href="../building/">Building</a>
+        <a href="../now/">Now</a>
+        <a href="../about/" aria-current="page">About</a>
+      </nav>
     </header>
     <main>
-      <h1>About</h1>
-      <p class="lede">A short bio will go here.</p>
-      <p>Curious about making things, and still learning how.</p>
-      <p>
-        <a class="cv-link" href="../assets/cv.pdf">Download CV</a>
-        <span class="pending">(placeholder PDF)</span>
-      </p>
+      <div class="about-grid">
+        <figure class="portrait">
+          <img src="../assets/room/portrait.svg" alt="Pencil study of a man in a blue hat walking with his dog.">
+        </figure>
+        <div>
+          <p class="kicker">Room</p>
+          <h1>About</h1>
+          <p class="lede">A short bio will go here.</p>
+          <p>Curious about making things, and still learning how.</p>
+          <ul class="actions">
+            <li><a href="../assets/cv.pdf">CV</a></li>
+            <li><a href="../building/">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <section class="contact" id="contact">
+        <h2>Contact</h2>
+        <p>A contact link will go here.</p>
+      </section>
     </main>
     <footer class="foot">
-      <a href="../" data-turn>Back to the room</a>
+      <a href="../">Back to the room</a>
     </footer>
   </div>
   <script src="../site.js"></script>

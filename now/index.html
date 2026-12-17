@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='2' fill='%23141414'/%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Now</title>
@@ -10,21 +11,40 @@
 <body>
   <div class="sheet">
     <header class="top">
-      <a class="back" href="../" data-turn>
-        <svg viewBox="0 0 48 22" aria-hidden="true"><path d="M42 11 C 30 8, 18 15, 6 11" stroke-width="1.8"/><path d="M14 5 L 6 11 L 15 17" stroke-width="1.8"/></svg>
-        Back
-      </a>
+      <a class="back" href="../">Room</a>
+      <nav class="rooms" aria-label="Rooms">
+        <a href="../making/">Making</a>
+        <a href="../writing/">Writing</a>
+        <a href="../building/">Building</a>
+        <a href="../now/" aria-current="page">Now</a>
+        <a href="../about/">About</a>
+      </nav>
     </header>
     <main>
+      <p class="kicker">Room</p>
       <h1>Now</h1>
-      <p class="lede">What's happening right now.</p>
-      <article class="now-note">
-        <p class="meta">This week</p>
-        <p>A few plain sentences will go here. Nothing urgent. Just what I'm up to.</p>
-      </article>
+      <p class="lede">A quiet board for what is in front of me. The notes are placeholders.</p>
+      <div class="pins">
+        <article class="pin">
+          <h2>Making</h2>
+          <p>A track, a vessel, a garment. Slots, not a diary.</p>
+        </article>
+        <article class="pin">
+          <h2>Writing</h2>
+          <p>Essays, when they are ready to be read. Nothing finished is pinned here yet.</p>
+        </article>
+        <article class="pin">
+          <h2>Building</h2>
+          <p>Small projects. Early, and fine with that.</p>
+        </article>
+        <article class="pin">
+          <h2>Looking</h2>
+          <p>A short list of what I am paying attention to will go here.</p>
+        </article>
+      </div>
     </main>
     <footer class="foot">
-      <a href="../" data-turn>Back to the room</a>
+      <a href="../">Back to the room</a>
     </footer>
   </div>
   <script src="../site.js"></script>
