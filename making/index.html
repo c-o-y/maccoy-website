@@ -23,13 +23,20 @@
     <main>
       <p class="kicker">Room</p>
       <h1>Making</h1>
-      <p class="lede">Music, ceramics, jewellery, clothing, and photographs. These are placeholders, until the work is ready to sit here.</p>
+      <p class="lede">Music, pottery, clothing, jewellery, and photographs. The frames below are empty on purpose.</p>
+      <nav class="jump" aria-label="On this page">
+        <a href="#music">Music</a>
+        <a href="#pottery">Pottery</a>
+        <a href="#clothing">Clothing</a>
+        <a href="#jewellery">Jewellery</a>
+        <a href="#photography">Photography</a>
+      </nav>
 
       <section class="section" id="music" aria-labelledby="music-heading">
         <h2 id="music-heading">Music</h2>
         <article class="track">
           <div class="cover" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="#141414" stroke-width="1.2"/><circle cx="60" cy="60" r="18" fill="none" stroke="#141414" stroke-width="1"/><circle cx="60" cy="60" r="3" fill="#141414"/></svg>
+            <span class="slot ratio-11"><span class="ph">[PLACEHOLDER]</span></span>
           </div>
           <div>
             <h3>Untitled</h3>
@@ -47,7 +54,7 @@
         </article>
         <article class="track">
           <div class="cover" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="#141414" stroke-width="1.2"/><circle cx="60" cy="60" r="8" fill="none" stroke="#141414" stroke-width="1"/><path d="M60 22 V98 M22 60 H98" fill="none" stroke="#141414" stroke-width="0.6"/></svg>
+            <span class="slot ratio-11"><span class="ph">[PLACEHOLDER]</span></span>
           </div>
           <div>
             <h3>Second study</h3>
@@ -65,20 +72,34 @@
         </article>
       </section>
 
-      <section class="section" id="ceramics" aria-labelledby="ceramics-heading">
-        <h2 id="ceramics-heading">Ceramics</h2>
+      <section class="section" id="pottery" aria-labelledby="pottery-heading">
+        <h2 id="pottery-heading">Pottery</h2>
         <div class="gallery">
-          <button type="button" class="piece" data-piece data-title="Bowl" data-materials="Clay" data-alt="Pencil study of a bowl, a placeholder.">
-            <img src="../assets/studies/bowl.svg" alt="">
-            <span class="cap"><span>Bowl</span><span class="mat">Clay</span></span>
+          <button type="button" class="piece" data-piece data-title="Untitled bowl" data-materials="Clay · [PLACEHOLDER]" data-alt="Empty frame for a bowl.">
+            <span class="slot ratio-45"><span class="ph">[PLACEHOLDER]</span></span>
+            <span class="cap"><span>Untitled bowl</span><span class="mat">Clay</span></span>
           </button>
-          <button type="button" class="piece" data-piece data-title="Bottle" data-materials="Clay" data-alt="Pencil study of a bottle, a placeholder.">
-            <img src="../assets/studies/vase.svg" alt="">
-            <span class="cap"><span>Bottle</span><span class="mat">Clay</span></span>
+          <button type="button" class="piece" data-piece data-title="Untitled cup" data-materials="Clay · [PLACEHOLDER]" data-alt="Empty frame for a cup.">
+            <span class="slot ratio-11"><span class="ph">[PLACEHOLDER]</span></span>
+            <span class="cap"><span>Untitled cup</span><span class="mat">Clay</span></span>
           </button>
-          <button type="button" class="piece" data-piece data-title="Cup" data-materials="Clay" data-alt="Pencil study of a cup, a placeholder.">
-            <img src="../assets/studies/cup.svg" alt="">
-            <span class="cap"><span>Cup</span><span class="mat">Clay</span></span>
+          <button type="button" class="piece" data-piece data-title="Untitled plate" data-materials="Clay · [PLACEHOLDER]" data-alt="Empty frame for a plate.">
+            <span class="slot ratio-32"><span class="ph">[PLACEHOLDER]</span></span>
+            <span class="cap"><span>Untitled plate</span><span class="mat">Clay</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section" id="clothing" aria-labelledby="clothing-heading">
+        <h2 id="clothing-heading">Clothing</h2>
+        <div class="gallery">
+          <button type="button" class="piece" data-piece data-title="Look 01" data-materials="Cloth · [PLACEHOLDER]" data-alt="Empty frame for a garment.">
+            <span class="slot ratio-45"><span class="ph">[PLACEHOLDER]</span></span>
+            <span class="cap"><span>Look 01</span><span class="mat">Cloth</span></span>
+          </button>
+          <button type="button" class="piece" data-piece data-title="Look 02" data-materials="Cloth · [PLACEHOLDER]" data-alt="Empty frame for another garment.">
+            <span class="slot ratio-11"><span class="ph">[PLACEHOLDER]</span></span>
+            <span class="cap"><span>Look 02</span><span class="mat">Cloth</span></span>
           </button>
         </div>
       </section>
@@ -86,53 +107,31 @@
       <section class="section" id="jewellery" aria-labelledby="jewellery-heading">
         <h2 id="jewellery-heading">Jewellery</h2>
         <div class="gallery">
-          <button type="button" class="piece" data-piece data-title="Ring" data-materials="Metal" data-alt="Pencil study of a ring, a placeholder.">
-            <img src="../assets/studies/ring.svg" alt="">
-            <span class="cap"><span>Ring</span><span class="mat">Metal</span></span>
+          <button type="button" class="piece" data-piece data-title="Untitled ring" data-materials="Metal · [PLACEHOLDER]" data-alt="Empty frame for a ring.">
+            <span class="slot ratio-11"><span class="ph">[PLACEHOLDER]</span></span>
+            <span class="cap"><span>Untitled ring</span><span class="mat">Metal</span></span>
           </button>
-          <button type="button" class="piece" data-piece data-title="Necklace" data-materials="Metal" data-alt="Pencil study of a necklace, a placeholder.">
-            <img src="../assets/studies/necklace.svg" alt="">
-            <span class="cap"><span>Necklace</span><span class="mat">Metal</span></span>
-          </button>
-          <button type="button" class="piece" data-piece data-title="Bracelet" data-materials="Metal" data-alt="Pencil study of a bracelet, a placeholder.">
-            <img src="../assets/studies/bracelet.svg" alt="">
-            <span class="cap"><span>Bracelet</span><span class="mat">Metal</span></span>
-          </button>
-        </div>
-      </section>
-
-      <section class="section" id="fashion" aria-labelledby="fashion-heading">
-        <h2 id="fashion-heading">Fashion</h2>
-        <div class="lookbook">
-          <button type="button" class="piece look" data-piece data-title="Look 01" data-materials="Cloth" data-alt="Pencil study of a coat, a placeholder look.">
-            <img src="../assets/studies/coat.svg" alt="">
-            <span class="cap"><span>Look 01</span><span class="mat">Cloth</span></span>
-          </button>
-          <button type="button" class="piece look" data-piece data-title="Look 02" data-materials="Cloth" data-alt="Pencil study of a shirt, a placeholder look.">
-            <img src="../assets/studies/shirt.svg" alt="">
-            <span class="cap"><span>Look 02</span><span class="mat">Cloth</span></span>
-          </button>
-          <button type="button" class="piece look" data-piece data-title="Look 03" data-materials="Cloth" data-alt="Pencil study of trousers, a placeholder look.">
-            <img src="../assets/studies/trousers.svg" alt="">
-            <span class="cap"><span>Look 03</span><span class="mat">Cloth</span></span>
+          <button type="button" class="piece" data-piece data-title="Untitled chain" data-materials="Metal · [PLACEHOLDER]" data-alt="Empty frame for a chain.">
+            <span class="slot ratio-45"><span class="ph">[PLACEHOLDER]</span></span>
+            <span class="cap"><span>Untitled chain</span><span class="mat">Metal</span></span>
           </button>
         </div>
       </section>
 
       <section class="section" id="photography" aria-labelledby="photography-heading">
         <h2 id="photography-heading">Photography</h2>
-        <div class="photos">
-          <button type="button" class="shot" data-piece data-title="Still, bowl" data-materials="Photograph" data-alt="A drawn still life of a bowl in a quiet room. Placeholder.">
-            <img src="../assets/studies/still-bowl.svg" alt="">
-            <span class="cap"><span>Still, bowl</span><span class="mat">Photograph</span></span>
+        <div class="gallery">
+          <button type="button" class="piece" data-piece data-title="Untitled, one" data-materials="Photograph · [PLACEHOLDER]" data-alt="Empty frame for a photograph.">
+            <span class="slot ratio-32"><span class="ph">[PLACEHOLDER]</span></span>
+            <span class="cap"><span>Untitled, one</span><span class="mat">Photograph</span></span>
           </button>
-          <button type="button" class="shot" data-piece data-title="Still, desk" data-materials="Photograph" data-alt="A drawn still life of papers on a desk. Placeholder.">
-            <img src="../assets/studies/still-desk.svg" alt="">
-            <span class="cap"><span>Still, desk</span><span class="mat">Photograph</span></span>
+          <button type="button" class="piece" data-piece data-title="Untitled, two" data-materials="Photograph · [PLACEHOLDER]" data-alt="Empty frame for a vertical photograph.">
+            <span class="slot ratio-23"><span class="ph">[PLACEHOLDER]</span></span>
+            <span class="cap"><span>Untitled, two</span><span class="mat">Photograph</span></span>
           </button>
-          <button type="button" class="shot" data-piece data-title="Still, corner" data-materials="Photograph" data-alt="A drawn study of an empty corner. Placeholder.">
-            <img src="../assets/studies/still-corner.svg" alt="">
-            <span class="cap"><span>Still, corner</span><span class="mat">Photograph</span></span>
+          <button type="button" class="piece" data-piece data-title="Untitled, three" data-materials="Photograph · [PLACEHOLDER]" data-alt="Empty frame for another photograph.">
+            <span class="slot ratio-32"><span class="ph">[PLACEHOLDER]</span></span>
+            <span class="cap"><span>Untitled, three</span><span class="mat">Photograph</span></span>
           </button>
         </div>
       </section>

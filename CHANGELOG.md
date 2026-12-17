@@ -17,3 +17,4 @@
 - v14: A script name in a pencil cloud on hover, and the window wall left plain. Not published.
 - v15: Recruiter README and stills for the public source backup. Not published.
 - v16: Neutral black type, gallery hover labels, cleaned study drawings, and quieter room pages. Keyboard focus stays visible. Not published.
+- v17: The rooms are traced again from the line-art studies, including a new studio sheet. The hat in the framed sketch is blue pencil. The room pages hold placeholder essays, public projects, and empty gallery frames. Not published.

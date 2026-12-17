@@ -7,10 +7,10 @@
       "source": "assets/room/sources/lineart-base.jpg",
       "strokes": "assets/room/base.svg",
       "frame": [
-        1044,
-        78,
-        128,
-        116
+        1030,
+        54,
+        158,
+        162
       ],
       "width": 1280,
       "height": 720,
@@ -21,14 +21,14 @@
           "label": "Making",
           "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
           "hit": [
-            12,
-            390,
-            370,
-            320
+            8,
+            360,
+            490,
+            350
           ],
           "labelAt": [
             36,
-            430
+            372
           ],
           "labelPlace": "above"
         },
@@ -38,14 +38,14 @@
           "label": "Writing",
           "aria": "Writing. Essays.",
           "hit": [
-            410,
-            480,
             500,
-            230
+            400,
+            470,
+            310
           ],
           "labelAt": [
-            438,
-            492
+            530,
+            418
           ],
           "labelPlace": "above"
         },
@@ -55,14 +55,14 @@
           "label": "Building",
           "aria": "Building. Projects, code, and startups.",
           "hit": [
-            800,
-            210,
-            450,
-            230
+            880,
+            190,
+            390,
+            400
           ],
           "labelAt": [
-            832,
-            228
+            900,
+            206
           ],
           "labelPlace": "above"
         },
@@ -72,14 +72,14 @@
           "label": "Now",
           "aria": "Now. What's happening right now.",
           "hit": [
-            530,
-            44,
-            330,
-            186
+            650,
+            70,
+            360,
+            230
           ],
           "labelAt": [
-            556,
-            54
+            668,
+            82
           ],
           "labelPlace": "above"
         },
@@ -87,16 +87,16 @@
           "id": "about",
           "href": "about/",
           "label": "About",
-          "aria": "About. A framed sketch, opening the bio and CV.",
+          "aria": "About. A framed sketch.",
           "hit": [
-            1040,
-            18,
-            226,
-            196
+            1004,
+            24,
+            230,
+            230
           ],
           "labelAt": [
-            1048,
-            52
+            1000,
+            70
           ],
           "labelPlace": "left"
         }
@@ -105,7 +105,7 @@
     {
       "id": "window",
       "lineart": true,
-      "pool": true,
+      "pool": false,
       "source": "assets/room/sources/lineart-window.jpg",
       "strokes": "assets/room/window.svg",
       "frame": [
@@ -211,10 +211,10 @@
       "source": "assets/room/sources/lineart-loft.jpg",
       "strokes": "assets/room/loft.svg",
       "frame": [
-        100,
-        78,
-        132,
-        124
+        84,
+        60,
+        164,
+        200
       ],
       "width": 1280,
       "height": 720,
@@ -225,14 +225,14 @@
           "label": "Making",
           "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
           "hit": [
-            16,
-            390,
-            390,
-            310
+            8,
+            320,
+            500,
+            390
           ],
           "labelAt": [
-            40,
-            420
+            28,
+            340
           ],
           "labelPlace": "above"
         },
@@ -242,14 +242,14 @@
           "label": "Writing",
           "aria": "Writing. Essays.",
           "hit": [
-            670,
-            460,
-            560,
-            240
+            640,
+            390,
+            610,
+            320
           ],
           "labelAt": [
-            700,
-            476
+            668,
+            408
           ],
           "labelPlace": "above"
         },
@@ -259,14 +259,14 @@
           "label": "Building",
           "aria": "Building. Projects, code, and startups.",
           "hit": [
-            480,
-            200,
-            470,
-            220
+            370,
+            150,
+            540,
+            310
           ],
           "labelAt": [
-            512,
-            214
+            392,
+            166
           ],
           "labelPlace": "above"
         },
@@ -276,14 +276,14 @@
           "label": "Now",
           "aria": "Now. What's happening right now.",
           "hit": [
-            270,
-            34,
-            280,
-            176
+            290,
+            55,
+            400,
+            210
           ],
           "labelAt": [
-            294,
-            42
+            308,
+            66
           ],
           "labelPlace": "above"
         },
@@ -291,16 +291,16 @@
           "id": "about",
           "href": "about/",
           "label": "About",
-          "aria": "About. A framed sketch, opening the bio and CV.",
+          "aria": "About. A framed sketch.",
           "hit": [
-            20,
-            18,
-            246,
-            214
+            48,
+            30,
+            240,
+            270
           ],
           "labelAt": [
-            258,
-            48
+            272,
+            64
           ],
           "labelPlace": "right"
         }
@@ -747,12 +747,19 @@
       "strokes": "assets/room/attic.svg"
     },
     {
-      "id": "stack",
-      "pool": false,
-      "width": 560,
-      "height": 2040,
-      "strokes": "assets/room/stack.svg",
+      "id": "studio",
       "lineart": true,
+      "pool": true,
+      "source": "assets/room/sources/lineart-studio.jpg",
+      "strokes": "assets/room/studio.svg",
+      "frame": [
+        65,
+        81,
+        156,
+        140
+      ],
+      "width": 1280,
+      "height": 720,
       "hotspots": [
         {
           "id": "making",
@@ -760,16 +767,16 @@
           "label": "Making",
           "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
           "hit": [
-            24,
-            40,
-            512,
-            400
+            960,
+            300,
+            310,
+            380
           ],
           "labelAt": [
-            40,
-            36
+            980,
+            318
           ],
-          "labelPlace": "below"
+          "labelPlace": "above"
         },
         {
           "id": "writing",
@@ -777,16 +784,16 @@
           "label": "Writing",
           "aria": "Writing. Essays.",
           "hit": [
-            24,
-            470,
-            512,
-            400
+            560,
+            400,
+            560,
+            300
           ],
           "labelAt": [
-            40,
-            468
+            590,
+            418
           ],
-          "labelPlace": "below"
+          "labelPlace": "above"
         },
         {
           "id": "building",
@@ -794,16 +801,16 @@
           "label": "Building",
           "aria": "Building. Projects, code, and startups.",
           "hit": [
-            24,
-            940,
-            512,
-            410
+            270,
+            190,
+            560,
+            280
           ],
           "labelAt": [
-            40,
-            936
+            292,
+            204
           ],
-          "labelPlace": "below"
+          "labelPlace": "above"
         },
         {
           "id": "now",
@@ -811,33 +818,33 @@
           "label": "Now",
           "aria": "Now. What's happening right now.",
           "hit": [
-            40,
-            1380,
-            480,
-            240
+            268,
+            72,
+            300,
+            160
           ],
           "labelAt": [
-            56,
-            1376
+            284,
+            80
           ],
-          "labelPlace": "below"
+          "labelPlace": "above"
         },
         {
           "id": "about",
           "href": "about/",
           "label": "About",
-          "aria": "About. A framed sketch, opening the bio and CV.",
+          "aria": "About. A framed sketch.",
           "hit": [
-            80,
-            1640,
-            400,
-            360
+            36,
+            52,
+            220,
+            200
           ],
           "labelAt": [
-            96,
-            1636
+            246,
+            84
           ],
-          "labelPlace": "below"
+          "labelPlace": "right"
         }
       ]
     }

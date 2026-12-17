@@ -194,6 +194,100 @@ p {
   margin-top: 3.2rem;
 }
 
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.15rem;
+  margin-top: 1.5rem;
+}
+
+.jump a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.jump a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.slot {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: #f4f3f0;
+  border: 1px solid rgba(20, 20, 20, 0.22);
+}
+
+.ratio-45 { aspect-ratio: 4 / 5; }
+.ratio-11 { aspect-ratio: 1; }
+.ratio-32 { aspect-ratio: 3 / 2; }
+.ratio-23 { aspect-ratio: 2 / 3; }
+
+.ph {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.lb-stage .slot.is-large {
+  width: min(100%, 36rem);
+  margin: 0 auto;
+}
+
+.essay-list a .ph {
+  position: static;
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.mark {
+  display: inline-block;
+  margin-left: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  vertical-align: middle;
+}
+
+.now-sheet {
+  max-width: 38rem;
+  margin-top: 2.2rem;
+}
+
+.now-row {
+  padding: 1.35rem 0 1.45rem;
+  border-top: 1px solid var(--line);
+}
+
+.now-row h2 {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.now-row p {
+  margin-top: 0.45rem;
+}
+
+.case a {
+  color: var(--ink);
+}
+
 .foot {
   margin-top: 3.5rem;
   padding-top: 1rem;
@@ -359,6 +453,11 @@ p {
 .cover {
   border: 1px solid var(--line);
   background: #f4f3f0;
+}
+
+.cover .slot {
+  border: 0;
+  background: transparent;
 }
 
 .cover svg {

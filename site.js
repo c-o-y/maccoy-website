@@ -243,17 +243,7 @@
         pick = pool[Math.floor(Math.random() * pool.length)];
       }
       try { sessionStorage.setItem("room-variant", pick.id); } catch (err) {}
-      var stack = null;
-      list.forEach(function (variant) {
-        if (variant.id === "stack") stack = variant;
-      });
-      var narrow = window.matchMedia("(max-width: 860px)");
-      function shown() {
-        return narrow.matches && stack ? stack : pick;
-      }
-      function show() { applyVariant(shown()); }
-      show();
-      if (narrow.addEventListener) narrow.addEventListener("change", show);
+      applyVariant(pick);
     })
     .catch(function () {});
 
@@ -370,10 +360,15 @@
     if (stage) {
       stage.innerHTML = "";
       var img = piece.querySelector("img");
+      var slot = piece.querySelector(".slot");
       if (img) {
         var big = img.cloneNode(true);
         big.alt = alt || title;
         stage.appendChild(big);
+      } else if (slot) {
+        var frame = slot.cloneNode(true);
+        frame.classList.add("is-large");
+        stage.appendChild(frame);
       }
     }
     dialog.setAttribute("aria-label", title + (materials ? ", " + materials : ""));
@@ -398,6 +393,10 @@
   });
 
   dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) {
+      dialog.close();
+      return;
+    }
     var button = event.target.closest("button");
     if (!button) return;
     if (button.hasAttribute("data-close")) dialog.close();
