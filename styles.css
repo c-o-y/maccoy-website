@@ -264,7 +264,7 @@ p {
 }
 
 .now-sheet {
-  max-width: 38rem;
+  width: 100%;
   margin-top: 2.2rem;
 }
 
@@ -453,11 +453,6 @@ p {
 }
 
 .cover {
-  border: 1px solid var(--line);
-  background: #f4f3f0;
-}
-
-.cover .slot {
   border: 0;
   background: transparent;
 }
@@ -739,18 +734,25 @@ p {
 
 .mono-list {
   list-style: none;
+  width: 100%;
   margin: 2rem 0 0;
   padding: 0;
-  max-width: calc(200px + 62ch + 2.75rem);
+  border-bottom: 1px solid var(--line);
 }
 
 .mono-row {
   display: grid;
-  grid-template-columns: 200px minmax(0, 62ch);
-  gap: 0.4rem 2.75rem;
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+  gap: 0.8rem 3rem;
   align-items: baseline;
+  width: 100%;
   padding: 1.35rem 0 1.45rem;
   border-top: 1px solid var(--line);
+}
+
+.mono-row > a,
+.mono-row > p {
+  max-width: 62ch;
 }
 
 .rail .rail-no {
@@ -776,8 +778,10 @@ p {
 }
 
 .now-sheet {
-  max-width: calc(200px + 62ch + 2.75rem);
+  width: 100%;
+  max-width: none;
   margin-top: 2rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .essay-page main {
@@ -1043,6 +1047,40 @@ dialog figcaption {
 
   .cover {
     max-width: 8rem;
+  }
+
+  .rooms {
+    gap: 0.2rem 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .top {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.2rem 1rem;
+  }
+
+  .rooms {
+    min-width: 0;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.1rem 0.85rem;
+  }
+
+  .rooms a,
+  .back,
+  .foot a,
+  .jump a {
+    letter-spacing: 0.08em;
+  }
+
+  .player {
+    flex-wrap: wrap;
+  }
+
+  .time {
+    min-width: 0;
   }
 }
 

@@ -19,3 +19,4 @@
 - v16: Neutral black type, gallery hover labels, cleaned study drawings, and quieter room pages. Keyboard focus stays visible. Not published.
 - v17: The rooms are traced again from the line-art studies, including a new studio sheet. The hat in the framed sketch is blue pencil. The room pages hold placeholder essays, public projects, and empty gallery frames. Not published.
 - v18: Thin pencil lines stay continuous: the sheets are upscaled, closed, and gap-bridged before the strokes are fit as cubic curves. Hover labels sit in the open paper, and the hovered object darkens slightly. The room pages use a full-width monograph and gallery layout. Not published.
+- v19: Writing and Now rules run the full width of the page, in the same grid as Building. Music covers use the same double-line mats as the gallery. Narrow screens wrap the nav without overflow. Not published.
