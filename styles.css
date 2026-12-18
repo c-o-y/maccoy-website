@@ -1030,6 +1030,28 @@ p {
   height: auto;
 }
 
+.about-links {
+  margin-top: 2.6rem;
+}
+
+.about-links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.about-cv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.3rem;
+  align-items: baseline;
+}
+
+.about-cv a[download] {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

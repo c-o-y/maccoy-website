@@ -26,3 +26,4 @@
 - v23: The phone index is traced from the hand-lettered specimen, a fine double line that draws in under the room. Not published.
 - v24: The phone words keep their i dots, the top of the B, and the loops of the g. The bands are cut on the blank rows between words. Not published.
 - v25: Writing opens with the moral luck essay. About carries the public CV and contact links. Making shows two photographs. Not published.
+- v26: About is the portrait, the name, and a short list of links. The CV is a one-page PDF. Not published.
