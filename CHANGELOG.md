@@ -24,3 +24,4 @@
 - v21: On a phone the homepage is a scroll of the five objects, each with its word. On the studio sheet, the books on the writing table stay with Writing. Not published.
 - v22: The hat is the same graphite as the rest of the drawing. On a phone, the full room and a drawn five-word index open the page, and the five plates follow. Not published.
 - v23: The phone index is traced from the hand-lettered specimen, a fine double line that draws in under the room. Not published.
+- v24: The phone words keep their i dots, the top of the B, and the loops of the g. The bands are cut on the blank rows between words. Not published.
