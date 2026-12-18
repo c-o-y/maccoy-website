@@ -139,18 +139,19 @@
       return;
     }
     var t = delay;
-    paths.forEach(function (p) {
-      var len = p.getTotalLength() || 1;
-      p.style.strokeDasharray = String(len);
-      p.style.strokeDashoffset = String(len);
-      var dur = 0.42 + Math.min(0.28, len / 220);
-      p.animate(
-        [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
-        { duration: dur * 1000, delay: t * 1000, easing: "ease-in-out", fill: "forwards" }
-      );
-      t += 0.055;
+    Array.prototype.forEach.call(nav.querySelectorAll("a"), function (word) {
+      Array.prototype.forEach.call(word.querySelectorAll("path"), function (p, i) {
+        var len = p.getTotalLength() || 1;
+        p.style.strokeDasharray = String(len);
+        p.style.strokeDashoffset = String(len);
+        p.animate(
+          [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+          { duration: 780, delay: (t + i * 0.008) * 1000, easing: "ease-in-out", fill: "forwards" }
+        );
+      });
+      t += 0.42;
     });
-    document.body.setAttribute("data-index-ms", String(Math.round((t + 0.5) * 1000)));
+    document.body.setAttribute("data-index-ms", String(Math.round((t + 0.78) * 1000)));
   }
 
   function playStrokes(svg) {

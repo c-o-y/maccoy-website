@@ -1202,18 +1202,19 @@ dialog figcaption {
 
   .opening-index svg {
     display: block;
-    height: 30px;
+    height: 46px;
     width: auto;
+    max-width: 100%;
   }
 
   .opening-index path {
     fill: none;
-    stroke: #1E1E1E;
-    stroke-width: 2.7;
+    stroke: #141414;
+    stroke-width: 2.2;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-dasharray: 800;
-    stroke-dashoffset: 800;
+    stroke-dasharray: 5000;
+    stroke-dashoffset: 5000;
   }
 }
 
