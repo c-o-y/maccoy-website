@@ -76,7 +76,7 @@ HOTSPOTS = {
     ],
     "studio": [
         ("making", "making/index.html", "Making", "Making. Music, pottery, clothing, jewellery, and photography.", [930, 260, 350, 460], [990, 240], "above"),
-        ("writing", "writing/index.html", "Writing", "Writing. Essays.", [450, 360, 490, 360], [470, 340], "above"),
+        ("writing", "writing/index.html", "Writing", "Writing. Essays.", [450, 345, 500, 375], [470, 328], "above"),
         ("building", "building/index.html", "Building", "Building. Projects, code, and startups.", [250, 150, 520, 280], [420, 128], "above"),
         ("now", "now/index.html", "Now", "Now. What's happening right now.", [250, 50, 320, 170], [310, 36], "above"),
         ("about", "about/index.html", "About", "About. A framed sketch.", [20, 40, 240, 220], [40, 270], "below"),
@@ -520,7 +520,7 @@ def rect_path(x, y, w, h):
     return f"M {x:.1f} {y:.1f} H {x+w:.1f} V {y+h:.1f} H {x:.1f} Z"
 
 
-def group_of(pts, hotspots):
+def group_of(pts, hotspots, room_id=None):
     counts = {}
     for p in pts[:: max(1, len(pts) // 12)]:
         name = "scene"
@@ -530,7 +530,15 @@ def group_of(pts, hotspots):
                 name = spot["id"]
                 break
         counts[name] = counts.get(name, 0) + 1
-    return max(counts, key=counts.get)
+    choice = max(counts, key=counts.get)
+    # Studio: books on the writing table sit in front of the desk. A stroke
+    # that lives on that tabletop stays with Writing, not the monitors behind it.
+    if room_id == "studio" and choice == "building":
+        xs, ys = pts[:, 0], pts[:, 1]
+        x0, y0, x1, y1 = float(xs.min()), float(ys.min()), float(xs.max()), float(ys.max())
+        if x0 >= 490 and y0 >= 350 and y1 <= 520 and x1 <= 860:
+            return "writing"
+    return choice
 
 
 def width_for(pts, ink=None):
@@ -612,7 +620,7 @@ def room_strokes(room_id, spec, hotspots):
     strokes = []
     buckets = {name: [] for name in ("scene", "making", "writing", "building", "now", "about")}
     for pts in raw:
-        buckets.setdefault(group_of(pts, hotspots), []).append(pts)
+        buckets.setdefault(group_of(pts, hotspots, room_id), []).append(pts)
     for pts in sorted(buckets["scene"], key=path_length, reverse=True):
         strokes.append(("structure", "scene", width_for(pts, ink), pts, INK))
     for name in ("making", "writing", "building", "now"):

@@ -233,7 +233,11 @@
     var svg = photo.querySelector(".room-ui");
     if (svg) {
       svg.setAttribute("viewBox", "0 0 " + variant.width + " " + variant.height);
-      svg.innerHTML = variant.hotspots.map(renderSpot).join("");
+      var front = { now: 0, about: 1, building: 2, writing: 3, making: 4 };
+      var spots = variant.hotspots.slice().sort(function (a, b) {
+        return (front[a.id] || 0) - (front[b.id] || 0);
+      });
+      svg.innerHTML = spots.map(renderSpot).join("");
     }
     var names = photo.querySelector(".hover-names");
     if (names) names.innerHTML = renderNames(variant);
