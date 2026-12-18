@@ -79,7 +79,12 @@
 
   function showName(photo, name) {
     if (!photo) return;
-    photo.removeAttribute("data-hot");
+    photo.dataset.pending = name || "";
+    var ready = photo.dataset.drawn === "1";
+    var active = ready ? (name || "") : "";
+    if (active) photo.setAttribute("data-hot", active);
+    else photo.removeAttribute("data-hot");
+    photo.classList.toggle("is-solo", !!active);
     photo.querySelectorAll(".hover-name").forEach(function (el) {
       el.classList.toggle("is-on", !!name && el.getAttribute("data-draw") === name);
     });
@@ -89,13 +94,22 @@
       var on = !!name && path.getAttribute("data-group") === name;
       if (on) {
         var base = (path.dataset.baseStroke || "").toLowerCase();
-        path.style.stroke = base === "#2b5b9e" ? "#1A3E78" : "#0C0C0C";
-        path.style.strokeWidth = (parseFloat(path.dataset.baseWidth) + 0.25).toFixed(2);
+        if (base !== "#2b5b9e") {
+          path.style.stroke = "#0C0C0C";
+          path.style.strokeWidth = (parseFloat(path.dataset.baseWidth) + 0.25).toFixed(2);
+        }
       } else {
         path.style.stroke = "";
         path.style.strokeWidth = "";
       }
     });
+  }
+
+  function finishDraw(photo) {
+    if (!photo) return;
+    photo.dataset.drawn = "1";
+    photo.classList.remove("is-drawing");
+    showName(photo, photo.dataset.pending || "");
   }
 
   function bindSpots(photo) {
@@ -121,7 +135,7 @@
         p.style.animation = "none";
         p.style.strokeDashoffset = "0";
       });
-      if (photo) photo.classList.remove("is-drawing");
+      finishDraw(photo);
       return;
     }
     if (photo) {
@@ -184,7 +198,7 @@
       document.body.setAttribute("data-long-frames", String(longFrames));
       document.body.setAttribute("data-worst-frame", worst.toFixed(1));
       document.body.setAttribute("data-frames", String(frames));
-      if (photo) photo.classList.remove("is-drawing");
+      finishDraw(photo);
     });
     var at = new URLSearchParams(location.search).get("t");
     if (at) {

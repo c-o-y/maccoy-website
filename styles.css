@@ -333,11 +333,33 @@ p {
 .room-ui {
   z-index: 2;
   overflow: visible;
+  pointer-events: none;
+}
+
+.room-ui .spot {
+  pointer-events: auto;
 }
 
 .hover-names {
   z-index: 3;
   pointer-events: none;
+}
+
+.room-strokes g {
+  opacity: 1;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.room-photo.is-solo .room-strokes g {
+  opacity: 0;
+}
+
+.room-photo.is-solo[data-hot="making"] .room-strokes g[data-room="making"],
+.room-photo.is-solo[data-hot="writing"] .room-strokes g[data-room="writing"],
+.room-photo.is-solo[data-hot="building"] .room-strokes g[data-room="building"],
+.room-photo.is-solo[data-hot="now"] .room-strokes g[data-room="now"],
+.room-photo.is-solo[data-hot="about"] .room-strokes g[data-room="about"] {
+  opacity: 1;
 }
 
 .room-strokes path.reveal {
@@ -349,27 +371,30 @@ p {
 
 .hover-name {
   position: absolute;
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 140ms ease;
-}
-
-.hover-name.is-on {
-  opacity: 1;
 }
 
 .hover-name .tag {
   display: inline-block;
-  padding: 5px 11px;
-  background: rgba(235, 234, 229, 0.94);
-  border: 1px solid rgba(20, 20, 20, 0.16);
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   color: #141414;
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: clamp(18px, 1.55vw, 24px);
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.015em;
   line-height: 1;
   white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hover-name.is-on .tag {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .room-ui .hit {
@@ -1085,10 +1110,16 @@ dialog figcaption {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hover-name,
+  .hover-name .tag,
+  .room-strokes g,
   .room-strokes path.reveal,
   .veil {
     transition: none;
     animation: none;
+  }
+
+  .hover-name .tag,
+  .hover-name.is-on .tag {
+    transform: none;
   }
 }

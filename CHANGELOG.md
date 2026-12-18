@@ -20,3 +20,4 @@
 - v17: The rooms are traced again from the line-art studies, including a new studio sheet. The hat in the framed sketch is blue pencil. The room pages hold placeholder essays, public projects, and empty gallery frames. Not published.
 - v18: Thin pencil lines stay continuous: the sheets are upscaled, closed, and gap-bridged before the strokes are fit as cubic curves. Hover labels sit in the open paper, and the hovered object darkens slightly. The room pages use a full-width monograph and gallery layout. Not published.
 - v19: Writing and Now rules run the full width of the page, in the same grid as Building. Music covers use the same double-line mats as the gallery. Narrow screens wrap the nav without overflow. Not published.
+- v20: Hovering a portal fades the rest of the room away, leaving that object and a plain Inter word on the paper. The label has no box. The room returns when the pointer leaves. Not published.

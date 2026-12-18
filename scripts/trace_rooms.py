@@ -61,25 +61,25 @@ ROOMS = {
 
 HOTSPOTS = {
     "base": [
-        ("making", "making/index.html", "Making", "Making. Music, pottery, clothing, jewellery, and photography.", [8, 360, 490, 350], [28, 300], "above"),
-        ("writing", "writing/index.html", "Writing", "Writing. Essays.", [500, 400, 470, 310], [640, 392], "above"),
-        ("building", "building/index.html", "Building", "Building. Projects, code, and startups.", [880, 190, 390, 400], [1090, 418], "above"),
-        ("now", "now/index.html", "Now", "Now. What's happening right now.", [650, 70, 360, 230], [700, 78], "above"),
-        ("about", "about/index.html", "About", "About. A framed sketch.", [1004, 24, 230, 230], [1108, 34], "above"),
+        ("making", "making/index.html", "Making", "Making. Music, pottery, clothing, jewellery, and photography.", [0, 270, 500, 450], [40, 248], "above"),
+        ("writing", "writing/index.html", "Writing", "Writing. Essays.", [490, 360, 430, 360], [520, 340], "above"),
+        ("building", "building/index.html", "Building", "Building. Projects, code, and startups.", [880, 160, 400, 560], [1020, 145], "above"),
+        ("now", "now/index.html", "Now", "Now. What's happening right now.", [640, 40, 360, 200], [740, 28], "above"),
+        ("about", "about/index.html", "About", "About. A framed sketch.", [990, 10, 280, 250], [980, 80], "left"),
     ],
     "loft": [
-        ("making", "making/index.html", "Making", "Making. Music, pottery, clothing, jewellery, and photography.", [8, 320, 500, 390], [16, 308], "above"),
-        ("writing", "writing/index.html", "Writing", "Writing. Essays.", [640, 390, 610, 320], [900, 368], "above"),
-        ("building", "building/index.html", "Building", "Building. Projects, code, and startups.", [370, 150, 540, 310], [860, 158], "above"),
-        ("now", "now/index.html", "Now", "Now. What's happening right now.", [290, 55, 400, 210], [360, 62], "above"),
-        ("about", "about/index.html", "About", "About. A framed sketch.", [48, 30, 240, 270], [150, 28], "above"),
+        ("making", "making/index.html", "Making", "Making. Music, pottery, clothing, jewellery, and photography.", [0, 250, 500, 470], [28, 236], "above"),
+        ("writing", "writing/index.html", "Writing", "Writing. Essays.", [700, 380, 560, 340], [760, 358], "above"),
+        ("building", "building/index.html", "Building", "Building. Projects, code, and startups.", [360, 140, 520, 320], [460, 128], "above"),
+        ("now", "now/index.html", "Now", "Now. What's happening right now.", [280, 40, 400, 200], [360, 26], "above"),
+        ("about", "about/index.html", "About", "About. A framed sketch.", [40, 15, 250, 280], [70, 8], "above"),
     ],
     "studio": [
-        ("making", "making/index.html", "Making", "Making. Music, pottery, clothing, jewellery, and photography.", [960, 300, 310, 380], [1040, 290], "above"),
-        ("writing", "writing/index.html", "Writing", "Writing. Essays.", [560, 400, 560, 300], [430, 355], "above"),
-        ("building", "building/index.html", "Building", "Building. Projects, code, and startups.", [270, 190, 560, 280], [760, 155], "above"),
-        ("now", "now/index.html", "Now", "Now. What's happening right now.", [268, 72, 300, 160], [330, 78], "above"),
-        ("about", "about/index.html", "About", "About. A framed sketch.", [36, 52, 220, 200], [90, 258], "below"),
+        ("making", "making/index.html", "Making", "Making. Music, pottery, clothing, jewellery, and photography.", [930, 260, 350, 460], [990, 240], "above"),
+        ("writing", "writing/index.html", "Writing", "Writing. Essays.", [450, 360, 490, 360], [470, 340], "above"),
+        ("building", "building/index.html", "Building", "Building. Projects, code, and startups.", [250, 150, 520, 280], [420, 128], "above"),
+        ("now", "now/index.html", "Now", "Now. What's happening right now.", [250, 50, 320, 170], [310, 36], "above"),
+        ("about", "about/index.html", "About", "About. A framed sketch.", [20, 40, 240, 220], [40, 270], "below"),
     ],
 }
 

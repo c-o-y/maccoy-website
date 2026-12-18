@@ -21,14 +21,14 @@
           "label": "Making",
           "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
           "hit": [
-            8,
-            360,
-            490,
-            350
+            0,
+            270,
+            500,
+            450
           ],
           "labelAt": [
-            28,
-            300
+            40,
+            248
           ],
           "labelPlace": "above"
         },
@@ -38,14 +38,14 @@
           "label": "Writing",
           "aria": "Writing. Essays.",
           "hit": [
-            500,
-            400,
-            470,
-            310
+            490,
+            360,
+            430,
+            360
           ],
           "labelAt": [
-            640,
-            392
+            520,
+            340
           ],
           "labelPlace": "above"
         },
@@ -56,13 +56,13 @@
           "aria": "Building. Projects, code, and startups.",
           "hit": [
             880,
-            190,
-            390,
-            400
+            160,
+            400,
+            560
           ],
           "labelAt": [
-            1090,
-            418
+            1020,
+            145
           ],
           "labelPlace": "above"
         },
@@ -72,14 +72,14 @@
           "label": "Now",
           "aria": "Now. What's happening right now.",
           "hit": [
-            650,
-            70,
+            640,
+            40,
             360,
-            230
+            200
           ],
           "labelAt": [
-            700,
-            78
+            740,
+            28
           ],
           "labelPlace": "above"
         },
@@ -89,16 +89,16 @@
           "label": "About",
           "aria": "About. A framed sketch.",
           "hit": [
-            1004,
-            24,
-            230,
-            230
+            990,
+            10,
+            280,
+            250
           ],
           "labelAt": [
-            1108,
-            34
+            980,
+            80
           ],
-          "labelPlace": "above"
+          "labelPlace": "left"
         }
       ]
     },
@@ -225,14 +225,14 @@
           "label": "Making",
           "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
           "hit": [
-            8,
-            320,
+            0,
+            250,
             500,
-            390
+            470
           ],
           "labelAt": [
-            16,
-            308
+            28,
+            236
           ],
           "labelPlace": "above"
         },
@@ -242,14 +242,14 @@
           "label": "Writing",
           "aria": "Writing. Essays.",
           "hit": [
-            640,
-            390,
-            610,
-            320
+            700,
+            380,
+            560,
+            340
           ],
           "labelAt": [
-            900,
-            368
+            760,
+            358
           ],
           "labelPlace": "above"
         },
@@ -259,14 +259,14 @@
           "label": "Building",
           "aria": "Building. Projects, code, and startups.",
           "hit": [
-            370,
-            150,
-            540,
-            310
+            360,
+            140,
+            520,
+            320
           ],
           "labelAt": [
-            860,
-            158
+            460,
+            128
           ],
           "labelPlace": "above"
         },
@@ -276,14 +276,14 @@
           "label": "Now",
           "aria": "Now. What's happening right now.",
           "hit": [
-            290,
-            55,
+            280,
+            40,
             400,
-            210
+            200
           ],
           "labelAt": [
             360,
-            62
+            26
           ],
           "labelPlace": "above"
         },
@@ -293,14 +293,14 @@
           "label": "About",
           "aria": "About. A framed sketch.",
           "hit": [
-            48,
-            30,
-            240,
-            270
+            40,
+            15,
+            250,
+            280
           ],
           "labelAt": [
-            150,
-            28
+            70,
+            8
           ],
           "labelPlace": "above"
         }
@@ -767,14 +767,14 @@
           "label": "Making",
           "aria": "Making. Music, pottery, clothing, jewellery, and photography.",
           "hit": [
-            960,
-            300,
-            310,
-            380
+            930,
+            260,
+            350,
+            460
           ],
           "labelAt": [
-            1040,
-            290
+            990,
+            240
           ],
           "labelPlace": "above"
         },
@@ -784,14 +784,14 @@
           "label": "Writing",
           "aria": "Writing. Essays.",
           "hit": [
-            560,
-            400,
-            560,
-            300
+            450,
+            360,
+            490,
+            360
           ],
           "labelAt": [
-            430,
-            355
+            470,
+            340
           ],
           "labelPlace": "above"
         },
@@ -801,14 +801,14 @@
           "label": "Building",
           "aria": "Building. Projects, code, and startups.",
           "hit": [
-            270,
-            190,
-            560,
+            250,
+            150,
+            520,
             280
           ],
           "labelAt": [
-            760,
-            155
+            420,
+            128
           ],
           "labelPlace": "above"
         },
@@ -818,14 +818,14 @@
           "label": "Now",
           "aria": "Now. What's happening right now.",
           "hit": [
-            268,
-            72,
-            300,
-            160
+            250,
+            50,
+            320,
+            170
           ],
           "labelAt": [
-            330,
-            78
+            310,
+            36
           ],
           "labelPlace": "above"
         },
@@ -835,14 +835,14 @@
           "label": "About",
           "aria": "About. A framed sketch.",
           "hit": [
-            36,
-            52,
-            220,
-            200
+            20,
+            40,
+            240,
+            220
           ],
           "labelAt": [
-            90,
-            258
+            40,
+            270
           ],
           "labelPlace": "below"
         }
