@@ -93,11 +93,8 @@
       if (!path.dataset.baseStroke) path.dataset.baseStroke = path.getAttribute("stroke") || "#1E1E1E";
       var on = !!name && path.getAttribute("data-group") === name;
       if (on) {
-        var base = (path.dataset.baseStroke || "").toLowerCase();
-        if (base !== "#2b5b9e") {
-          path.style.stroke = "#0C0C0C";
-          path.style.strokeWidth = (parseFloat(path.dataset.baseWidth) + 0.25).toFixed(2);
-        }
+        path.style.stroke = "#0C0C0C";
+        path.style.strokeWidth = (parseFloat(path.dataset.baseWidth) + 0.25).toFixed(2);
       } else {
         path.style.stroke = "";
         path.style.strokeWidth = "";
@@ -126,6 +123,36 @@
     });
   }
 
+  function drawIndex(delay) {
+    var nav = document.querySelector(".opening-index");
+    if (!nav || nav.dataset.armed) return;
+    var narrow = window.matchMedia("(max-width: 767px)").matches;
+    if (!narrow) return;
+    nav.dataset.armed = "1";
+    var paths = Array.prototype.slice.call(nav.querySelectorAll("path"));
+    if (!paths.length) return;
+    if (reduce || delay === 0) {
+      paths.forEach(function (p) {
+        p.style.strokeDasharray = "none";
+        p.style.strokeDashoffset = "0";
+      });
+      return;
+    }
+    var t = delay;
+    paths.forEach(function (p) {
+      var len = p.getTotalLength() || 1;
+      p.style.strokeDasharray = String(len);
+      p.style.strokeDashoffset = String(len);
+      var dur = 0.42 + Math.min(0.28, len / 220);
+      p.animate(
+        [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+        { duration: dur * 1000, delay: t * 1000, easing: "ease-in-out", fill: "forwards" }
+      );
+      t += 0.055;
+    });
+    document.body.setAttribute("data-index-ms", String(Math.round((t + 0.5) * 1000)));
+  }
+
   function playStrokes(svg) {
     var photo = svg.closest(".room-photo");
     var paths = Array.prototype.slice.call(svg.querySelectorAll("path.reveal"));
@@ -136,6 +163,7 @@
         p.style.strokeDashoffset = "0";
       });
       finishDraw(photo);
+      drawIndex(0);
       return;
     }
     if (photo) {
@@ -176,6 +204,7 @@
       return anims;
     }
     var anims = schedule(structure, 0, 1.2).concat(schedule(objects, 0.7, 3.2)).concat(schedule(picture, 2.55, 3.95));
+    drawIndex(2.55);
     document.body.setAttribute("data-anims", String(anims.length));
     var t0 = performance.now();
     var prev = t0;
@@ -220,8 +249,9 @@
         host.innerHTML = markup;
         var svg = host.querySelector("svg");
         if (svg) playStrokes(svg);
+        else drawIndex(0.2);
       })
-      .catch(function () {});
+      .catch(function () { drawIndex(0.2); });
   }
 
   function applyVariant(variant) {

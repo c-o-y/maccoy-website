@@ -22,7 +22,6 @@ from skimage.measure import find_contours
 
 ROOT = Path(__file__).resolve().parents[1]
 INK = "#1E1E1E"
-BLUE = "#2B5B9E"
 
 # Ornate (or empty) frames to blank, then redraw as a thin double line.
 # blank is x0, y0, x1, y1. frame is x, y, w, h of the clean outer rectangle.
@@ -448,51 +447,13 @@ def trace_sheet(path, blank=None, scale=2, low=138, close=2, spur=8, bridge=12, 
     return strokes, w, h, ink
 
 
-def hat_mask(path):
-    gray = np.array(Image.open(path).convert("L"))
-    solid = morphology.opening(gray < 40, morphology.disk(2))
-    labeled, n = label(solid)
-    best = None
-    for i in range(1, n + 1):
-        region = labeled == i
-        area = int(region.sum())
-        if area < 80:
-            continue
-        ys, xs = np.nonzero(region)
-        bw = int(xs.max() - xs.min()) + 1
-        bh = int(ys.max() - ys.min()) + 1
-        if area / max(bw * bh, 1) < 0.35:
-            continue
-        if best is None or area > best[0]:
-            best = (area, region)
-    if best is None:
-        return np.zeros(gray.shape, dtype=bool)
-    return morphology.dilation(best[1], morphology.disk(2))
-
-
 def trace_painting():
     src = ROOT / "assets/room/sources/lineart-painting.jpg"
     strokes, w, h, _ = trace_sheet(
         src, blank=None, scale=2, low=122, close=1, spur=5, bridge=6, min_len=8, rdp_eps=1.05
     )
-    hat = hat_mask(src)
-    kept = []
-    for pts in strokes:
-        mid = pts[len(pts) // 2]
-        xi = int(np.clip(mid[0], 0, hat.shape[1] - 1))
-        yi = int(np.clip(mid[1], 0, hat.shape[0] - 1))
-        step = max(1, len(pts) // 8)
-        hits = 0
-        samples = 0
-        for p in pts[::step]:
-            samples += 1
-            xi = int(np.clip(p[0], 0, hat.shape[1] - 1))
-            yi = int(np.clip(p[1], 0, hat.shape[0] - 1))
-            if hat[yi, xi]:
-                hits += 1
-        kind = "picture-blue" if samples and hits / samples >= 0.6 else "picture"
-        kept.append((kind, pts))
-    # The filled hat collapses to a short skeleton. Draw its contour in blue.
+    kept = [("picture", pts) for pts in strokes]
+    # The filled hat collapses to a short skeleton. Draw its contour in the same graphite.
     solid = morphology.opening(np.array(Image.open(src).convert("L")) < 40, morphology.disk(2))
     curves = find_contours(solid.astype(float), 0.5) if solid.any() else []
     if curves:
@@ -501,7 +462,7 @@ def trace_painting():
         step = max(1, len(pts) // 48)
         pts = rdp(pts[::step], 1.2)
         if len(pts) >= 4:
-            kept.append(("picture-blue", pts))
+            kept.append(("picture", pts))
     return kept, w, h
 
 
@@ -654,8 +615,8 @@ def room_strokes(room_id, spec, hotspots):
         bounds = _content_bounds(pieces)
         for kind, pts in painting:
             fitted = fit_into(pts, bounds, opening, inset=0.04)
-            color = BLUE if kind == "picture-blue" else INK
-            weight = 1.28 if kind == "picture-blue" else 1.22
+            color = INK
+            weight = 1.22
             strokes.append((kind, "about", weight, fitted, color))
     return strokes, (w, h)
 
@@ -691,8 +652,8 @@ def portrait_strokes():
     strokes.append(("line", "about", 1.1, inner, INK))
     for kind, pts in painting:
         fitted = fit_into(pts, bounds, opening, inset=0.06)
-        color = BLUE if kind == "picture-blue" else INK
-        weight = 1.4 if kind == "picture-blue" else 1.25
+        color = INK
+        weight = 1.25
         strokes.append((kind, "about", weight, fitted, color))
     return strokes, (W, H)
 

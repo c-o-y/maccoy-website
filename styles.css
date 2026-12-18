@@ -103,6 +103,14 @@ button:focus-visible,
   display: none;
 }
 
+.opening {
+  display: contents;
+}
+
+.opening-index {
+  display: none;
+}
+
 h1,
 h2,
 h3 {
@@ -1060,7 +1068,7 @@ dialog figcaption {
   transition: stroke 160ms ease;
 }
 
-.plate:active svg path:not([stroke="#2B5B9E"]) {
+.plate:active svg path {
   stroke: #0C0C0C;
 }
 
@@ -1084,11 +1092,7 @@ dialog figcaption {
     display: block;
     width: min(32rem, calc(100% - 1.75rem));
     min-height: 0;
-    padding: 0.35rem 0 2.75rem;
-  }
-
-  .home .room-photo {
-    display: none;
+    padding: 0 0 2.75rem;
   }
 
   .plates {
@@ -1161,6 +1165,58 @@ dialog figcaption {
   }
 }
 
+@media (max-width: 767px) {
+  .opening {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 100svh;
+    gap: 2rem;
+    padding: 1.35rem 0 1.5rem;
+  }
+
+  .home .room-photo {
+    display: block;
+    width: 100%;
+  }
+
+  .opening-index {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .opening-index a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.35rem 0;
+    color: #141414;
+    text-decoration: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .opening-index a:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .opening-index svg {
+    display: block;
+    height: 30px;
+    width: auto;
+  }
+
+  .opening-index path {
+    fill: none;
+    stroke: #1E1E1E;
+    stroke-width: 2.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 800;
+    stroke-dashoffset: 800;
+  }
+}
+
 @media (max-width: 480px) {
   .top {
     flex-wrap: wrap;
@@ -1205,5 +1261,10 @@ dialog figcaption {
   .hover-name .tag,
   .hover-name.is-on .tag {
     transform: none;
+  }
+
+  .opening-index path {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
   }
 }

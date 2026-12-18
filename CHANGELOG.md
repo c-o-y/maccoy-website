@@ -22,3 +22,4 @@
 - v19: Writing and Now rules run the full width of the page, in the same grid as Building. Music covers use the same double-line mats as the gallery. Narrow screens wrap the nav without overflow. Not published.
 - v20: Hovering a portal fades the rest of the room away, leaving that object and a plain Inter word on the paper. The label has no box. The room returns when the pointer leaves. Not published.
 - v21: On a phone the homepage is a scroll of the five objects, each with its word. On the studio sheet, the books on the writing table stay with Writing. Not published.
+- v22: The hat is the same graphite as the rest of the drawing. On a phone, the full room and a drawn five-word index open the page, and the five plates follow. Not published.
