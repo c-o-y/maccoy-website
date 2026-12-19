@@ -16,4 +16,14 @@
 - v13: The room draws in about four seconds, each stroke gliding, and the door is gone. Not published.
 - v14: A script name in a pencil cloud on hover, and the window wall left plain. Not published.
 - v15: Recruiter README and stills for the public source backup. Not published.
-- v16: Keyboard focus shows an outline on the desktop room links. Not published.
+- v16: Neutral black type, gallery hover labels, cleaned study drawings, and quieter room pages. Keyboard focus stays visible. Not published.
+- v17: The rooms are traced again from the line-art studies, including a new studio sheet. The hat in the framed sketch is blue pencil. The room pages hold placeholder essays, public projects, and empty gallery frames. Not published.
+- v18: Thin pencil lines stay continuous: the sheets are upscaled, closed, and gap-bridged before the strokes are fit as cubic curves. Hover labels sit in the open paper, and the hovered object darkens slightly. The room pages use a full-width monograph and gallery layout. Not published.
+- v19: Writing and Now rules run the full width of the page, in the same grid as Building. Music covers use the same double-line mats as the gallery. Narrow screens wrap the nav without overflow. Not published.
+- v20: Hovering a portal fades the rest of the room away, leaving that object and a plain Inter word on the paper. The label has no box. The room returns when the pointer leaves. Not published.
+- v21: On a phone the homepage is a scroll of the five objects, each with its word. On the studio sheet, the books on the writing table stay with Writing. Not published.
+- v22: The hat is the same graphite as the rest of the drawing. On a phone, the full room and a drawn five-word index open the page, and the five plates follow. Not published.
+- v23: The phone index is traced from the hand-lettered specimen, a fine double line that draws in under the room. Not published.
+- v24: The phone words keep their i dots, the top of the B, and the loops of the g. The bands are cut on the blank rows between words. Not published.
+- v25: Writing opens with the moral luck essay. About carries the public CV and contact links. Making shows two photographs. Not published.
+- v26: About is the portrait, the name, and a short list of links. The CV is a one-page PDF. Not published.

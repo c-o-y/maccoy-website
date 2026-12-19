@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='2' fill='%23141414'/%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Now</title>
@@ -10,21 +11,60 @@
 <body>
   <div class="sheet">
     <header class="top">
-      <a class="back" href="../" data-turn>
-        <svg viewBox="0 0 48 22" aria-hidden="true"><path d="M42 11 C 30 8, 18 15, 6 11" stroke-width="1.8"/><path d="M14 5 L 6 11 L 15 17" stroke-width="1.8"/></svg>
-        Back
-      </a>
+      <a class="back" href="../index.html">Room</a>
+      <nav class="rooms" aria-label="Rooms">
+        <a href="../making/index.html">Making</a>
+        <a href="../writing/index.html">Writing</a>
+        <a href="../building/index.html">Building</a>
+        <a href="../now/index.html" aria-current="page">Now</a>
+        <a href="../about/index.html">About</a>
+      </nav>
     </header>
     <main>
       <h1>Now</h1>
-      <p class="lede">What's happening right now.</p>
-      <article class="now-note">
-        <p class="meta">This week</p>
-        <p>A few plain sentences will go here. Nothing urgent. Just what I'm up to.</p>
-      </article>
+      <p class="lede">A quiet page for what is in front of me. The lines below are placeholders.</p>
+      <div class="now-sheet">
+        <h2 class="sr-only">This week</h2>
+        <article class="mono-row">
+          <div class="rail">
+            <span class="rail-no">01</span>
+            <span class="rail-meta">Making</span>
+          </div>
+          <p>[PLACEHOLDER] A note about what is on the wheel, in the headphones, or on the table.</p>
+        </article>
+        <article class="mono-row">
+          <div class="rail">
+            <span class="rail-no">02</span>
+            <span class="rail-meta">Reading</span>
+          </div>
+          <p>[PLACEHOLDER] A short list of pages worth staying with.</p>
+        </article>
+        <article class="mono-row">
+          <div class="rail">
+            <span class="rail-no">03</span>
+            <span class="rail-meta">Listening</span>
+          </div>
+          <p>[PLACEHOLDER] What is playing while other things get made.</p>
+        </article>
+        <article class="mono-row">
+          <div class="rail">
+            <span class="rail-no">04</span>
+            <span class="rail-meta">Building</span>
+          </div>
+          <p>[PLACEHOLDER] The project that currently has the keyboard.</p>
+        </article>
+        <article class="mono-row">
+          <div class="rail">
+            <span class="rail-no">05</span>
+            <span class="rail-meta">Thinking about</span>
+          </div>
+          <p>[PLACEHOLDER] A question that has not settled yet.</p>
+        </article>
+        <p class="meta">Last updated: [PLACEHOLDER]</p>
+      </div>
     </main>
     <footer class="foot">
-      <a href="../" data-turn>Back to the room</a>
+      <a href="../index.html">Back to the room</a>
     </footer>
   </div>
   <script src="../site.js"></script>

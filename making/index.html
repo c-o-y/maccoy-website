@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='2' fill='%23141414'/%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Making</title>
@@ -10,40 +11,62 @@
 <body>
   <div class="sheet">
     <header class="top">
-      <a class="back" href="../" data-turn>
-        <svg viewBox="0 0 48 22" aria-hidden="true"><path d="M42 11 C 30 8, 18 15, 6 11" stroke-width="1.8"/><path d="M14 5 L 6 11 L 15 17" stroke-width="1.8"/></svg>
-        Back
-      </a>
+      <a class="back" href="../index.html">Room</a>
+      <nav class="rooms" aria-label="Rooms">
+        <a href="../making/index.html" aria-current="page">Making</a>
+        <a href="../writing/index.html">Writing</a>
+        <a href="../building/index.html">Building</a>
+        <a href="../now/index.html">Now</a>
+        <a href="../about/index.html">About</a>
+      </nav>
     </header>
     <main>
       <h1>Making</h1>
-      <p class="lede">Work that takes time with the hands. Music, pottery, clothes, jewellery, photographs. Nothing here yet.</p>
+      <p class="lede">Music, pottery, clothing, jewellery, and two photographs.</p>
+      <nav class="jump" aria-label="On this page">
+        <a href="#music">Music</a>
+        <a href="#pottery">Pottery</a>
+        <a href="#clothing">Clothing</a>
+        <a href="#jewellery">Jewellery</a>
+        <a href="#photography">Photography</a>
+      </nav>
 
       <section class="section" id="music" aria-labelledby="music-heading">
         <h2 id="music-heading">Music</h2>
         <article class="track">
           <div class="cover" aria-hidden="true">
-            <svg class="frame-svg" viewBox="0 0 120 120"><use href="#frame"/></svg>
+            <span class="mat-frame"><span class="slot ratio-11"><span class="idx">01</span></span></span>
           </div>
           <div>
             <h3>Untitled</h3>
             <div class="player">
               <button type="button" class="play" aria-label="Play">
-                <svg class="icon-play" viewBox="0 0 44 44" aria-hidden="true">
-                  <path d="M22 5 C 33 6, 39 14, 39 22 C 40 32, 32 39, 22 39 C 11 40, 5 32, 5 22 C 4 12, 12 5, 22 5"/>
-                  <path d="M18 15 L 30 22 L 18 29"/>
-                </svg>
-                <svg class="icon-pause" viewBox="0 0 44 44" aria-hidden="true">
-                  <path d="M22 5 C 33 6, 39 14, 39 22 C 40 32, 32 39, 22 39 C 11 40, 5 32, 5 22 C 4 12, 12 5, 22 5"/>
-                  <path d="M17 15 L 17 29"/>
-                  <path d="M27 15 L 27 29"/>
-                </svg>
+                <svg class="icon-play" viewBox="0 0 40 40" aria-hidden="true"><polygon points="16.5,13 27,20 16.5,27"/></svg>
+                <svg class="icon-pause" viewBox="0 0 40 40" aria-hidden="true"><rect x="14.5" y="13" width="3.2" height="14"/><rect x="22.3" y="13" width="3.2" height="14"/></svg>
               </button>
               <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" aria-valuetext="0:00 of 0:00">
               <span class="time">0:00 / 0:00</span>
               <audio class="native-audio" preload="metadata" src="../assets/audio/placeholder.wav"></audio>
             </div>
-            <p class="note">Cover art slot. A short note about the track goes here.</p>
+            <p class="note">[PLACEHOLDER] A placeholder track. The note will go here.</p>
+          </div>
+        </article>
+        <article class="track">
+          <div class="cover" aria-hidden="true">
+            <span class="mat-frame"><span class="slot ratio-11"><span class="idx">02</span></span></span>
+          </div>
+          <div>
+            <h3>Second study</h3>
+            <div class="player">
+              <button type="button" class="play" aria-label="Play">
+                <svg class="icon-play" viewBox="0 0 40 40" aria-hidden="true"><polygon points="16.5,13 27,20 16.5,27"/></svg>
+                <svg class="icon-pause" viewBox="0 0 40 40" aria-hidden="true"><rect x="14.5" y="13" width="3.2" height="14"/><rect x="22.3" y="13" width="3.2" height="14"/></svg>
+              </button>
+              <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" aria-valuetext="0:00 of 0:00">
+              <span class="time">0:00 / 0:00</span>
+              <audio class="native-audio" preload="metadata" src="../assets/audio/placeholder.wav"></audio>
+            </div>
+            <p class="note">[PLACEHOLDER] Another placeholder. Same quiet player.</p>
           </div>
         </article>
       </section>
@@ -51,26 +74,31 @@
       <section class="section" id="pottery" aria-labelledby="pottery-heading">
         <h2 id="pottery-heading">Pottery</h2>
         <div class="gallery">
-          <button type="button" class="piece" data-piece data-title="Untitled pot" data-materials="Clay" data-alt="Empty frame for a close-up of a pot.">
-            <svg class="frame-svg" viewBox="0 0 120 120" aria-hidden="true"><use href="#frame"/></svg>
-            <span class="cap"><span>Untitled pot</span><span class="mat">Clay</span>    </span>
-            <span class="sr-only">Open larger view.</span>
+          <button type="button" class="piece" data-piece data-title="Untitled bowl" data-materials="Clay · [PLACEHOLDER]" data-alt="Empty frame for a bowl.">
+            <span class="mat-frame"><span class="slot ratio-45"><span class="idx">01</span></span></span>
+            <span class="plate"><span class="plate-title">Untitled bowl</span><span class="plate-meta">Clay · [PLACEHOLDER]</span></span>
           </button>
-          <button type="button" class="piece" data-piece data-title="Untitled bowl" data-materials="Clay" data-alt="Empty frame for a close-up of a bowl.">
-            <svg class="frame-svg" viewBox="0 0 120 120" aria-hidden="true"><use href="#frame"/></svg>
-            <span class="cap"><span>Untitled bowl</span><span class="mat">Clay</span>    </span>
-            <span class="sr-only">Open larger view.</span>
+          <button type="button" class="piece" data-piece data-title="Untitled cup" data-materials="Clay · [PLACEHOLDER]" data-alt="Empty frame for a cup.">
+            <span class="mat-frame"><span class="slot ratio-11"><span class="idx">02</span></span></span>
+            <span class="plate"><span class="plate-title">Untitled cup</span><span class="plate-meta">Clay · [PLACEHOLDER]</span></span>
+          </button>
+          <button type="button" class="piece" data-piece data-title="Untitled plate" data-materials="Clay · [PLACEHOLDER]" data-alt="Empty frame for a plate.">
+            <span class="mat-frame"><span class="slot ratio-32"><span class="idx">03</span></span></span>
+            <span class="plate"><span class="plate-title">Untitled plate</span><span class="plate-meta">Clay · [PLACEHOLDER]</span></span>
           </button>
         </div>
       </section>
 
       <section class="section" id="clothing" aria-labelledby="clothing-heading">
         <h2 id="clothing-heading">Clothing</h2>
-        <div class="gallery">
-          <button type="button" class="piece" data-piece data-title="Untitled piece" data-materials="Cloth" data-alt="Empty frame for a photograph of a garment.">
-            <svg class="frame-svg" viewBox="0 0 120 120" aria-hidden="true"><use href="#frame"/></svg>
-            <span class="cap"><span>Untitled piece</span><span class="mat">Cloth</span>    </span>
-            <span class="sr-only">Open larger view.</span>
+        <div class="gallery wide">
+          <button type="button" class="piece" data-piece data-title="Look 01" data-materials="Cloth · [PLACEHOLDER]" data-alt="Empty frame for a garment.">
+            <span class="mat-frame"><span class="slot ratio-45"><span class="idx">01</span></span></span>
+            <span class="plate"><span class="plate-title">Look 01</span><span class="plate-meta">Cloth · [PLACEHOLDER]</span></span>
+          </button>
+          <button type="button" class="piece" data-piece data-title="Look 02" data-materials="Cloth · [PLACEHOLDER]" data-alt="Empty frame for another garment.">
+            <span class="mat-frame"><span class="slot ratio-11"><span class="idx">02</span></span></span>
+            <span class="plate"><span class="plate-title">Look 02</span><span class="plate-meta">Cloth · [PLACEHOLDER]</span></span>
           </button>
         </div>
       </section>
@@ -78,51 +106,43 @@
       <section class="section" id="jewellery" aria-labelledby="jewellery-heading">
         <h2 id="jewellery-heading">Jewellery</h2>
         <div class="gallery">
-          <button type="button" class="piece" data-piece data-title="Untitled piece" data-materials="Metal" data-alt="Empty frame for a close-up of a piece of jewellery.">
-            <svg class="frame-svg" viewBox="0 0 120 120" aria-hidden="true"><use href="#frame"/></svg>
-            <span class="cap"><span>Untitled piece</span><span class="mat">Metal</span>    </span>
-            <span class="sr-only">Open larger view.</span>
+          <button type="button" class="piece" data-piece data-title="Untitled ring" data-materials="Metal · [PLACEHOLDER]" data-alt="Empty frame for a ring.">
+            <span class="mat-frame"><span class="slot ratio-11"><span class="idx">01</span></span></span>
+            <span class="plate"><span class="plate-title">Untitled ring</span><span class="plate-meta">Metal · [PLACEHOLDER]</span></span>
+          </button>
+          <button type="button" class="piece" data-piece data-title="Untitled chain" data-materials="Metal · [PLACEHOLDER]" data-alt="Empty frame for a chain.">
+            <span class="mat-frame"><span class="slot ratio-45"><span class="idx">02</span></span></span>
+            <span class="plate"><span class="plate-title">Untitled chain</span><span class="plate-meta">Metal · [PLACEHOLDER]</span></span>
           </button>
         </div>
       </section>
 
       <section class="section" id="photography" aria-labelledby="photography-heading">
         <h2 id="photography-heading">Photography</h2>
-        <div class="gallery">
-          <button type="button" class="piece" data-piece data-title="Untitled" data-materials="Photograph" data-alt="Empty frame for a photograph.">
-            <svg class="frame-svg" viewBox="0 0 120 120" aria-hidden="true"><use href="#frame"/></svg>
-            <span class="cap"><span>Untitled</span><span class="mat">Photograph</span>    </span>
-            <span class="sr-only">Open larger view.</span>
+        <div class="gallery wide">
+          <button type="button" class="piece" data-piece data-title="01" data-alt="Penguins on a beach.">
+            <span class="mat-frame"><span class="slot ratio-32"><img src="../assets/photos/01.jpg" width="1600" height="1067" alt="Penguins on a beach."></span></span>
+            <span class="plate"><span class="plate-title">01</span></span>
           </button>
-          <button type="button" class="piece" data-piece data-title="Untitled" data-materials="Photograph" data-alt="Empty frame for another photograph.">
-            <svg class="frame-svg" viewBox="0 0 120 120" aria-hidden="true"><use href="#frame"/></svg>
-            <span class="cap"><span>Untitled</span><span class="mat">Photograph</span>    </span>
-            <span class="sr-only">Open larger view.</span>
+          <button type="button" class="piece" data-piece data-title="02" data-alt="Portrait of an elder.">
+            <span class="mat-frame"><span class="slot ratio-32"><img src="../assets/photos/02.jpg" width="1600" height="1067" alt="Portrait of an elder."></span></span>
+            <span class="plate"><span class="plate-title">02</span></span>
           </button>
         </div>
       </section>
     </main>
     <footer class="foot">
-      <a href="../" data-turn>Back to the room</a>
+      <a href="../index.html">Back to the room</a>
     </footer>
   </div>
-
-  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-    <symbol id="frame" viewBox="0 0 120 120">
-      <path d="M8 14 C 30 8, 64 12, 112 10" stroke-width="1.15"/>
-      <path d="M8 12 C 6 40, 10 78, 9 110" stroke-width="1.15"/>
-      <path d="M10 110 C 40 116, 78 108, 112 112" stroke-width="1.15"/>
-      <path d="M112 10 C 116 40, 110 78, 113 112" stroke-width="1.15"/>
-    </symbol>
-  </svg>
 
   <dialog class="lightbox" aria-label="Larger view">
     <div class="lb-bar">
       <button type="button" data-close>Close</button>
     </div>
     <figure>
-      <svg class="frame-svg lg" viewBox="0 0 120 120" aria-hidden="true"><use href="#frame"/></svg>
-      <figcaption aria-live="polite">
+      <div class="lb-stage" data-stage></div>
+      <figcaption>
         <span class="cap" data-cap-title></span>
         <span class="mat" data-cap-mat></span>
         <span class="cap-alt" data-cap-alt></span>

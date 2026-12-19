@@ -54,14 +54,6 @@
 
   var coarse = window.matchMedia("(hover: none), (pointer: coarse)").matches;
 
-  var cloud =
-    '<svg class="cloud" viewBox="0 0 168 96" aria-hidden="true">' +
-    '<path fill="#f6f5f2" stroke="#1a1a1a" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" ' +
-    'd="M38 48 C30 36 42 22 56 25 C62 14 80 12 88 23 C100 10 126 14 130 29 C148 26 158 40 150 53 C160 65 148 80 130 77 C120 89 96 89 84 78 C66 91 42 84 36 70 C20 72 14 56 24 47 C16 42 24 34 38 48 Z"/>' +
-    '<ellipse cx="84" cy="84" rx="7.2" ry="5.2" fill="#f6f5f2" stroke="#1a1a1a" stroke-width="1.05"/>' +
-    '<ellipse cx="98" cy="91" rx="4.1" ry="3" fill="#f6f5f2" stroke="#1a1a1a" stroke-width="1"/>' +
-    "</svg>";
-
   function renderSpot(spot) {
     var hit = spot.hit;
     return (
@@ -75,18 +67,46 @@
     return variant.hotspots.map(function (spot) {
       var x = spot.labelAt[0] / variant.width * 100;
       var y = spot.labelAt[1] / variant.height * 100;
-      var nudge = x > 78 ? "translate(-78%, -94%)" : "translate(-8%, -94%)";
+      var place = spot.labelPlace || "above";
+      var nudge = "translate(0, -120%)";
+      if (place === "below") nudge = "translate(0, 8px)";
+      if (place === "left") nudge = "translate(-105%, 0)";
+      if (place === "right") nudge = "translate(8px, 0)";
       return '<span class="hover-name" data-draw="' + spot.id + '" style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + "%;transform:" + nudge + '">' +
-        cloud + '<span class="cloud-word">' + spot.label + "</span></span>";
+        '<span class="tag">' + spot.label + "</span></span>";
     }).join("");
   }
 
   function showName(photo, name) {
     if (!photo) return;
-    photo.removeAttribute("data-hot");
+    photo.dataset.pending = name || "";
+    var ready = photo.dataset.drawn === "1";
+    var active = ready ? (name || "") : "";
+    if (active) photo.setAttribute("data-hot", active);
+    else photo.removeAttribute("data-hot");
+    photo.classList.toggle("is-solo", !!active);
     photo.querySelectorAll(".hover-name").forEach(function (el) {
       el.classList.toggle("is-on", !!name && el.getAttribute("data-draw") === name);
     });
+    photo.querySelectorAll(".room-strokes path").forEach(function (path) {
+      if (!path.dataset.baseWidth) path.dataset.baseWidth = path.getAttribute("stroke-width") || "1.28";
+      if (!path.dataset.baseStroke) path.dataset.baseStroke = path.getAttribute("stroke") || "#1E1E1E";
+      var on = !!name && path.getAttribute("data-group") === name;
+      if (on) {
+        path.style.stroke = "#0C0C0C";
+        path.style.strokeWidth = (parseFloat(path.dataset.baseWidth) + 0.25).toFixed(2);
+      } else {
+        path.style.stroke = "";
+        path.style.strokeWidth = "";
+      }
+    });
+  }
+
+  function finishDraw(photo) {
+    if (!photo) return;
+    photo.dataset.drawn = "1";
+    photo.classList.remove("is-drawing");
+    showName(photo, photo.dataset.pending || "");
   }
 
   function bindSpots(photo) {
@@ -94,11 +114,44 @@
       var name = spot.getAttribute("data-draw");
       spot.addEventListener("mouseenter", function () { showName(photo, name); });
       spot.addEventListener("mouseleave", function () {
-        if (document.activeElement !== spot) showName(photo, "");
+        if (!spot.matches(":focus-visible")) showName(photo, "");
       });
-      spot.addEventListener("focus", function () { showName(photo, name); });
+      spot.addEventListener("focus", function () {
+        if (spot.matches(":focus-visible")) showName(photo, name);
+      });
       spot.addEventListener("blur", function () { showName(photo, ""); });
     });
+  }
+
+  function drawIndex(delay) {
+    var nav = document.querySelector(".opening-index");
+    if (!nav || nav.dataset.armed) return;
+    var narrow = window.matchMedia("(max-width: 767px)").matches;
+    if (!narrow) return;
+    nav.dataset.armed = "1";
+    var paths = Array.prototype.slice.call(nav.querySelectorAll("path"));
+    if (!paths.length) return;
+    if (reduce || delay === 0) {
+      paths.forEach(function (p) {
+        p.style.strokeDasharray = "none";
+        p.style.strokeDashoffset = "0";
+      });
+      return;
+    }
+    var t = delay;
+    Array.prototype.forEach.call(nav.querySelectorAll("a"), function (word) {
+      Array.prototype.forEach.call(word.querySelectorAll("path"), function (p, i) {
+        var len = p.getTotalLength() || 1;
+        p.style.strokeDasharray = String(len);
+        p.style.strokeDashoffset = String(len);
+        p.animate(
+          [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+          { duration: 780, delay: (t + i * 0.008) * 1000, easing: "ease-in-out", fill: "forwards" }
+        );
+      });
+      t += 0.42;
+    });
+    document.body.setAttribute("data-index-ms", String(Math.round((t + 0.78) * 1000)));
   }
 
   function playStrokes(svg) {
@@ -110,7 +163,8 @@
         p.style.animation = "none";
         p.style.strokeDashoffset = "0";
       });
-      if (photo) photo.classList.remove("is-drawing");
+      finishDraw(photo);
+      drawIndex(0);
       return;
     }
     if (photo) {
@@ -118,19 +172,17 @@
       void photo.offsetWidth;
       photo.classList.add("is-drawing");
     }
-    var kindOf = {};
-    svg.querySelectorAll("path.ribbon").forEach(function (ribbon) {
-      kindOf[ribbon.getAttribute("data-order")] = ribbon.getAttribute("data-kind") || "";
-    });
-    var room = [];
+    var structure = [];
+    var objects = [];
     var picture = [];
     paths.forEach(function (p) {
-      var kind = kindOf[p.getAttribute("data-order")] || p.getAttribute("data-kind") || "";
+      var kind = p.getAttribute("data-kind") || "";
       if (kind.indexOf("picture") === 0) picture.push(p);
-      else room.push(p);
+      else if (kind === "structure") structure.push(p);
+      else objects.push(p);
     });
-    // One continuous glide per stroke. Many overlap; the room is done
-    // by ~3.7s and the painting, drawn last, finishes at ~4.5s.
+    // Structure, then the objects, then the framed sketch. The whole
+    // pass finishes just under four seconds, with strokes overlapping.
     function schedule(list, t0, t1) {
       if (!list.length) return [];
       var lengths = list.map(function (p) { return p.getTotalLength() || 1; });
@@ -152,7 +204,8 @@
       });
       return anims;
     }
-    var anims = schedule(room, 0, 3.7).concat(schedule(picture, 2.6, 4.5));
+    var anims = schedule(structure, 0, 1.2).concat(schedule(objects, 0.7, 3.2)).concat(schedule(picture, 2.55, 3.95));
+    drawIndex(2.55);
     document.body.setAttribute("data-anims", String(anims.length));
     var t0 = performance.now();
     var prev = t0;
@@ -175,7 +228,7 @@
       document.body.setAttribute("data-long-frames", String(longFrames));
       document.body.setAttribute("data-worst-frame", worst.toFixed(1));
       document.body.setAttribute("data-frames", String(frames));
-      if (photo) photo.classList.remove("is-drawing");
+      finishDraw(photo);
     });
     var at = new URLSearchParams(location.search).get("t");
     if (at) {
@@ -197,18 +250,25 @@
         host.innerHTML = markup;
         var svg = host.querySelector("svg");
         if (svg) playStrokes(svg);
+        else drawIndex(0.2);
       })
-      .catch(function () {});
+      .catch(function () { drawIndex(0.2); });
   }
 
   function applyVariant(variant) {
     var photo = document.querySelector(".room-photo");
     if (!photo) return;
+    var stage = photo.querySelector(".room-stage");
+    if (stage) stage.style.aspectRatio = variant.width + " / " + variant.height;
     photo.setAttribute("data-variant", variant.id);
     var svg = photo.querySelector(".room-ui");
     if (svg) {
       svg.setAttribute("viewBox", "0 0 " + variant.width + " " + variant.height);
-      svg.innerHTML = variant.hotspots.map(renderSpot).join("");
+      var front = { now: 0, about: 1, building: 2, writing: 3, making: 4 };
+      var spots = variant.hotspots.slice().sort(function (a, b) {
+        return (front[a.id] || 0) - (front[b.id] || 0);
+      });
+      svg.innerHTML = spots.map(renderSpot).join("");
     }
     var names = photo.querySelector(".hover-names");
     if (names) names.innerHTML = renderNames(variant);
@@ -222,7 +282,7 @@
   if (photo && (reduce || drawn)) {
     photo.classList.remove("is-drawing");
   }
-  fetch("assets/room/variants.json")
+  if (photo) fetch("assets/room/variants.json")
     .then(function (res) { return res.json(); })
     .then(function (data) {
       var list = data.variants || [];
@@ -273,16 +333,16 @@
     if (reduce || drawn || turning) return;
     event.preventDefault();
     turning = true;
-    var leaf = document.createElement("div");
-    leaf.className = "leaf";
-    leaf.setAttribute("aria-hidden", "true");
+    var veil = document.createElement("div");
+    veil.className = "veil";
+    veil.setAttribute("aria-hidden", "true");
     document.body.classList.add("turning");
-    document.body.appendChild(leaf);
+    document.body.appendChild(veil);
     var go = function () {
       window.location.href = link.href;
     };
-    leaf.addEventListener("animationend", go, { once: true });
-    window.setTimeout(go, 700);
+    veil.addEventListener("animationend", go, { once: true });
+    window.setTimeout(go, 420);
   });
 
   function fmt(seconds) {
@@ -346,6 +406,7 @@
   var titleEl = dialog.querySelector("[data-cap-title]");
   var matEl = dialog.querySelector("[data-cap-mat]");
   var altEl = dialog.querySelector("[data-cap-alt]");
+  var stage = dialog.querySelector("[data-stage]");
   var index = 0;
   var lastTrigger = null;
 
@@ -358,6 +419,20 @@
     titleEl.textContent = title;
     matEl.textContent = materials;
     altEl.textContent = alt;
+    if (stage) {
+      stage.innerHTML = "";
+      var img = piece.querySelector("img");
+      var slot = piece.querySelector(".slot");
+      if (img) {
+        var big = img.cloneNode(true);
+        big.alt = alt || title;
+        stage.appendChild(big);
+      } else if (slot) {
+        var frame = slot.cloneNode(true);
+        frame.classList.add("is-large");
+        stage.appendChild(frame);
+      }
+    }
     dialog.setAttribute("aria-label", title + (materials ? ", " + materials : ""));
   }
 
@@ -380,6 +455,10 @@
   });
 
   dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) {
+      dialog.close();
+      return;
+    }
     var button = event.target.closest("button");
     if (!button) return;
     if (button.hasAttribute("data-close")) dialog.close();

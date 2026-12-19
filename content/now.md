@@ -2,4 +2,4 @@
 when: This week
 ---
 
-A few plain sentences will go here. Nothing urgent. Just what I'm up to.
+A quiet board for what is in front of me. The notes are placeholders.

@@ -604,8 +604,8 @@ PICTURE = [
     ("picture", 0.55, [(12, 68), (11, 80)]),
     ("picture", 0.55, [(22, 69), (23, 81)]),
     ("picture", 0.5, [(28, 66), (34, 58)]),
-    ("picture-blue", 1.2, _oval(50, 40, 15, 3.6, 22)),
-    ("picture-blue", 0.95, _oval(50, 34.5, 6, 3.6, 16)),
+    ("picture", 1.2, _oval(50, 40, 15, 3.6, 22)),
+    ("picture", 0.95, _oval(50, 34.5, 6, 3.6, 16)),
     ("hatch", 0.4, [(16, 90), (28, 94)]),
     ("hatch", 0.4, [(72, 92), (84, 96)]),
 ]
@@ -782,12 +782,11 @@ def write_svg(strokes, size, dest):
     masks = []
     ribbons = []
     colors = {
-        "ghost": ("#3c5a86", 0.30),
+        "ghost": ("#1E1E1E", 0.30),
         "contour": ("#2b2b2b", 0.9),
         "mark": ("#2b2b2b", 0.72),
         "hatch": ("#2b2b2b", 0.55),
         "picture": ("#2b2b2b", 0.88),
-        "picture-blue": ("#3c5a86", 0.78),
         "line": ("#2b2b2b", 0.9),
         "detail": ("#2b2b2b", 0.82),
     }
@@ -827,7 +826,6 @@ def write_preview(strokes, size, dest):
         "mark": (55, 55, 55),
         "hatch": (90, 90, 90),
         "picture": (43, 43, 43),
-        "picture-blue": (60, 90, 134),
         "line": (43, 43, 43),
         "detail": (55, 55, 55),
     }
@@ -960,7 +958,7 @@ def _painting_strokes(frame):
     for pts in kept:
         strokes.append(("picture", "about", 0.95, _fit_into(pts, bounds, frame)))
     if hat_pts is not None and len(hat_pts) >= 4:
-        strokes.append(("picture-blue", "about", 1.2, _fit_into(hat_pts, bounds, frame)))
+        strokes.append(("picture", "about", 1.2, _fit_into(hat_pts, bounds, frame)))
     return strokes
 
 

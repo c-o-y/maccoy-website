@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='2' fill='%23141414'/%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>About</title>
@@ -10,22 +11,49 @@
 <body>
   <div class="sheet">
     <header class="top">
-      <a class="back" href="../" data-turn>
-        <svg viewBox="0 0 48 22" aria-hidden="true"><path d="M42 11 C 30 8, 18 15, 6 11" stroke-width="1.8"/><path d="M14 5 L 6 11 L 15 17" stroke-width="1.8"/></svg>
-        Back
-      </a>
+      <a class="back" href="../index.html">Room</a>
+      <nav class="rooms" aria-label="Rooms">
+        <a href="../making/index.html">Making</a>
+        <a href="../writing/index.html">Writing</a>
+        <a href="../building/index.html">Building</a>
+        <a href="../now/index.html">Now</a>
+        <a href="../about/index.html" aria-current="page">About</a>
+      </nav>
     </header>
     <main>
-      <h1>About</h1>
-      <p class="lede">A short bio will go here.</p>
-      <p>Curious about making things, and still learning how.</p>
-      <p>
-        <a class="cv-link" href="../assets/cv.pdf">Download CV</a>
-        <span class="pending">(placeholder PDF)</span>
-      </p>
+      <div class="about-grid">
+        <figure class="portrait">
+          <img src="../assets/room/portrait.svg" alt="Pencil study of a figure walking with a dog.">
+        </figure>
+        <div>
+          <h1>About</h1>
+          <p class="lede">Richard MacCoy Weil Jr.</p>
+        </div>
+      </div>
+      <ul class="mono-list about-links">
+        <li class="mono-row">
+          <div class="rail"><span class="rail-meta">CV</span></div>
+          <p class="about-cv">
+            <a href="../assets/maccoy-weil-cv.pdf" target="_blank" rel="noopener">Open</a>
+            <a href="../assets/maccoy-weil-cv.pdf" download>Download</a>
+          </p>
+        </li>
+        <li class="mono-row">
+          <div class="rail"><span class="rail-meta">Email</span></div>
+          <p><a href="mailto:c.oy@duke.edu">c.oy@duke.edu</a></p>
+        </li>
+        <li class="mono-row">
+          <div class="rail"><span class="rail-meta">LinkedIn</span></div>
+          <p><a href="https://www.linkedin.com/in/maccoy-weil">linkedin.com/in/maccoy-weil</a></p>
+        </li>
+        <li class="mono-row">
+          <div class="rail"><span class="rail-meta">GitHub</span></div>
+          <p><a href="https://github.com/c-o-y">github.com/c-o-y</a></p>
+        </li>
+      </ul>
     </main>
     <footer class="foot">
-      <a href="../" data-turn>Back to the room</a>
+      <a href="../index.html">Back to the room</a>
     </footer>
   </div>
   <script src="../site.js"></script>
