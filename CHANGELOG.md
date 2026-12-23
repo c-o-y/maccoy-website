@@ -27,3 +27,4 @@
 - v24: The phone words keep their i dots, the top of the B, and the loops of the g. The bands are cut on the blank rows between words. Not published.
 - v25: Writing opens with the moral luck essay. About carries the public CV and contact links. Making shows two photographs. Not published.
 - v26: About is the portrait, the name, and a short list of links. The CV is a one-page PDF. Not published.
+- v27: On a phone the homepage is the room and the five words. The pinboard sits behind the monitors, the chair sits in front of the table, and the five words share one letter size. Not published.

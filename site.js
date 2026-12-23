@@ -89,6 +89,7 @@
       el.classList.toggle("is-on", !!name && el.getAttribute("data-draw") === name);
     });
     photo.querySelectorAll(".room-strokes path").forEach(function (path) {
+      if (path.classList.contains("occlude")) return;
       if (!path.dataset.baseWidth) path.dataset.baseWidth = path.getAttribute("stroke-width") || "1.28";
       if (!path.dataset.baseStroke) path.dataset.baseStroke = path.getAttribute("stroke") || "#1E1E1E";
       var on = !!name && path.getAttribute("data-group") === name;
