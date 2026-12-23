@@ -1025,8 +1025,7 @@ p {
 
 .portrait {
   margin: 0;
-  border: 1px solid var(--line);
-  background: #f4f3f0;
+  background: transparent;
 }
 
 .portrait img {

@@ -28,3 +28,4 @@
 - v25: Writing opens with the moral luck essay. About carries the public CV and contact links. Making shows two photographs. Not published.
 - v26: About is the portrait, the name, and a short list of links. The CV is a one-page PDF. Not published.
 - v27: On a phone the homepage is the room and the five words. The pinboard sits behind the monitors, the chair sits in front of the table, and the five words share one letter size. Not published.
+- v28: The painting on About, and the same painting in the room, hangs in a quiet moulded frame. Not published.
