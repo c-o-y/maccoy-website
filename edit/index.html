@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='2' fill='%23141414'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Edit the site</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="edit.css">
+</head>
+<body class="editor">
+  <div class="edit-shell">
+    <header class="edit-top">
+      <div>
+        <p class="edit-kicker">Private editor</p>
+        <h1>Edit the site</h1>
+        <p class="edit-lede">One save updates the shared pages. Desktop and phone both read that same content.</p>
+      </div>
+      <div class="edit-actions">
+        <a class="edit-link" href="../making/index.html">View Making</a>
+        <button type="button" class="edit-save" id="save">Save</button>
+      </div>
+    </header>
+
+    <section class="edit-auth" id="auth">
+      <h2>Sign in to save</h2>
+      <p id="auth-copy">Saving writes to the GitHub repository. Only an account that can push to <code>c-o-y/maccoy-website</code> can change the live pages.</p>
+      <label class="edit-field">
+        <span>GitHub token</span>
+        <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+      </label>
+      <div class="edit-row">
+        <button type="button" id="connect">Connect GitHub</button>
+        <button type="button" class="quiet" id="forget" hidden>Forget token</button>
+      </div>
+      <p class="edit-status" id="auth-status"></p>
+      <details class="edit-setup">
+        <summary>One-time GitHub setup</summary>
+        <ol>
+          <li>Open GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens.</li>
+          <li>Generate a token for only this repository, <code>maccoy-website</code>.</li>
+          <li>Give it Contents: Read and write. Leave every other permission off.</li>
+          <li>Paste the token here. It stays in this browser tab, and it is never committed to the repo.</li>
+        </ol>
+      </details>
+    </section>
+
+    <nav class="edit-tabs" id="tabs" aria-label="Pages">
+      <button type="button" data-tab="making" aria-current="page">Making</button>
+      <button type="button" data-tab="writing">Writing</button>
+      <button type="button" data-tab="building">Building</button>
+      <button type="button" data-tab="now">Now</button>
+      <button type="button" data-tab="about">About</button>
+    </nav>
+
+    <main id="panel" class="edit-panel"></main>
+    <p class="edit-status" id="save-status"></p>
+  </div>
+  <script src="render.js"></script>
+  <script src="edit.js"></script>
+</body>
+</html>

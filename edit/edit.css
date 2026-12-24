@@ -1,0 +1,200 @@
+.editor {
+  background: var(--paper);
+}
+
+.edit-shell {
+  width: min(58rem, calc(100% - 1.6rem));
+  margin: 0 auto;
+  padding: 1.4rem 0 3.5rem;
+}
+
+.edit-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.2rem;
+  align-items: flex-end;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.edit-kicker {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.editor h1 {
+  margin: 0.25rem 0 0;
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.edit-lede,
+.edit-auth p,
+.edit-help {
+  max-width: 42rem;
+  color: var(--muted);
+}
+
+.edit-actions {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.edit-link,
+.edit-auth button,
+.edit-save,
+.edit-panel button,
+.edit-tabs button {
+  font: inherit;
+}
+
+.edit-link {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.edit-save,
+.edit-auth button,
+.edit-panel button {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+}
+
+.edit-auth button.quiet,
+.edit-panel button.quiet {
+  background: transparent;
+  color: var(--ink);
+}
+
+.edit-auth,
+.edit-card {
+  margin-top: 1.3rem;
+  padding: 1rem 0 0.2rem;
+}
+
+.edit-auth h2,
+.edit-card h2,
+.edit-card h3 {
+  margin: 0 0 0.55rem;
+  font-weight: 500;
+}
+
+.edit-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-top: 1.4rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.edit-tabs button {
+  border: 0;
+  background: none;
+  padding: 0.2rem 0;
+  color: var(--muted);
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.edit-tabs button[aria-current="page"] {
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.edit-field {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0.75rem 0;
+}
+
+.edit-field span,
+.edit-card legend {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.edit-field input,
+.edit-field textarea,
+.edit-field select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #f4f3ef;
+  color: var(--ink);
+  font: inherit;
+  padding: 0.5rem 0.6rem;
+}
+
+.edit-field textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.edit-field textarea.essay-body {
+  min-height: 18rem;
+  font-family: var(--mono);
+  font-size: 0.86rem;
+}
+
+.edit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.edit-card {
+  border-top: 1px solid var(--line);
+}
+
+.edit-thumb {
+  display: block;
+  width: min(16rem, 100%);
+  margin: 0.4rem 0 0.6rem;
+  background: #f4f3ef;
+  border: 1px solid var(--line);
+}
+
+.edit-status {
+  min-height: 1.4rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+.edit-setup {
+  margin-top: 0.8rem;
+  color: var(--muted);
+}
+
+.edit-setup ol {
+  padding-left: 1.2rem;
+}
+
+.edit-add {
+  margin-top: 0.8rem;
+}
+
+@media (max-width: 767px) {
+  .edit-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
