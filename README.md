@@ -36,6 +36,26 @@ python3 -m http.server 8741
 
 Open http://127.0.0.1:8741. Reload for another room. Add `?variant=base`, `?variant=loft`, or `?variant=studio` to pick one. Add `?drawn=1` to skip the animation and show the finished drawing.
 
+## Private editor
+
+Page content lives in `content/site.json`. Desktop and phone share the same HTML pages, so one save updates both.
+
+The editor is at `/edit/`. It is not linked from the public pages. On the live site, saving commits to `main` through the GitHub API. Only a GitHub account that can push to this repository can save. The token stays in the browser tab and is never committed.
+
+One-time setup:
+
+1. Create a fine-grained GitHub token for only `maccoy-website`.
+2. Give it Contents: Read and write.
+3. Open `/edit/`, paste the token, and save.
+
+For a local preview of the editor:
+
+```bash
+python3 scripts/preview_server.py
+```
+
+Open http://127.0.0.1:8741/edit/. Local saves write files on this machine.
+
 ## Project structure
 
 | Path | What it is |
@@ -44,6 +64,8 @@ Open http://127.0.0.1:8741. Reload for another room. Add `?variant=base`, `?vari
 | `site.js` | Room choice, stroke timing, hover clouds, page turns |
 | `styles.css` | Paper, type, the cloud |
 | `making/`, `writing/`, `building/`, `now/`, `about/` | The five rooms |
+| `content/site.json` | Page content used by the editor |
+| `edit/` | Private editor |
 | `assets/room/` | Traced SVGs, line art, and `variants.json` |
 | `scripts/trace_rooms.py` | Traces the rooms in rotation |
 | `fonts/` | Self-hosted Inter and its license |

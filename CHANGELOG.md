@@ -35,3 +35,4 @@
 - v32: On a phone the base monitor desk, writing table, and making table are drawn closed, with the cut edges finished. Not published.
 - v33: Opening a room object goes to its page again, on desktop, on a phone, and from the keyboard. Not published.
 - v34: Clicking or tapping a drawn object opens that object, including where neighbouring hit areas overlap. Not published.
+- v35: A private editor for page content. Photos, writing, and the other page parts save once and show on desktop and phone. Not published.
