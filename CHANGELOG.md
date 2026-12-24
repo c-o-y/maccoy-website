@@ -31,3 +31,4 @@
 - v28: The painting on About, and the same painting in the room, hangs in a quiet moulded frame. Not published.
 - v29: On desktop hover, objects remain whole and free of stray neighbour lines. Not published.
 - v30: Studio Building hover opens the desk front and shows the front leg, the base Building leg meets the desk, and the loft Making vase has its body on hover. Not published.
+- v31: On a phone the room is a taller drawing, and the five objects open the pages without the word list. Not published.

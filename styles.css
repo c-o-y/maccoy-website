@@ -388,6 +388,21 @@ p {
   opacity: 0;
 }
 
+/* On a phone the rearranged room uses the cleaned object strokes. */
+.room-photo.is-phone-room .room-strokes path.solo-only {
+  opacity: 1;
+}
+
+.room-photo.is-phone-room .room-strokes path.hide-solo,
+.room-photo.is-phone-room .room-strokes path.phone-hide {
+  opacity: 0;
+}
+
+/* The loft lamp travels with the monitor desk, including when that desk is tapped. */
+.room-photo.is-phone-room.is-solo[data-hot="building"] .room-strokes g[data-room="scene"] {
+  opacity: 1;
+}
+
 .room-strokes path.reveal {
   fill: none;
   stroke-linecap: round;
@@ -1241,6 +1256,7 @@ dialog figcaption {
 
 @media (max-width: 767px) {
   .home {
+    width: 100%;
     padding: 0;
   }
 
@@ -1250,8 +1266,8 @@ dialog figcaption {
     justify-content: center;
     box-sizing: border-box;
     min-height: 100svh;
-    gap: 2rem;
-    padding: 1.35rem 0 1.5rem;
+    gap: 0;
+    padding: 0.6rem 0.45rem 0.7rem;
   }
 
   .home .room-photo {
@@ -1260,8 +1276,7 @@ dialog figcaption {
   }
 
   .opening-index {
-    display: flex;
-    flex-direction: column;
+    display: none;
   }
 
   .opening-index a {
