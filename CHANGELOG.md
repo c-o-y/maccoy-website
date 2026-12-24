@@ -29,3 +29,5 @@
 - v26: About is the portrait, the name, and a short list of links. The CV is a one-page PDF. Not published.
 - v27: On a phone the homepage is the room and the five words. The pinboard sits behind the monitors, the chair sits in front of the table, and the five words share one letter size. Not published.
 - v28: The painting on About, and the same painting in the room, hangs in a quiet moulded frame. Not published.
+- v29: On desktop hover, objects remain whole and free of stray neighbour lines. Not published.
+- v30: Studio Building hover opens the desk front and shows the front leg, the base Building leg meets the desk, and the loft Making vase has its body on hover. Not published.
