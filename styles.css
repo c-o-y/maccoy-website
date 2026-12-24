@@ -370,6 +370,24 @@ p {
   opacity: 1;
 }
 
+/* Chair backs sit in a nested clip group. Keep that group with its room. */
+.room-photo.is-solo .room-strokes g[data-room] g {
+  opacity: 1;
+}
+
+/* Hover copies stay out of the full room so paint order does not change. */
+.room-strokes path.solo-only {
+  opacity: 0;
+}
+
+.room-photo.is-solo .room-strokes path.solo-only {
+  opacity: 1;
+}
+
+.room-photo.is-solo .room-strokes path.hide-solo {
+  opacity: 0;
+}
+
 .room-strokes path.reveal {
   fill: none;
   stroke-linecap: round;
