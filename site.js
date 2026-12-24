@@ -129,6 +129,7 @@
     if (!nav || nav.dataset.armed) return;
     var narrow = window.matchMedia("(max-width: 767px)").matches;
     if (!narrow) return;
+    if (nav.hidden || getComputedStyle(nav).display === "none") return;
     nav.dataset.armed = "1";
     var paths = Array.prototype.slice.call(nav.querySelectorAll("path"));
     if (!paths.length) return;
@@ -242,6 +243,214 @@
     }
   }
 
+  function phoneScreen() {
+    return window.matchMedia("(max-width: 767px)").matches;
+  }
+
+  function pathBox(path) {
+    try { return path.getBBox(); } catch (err) { return null; }
+  }
+
+  function unionBox(a, b) {
+    if (!a) return b;
+    if (!b) return a;
+    var x = Math.min(a.x, b.x);
+    var y = Math.min(a.y, b.y);
+    return {
+      x: x,
+      y: y,
+      width: Math.max(a.x + a.width, b.x + b.width) - x,
+      height: Math.max(a.y + a.height, b.y + b.height) - y
+    };
+  }
+
+  function groupBox(group) {
+    var box = null;
+    group.querySelectorAll("path").forEach(function (path) {
+      if (path.classList.contains("occlude")) return;
+      if (path.classList.contains("hide-solo")) return;
+      if (path.classList.contains("phone-hide")) return;
+      var next = pathBox(path);
+      if (next && next.width + next.height > 0) box = unionBox(box, next);
+    });
+    return box;
+  }
+
+  function lampBox(scene) {
+    var box = null;
+    scene.querySelectorAll("path").forEach(function (path) {
+      var next = pathBox(path);
+      if (!next || next.y > 640) return;
+      box = unionBox(box, next);
+    });
+    return box;
+  }
+
+  function placeGroup(group, box, scale, x, y) {
+    group.setAttribute(
+      "transform",
+      "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ") scale(" + scale.toFixed(4) + ") translate(" + (-box.x).toFixed(2) + " " + (-box.y).toFixed(2) + ")"
+    );
+  }
+
+  function layoutPhone(photo) {
+    if (!photo || !phoneScreen()) return;
+    var svg = photo.querySelector(".room-strokes svg");
+    var variant = photo._variant;
+    if (!svg || !variant) return;
+    photo.classList.add("is-phone-room");
+    svg.querySelectorAll("path.solo-only").forEach(function (path) {
+      var d = path.getAttribute("d") || "";
+      if (d.indexOf("M 404.5 427.5") === 0) path.classList.add("phone-hide");
+    });
+    svg.querySelectorAll("path[data-phone-trim]").forEach(function (path) {
+      path.classList.add("phone-hide");
+    });
+    svg.querySelectorAll("g[data-room]").forEach(function (group) {
+      group.removeAttribute("transform");
+    });
+    svg.querySelectorAll("path[data-phone-hide]").forEach(function (path) {
+      path.style.display = "";
+      path.removeAttribute("data-phone-hide");
+    });
+
+    var boxes = {};
+    ["making", "writing", "building", "now", "about"].forEach(function (id) {
+      var group = svg.querySelector('g[data-room="' + id + '"]');
+      if (group) boxes[id] = groupBox(group);
+    });
+    var scene = svg.querySelector('g[data-room="scene"]');
+    var lamp = null;
+    if (scene && variant.id === "loft") {
+      lamp = lampBox(scene);
+      if (lamp && boxes.building) boxes.building = unionBox(boxes.building, lamp);
+      scene.querySelectorAll("path").forEach(function (path) {
+        var next = pathBox(path);
+        if (next && next.y > 640) {
+          path.style.display = "none";
+          path.setAttribute("data-phone-hide", "1");
+        }
+      });
+    } else if (scene) {
+      scene.style.display = "none";
+      scene.setAttribute("data-phone-hide", "1");
+    }
+
+    var ids = ["about", "now", "building", "writing", "making"];
+    if (ids.some(function (id) { return !boxes[id]; })) return;
+
+    var viewW = 1000;
+    var pad = 28;
+    var gap = 26;
+    var stage = photo.querySelector(".room-stage");
+    var stageW = (stage && stage.clientWidth) || photo.clientWidth || 360;
+    var availH = Math.max(560, window.innerHeight - 24);
+    var viewH = viewW * availH / stageW;
+
+    var row1w = boxes.about.width + boxes.now.width + gap;
+    var row1h = Math.max(boxes.about.height, boxes.now.height);
+    var stackW = Math.max(row1w, boxes.building.width, boxes.writing.width, boxes.making.width);
+    var stackH = row1h + boxes.building.height + boxes.writing.height + boxes.making.height + gap * 3;
+    var scale = Math.min((viewW - pad * 2) / stackW, (viewH - pad * 2) / stackH);
+    if (!isFinite(scale) || scale <= 0) return;
+
+    var y = pad;
+    var aboutX = (viewW - row1w * scale) / 2;
+    var nowX = aboutX + (boxes.about.width + gap) * scale;
+    var row1Top = y;
+    placeGroup(svg.querySelector('g[data-room="about"]'), boxes.about, scale, aboutX, row1Top + (row1h - boxes.about.height) * scale / 2);
+    placeGroup(svg.querySelector('g[data-room="now"]'), boxes.now, scale, nowX, row1Top + (row1h - boxes.now.height) * scale / 2);
+    y += row1h * scale + gap * scale;
+
+    var placed = {
+      about: { x: aboutX, y: row1Top + (row1h - boxes.about.height) * scale / 2, w: boxes.about.width * scale, h: boxes.about.height * scale },
+      now: { x: nowX, y: row1Top + (row1h - boxes.now.height) * scale / 2, w: boxes.now.width * scale, h: boxes.now.height * scale }
+    };
+
+    ["building", "writing", "making"].forEach(function (id) {
+      var box = boxes[id];
+      var x = (viewW - box.width * scale) / 2;
+      placeGroup(svg.querySelector('g[data-room="' + id + '"]'), box, scale, x, y);
+      if (id === "building" && scene && variant.id === "loft" && lamp) {
+        placeGroup(scene, box, scale, x, y);
+      }
+      placed[id] = { x: x, y: y, w: box.width * scale, h: box.height * scale };
+      y += box.height * scale + gap * scale;
+    });
+
+    var usedH = y - gap * scale + pad;
+    var viewBox = "0 0 " + viewW + " " + usedH.toFixed(1);
+    svg.setAttribute("viewBox", viewBox);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    var ui = photo.querySelector(".room-ui");
+    if (ui) ui.setAttribute("viewBox", viewBox);
+    if (stage) stage.style.aspectRatio = viewW + " / " + usedH.toFixed(1);
+
+    if (ui) {
+      variant.hotspots.forEach(function (spot) {
+        var rect = ui.querySelector('.spot[data-draw="' + spot.id + '"] .hit');
+        var slot = placed[spot.id];
+        if (!rect || !slot) return;
+        var padHit = 10;
+        rect.setAttribute("x", (slot.x - padHit).toFixed(1));
+        rect.setAttribute("y", (slot.y - padHit).toFixed(1));
+        rect.setAttribute("width", (slot.w + padHit * 2).toFixed(1));
+        rect.setAttribute("height", (slot.h + padHit * 2).toFixed(1));
+      });
+    }
+    photo.querySelectorAll(".hover-name").forEach(function (el) {
+      var slot = placed[el.getAttribute("data-draw")];
+      if (!slot) return;
+      el.style.left = ((slot.x + slot.w / 2) / viewW * 100).toFixed(2) + "%";
+      el.style.top = (slot.y / usedH * 100).toFixed(2) + "%";
+      el.style.transform = "translate(-50%, -120%)";
+    });
+    photo._phonePlaced = placed;
+  }
+
+  function restoreDesktop(photo) {
+    if (!photo || !photo._variant) return;
+    var variant = photo._variant;
+    var svg = photo.querySelector(".room-strokes svg");
+    photo.classList.remove("is-phone-room");
+    if (svg) {
+      svg.querySelectorAll("g[data-room]").forEach(function (group) {
+        group.removeAttribute("transform");
+      });
+      svg.querySelectorAll("path.phone-hide").forEach(function (path) {
+        path.classList.remove("phone-hide");
+      });
+      svg.querySelectorAll("[data-phone-hide]").forEach(function (node) {
+        node.style.display = "";
+        node.removeAttribute("data-phone-hide");
+      });
+      svg.setAttribute("viewBox", "0 0 " + variant.width + " " + variant.height);
+      svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    }
+    var stage = photo.querySelector(".room-stage");
+    if (stage) stage.style.aspectRatio = variant.width + " / " + variant.height;
+    var ui = photo.querySelector(".room-ui");
+    if (ui) {
+      ui.setAttribute("viewBox", "0 0 " + variant.width + " " + variant.height);
+      var front = { now: 0, about: 1, building: 2, writing: 3, making: 4 };
+      var spots = variant.hotspots.slice().sort(function (a, b) {
+        return (front[a.id] || 0) - (front[b.id] || 0);
+      });
+      ui.innerHTML = spots.map(renderSpot).join("");
+    }
+    var names = photo.querySelector(".hover-names");
+    if (names) names.innerHTML = renderNames(variant);
+    bindSpots(photo);
+    photo._phonePlaced = null;
+  }
+
+  function syncRoomLayout() {
+    var photo = document.querySelector(".room-photo");
+    if (!photo || !photo.querySelector(".room-strokes svg")) return;
+    if (phoneScreen()) layoutPhone(photo);
+    else if (photo.classList.contains("is-phone-room")) restoreDesktop(photo);
+  }
+
   function loadStrokes(photo, url) {
     var host = photo.querySelector(".room-strokes");
     if (!host) return;
@@ -250,8 +459,10 @@
       .then(function (markup) {
         host.innerHTML = markup;
         var svg = host.querySelector("svg");
-        if (svg) playStrokes(svg);
-        else drawIndex(0.2);
+        if (svg) {
+          layoutPhone(photo);
+          playStrokes(svg);
+        } else drawIndex(0.2);
       })
       .catch(function () { drawIndex(0.2); });
   }
@@ -259,6 +470,7 @@
   function applyVariant(variant) {
     var photo = document.querySelector(".room-photo");
     if (!photo) return;
+    photo._variant = variant;
     var stage = photo.querySelector(".room-stage");
     if (stage) stage.style.aspectRatio = variant.width + " / " + variant.height;
     photo.setAttribute("data-variant", variant.id);
@@ -318,6 +530,13 @@
       if (svg && !svg.dataset.armed && !reduce && !drawn) arm(svg);
     });
   }
+  var phoneMq = window.matchMedia("(max-width: 767px)");
+  if (phoneMq.addEventListener) phoneMq.addEventListener("change", syncRoomLayout);
+  var resizeTimer = 0;
+  window.addEventListener("resize", function () {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(syncRoomLayout, 80);
+  });
 
   var turning = false;
   document.addEventListener("click", function (event) {
