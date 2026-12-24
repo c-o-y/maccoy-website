@@ -559,7 +559,7 @@
     document.body.classList.add("turning");
     document.body.appendChild(veil);
     var go = function () {
-      window.location.href = link.href;
+      window.location.href = link.getAttribute("href");
     };
     veil.addEventListener("animationend", go, { once: true });
     window.setTimeout(go, 420);
