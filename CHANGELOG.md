@@ -34,3 +34,4 @@
 - v31: On a phone the room is a taller drawing, and the five objects open the pages without the word list. Not published.
 - v32: On a phone the base monitor desk, writing table, and making table are drawn closed, with the cut edges finished. Not published.
 - v33: Opening a room object goes to its page again, on desktop, on a phone, and from the keyboard. Not published.
+- v34: Clicking or tapping a drawn object opens that object, including where neighbouring hit areas overlap. Not published.
