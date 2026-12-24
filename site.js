@@ -303,6 +303,9 @@
       var d = path.getAttribute("d") || "";
       if (d.indexOf("M 404.5 427.5") === 0) path.classList.add("phone-hide");
     });
+    svg.querySelectorAll("path[data-phone-trim]").forEach(function (path) {
+      path.classList.add("phone-hide");
+    });
     svg.querySelectorAll("g[data-room]").forEach(function (group) {
       group.removeAttribute("transform");
     });

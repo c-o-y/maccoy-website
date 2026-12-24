@@ -388,9 +388,18 @@ p {
   opacity: 0;
 }
 
+/* Phone-only strokes finish edges that the wide drawing left open. */
+.room-strokes path.phone-only {
+  display: none;
+}
+
 /* On a phone the rearranged room uses the cleaned object strokes. */
 .room-photo.is-phone-room .room-strokes path.solo-only {
   opacity: 1;
+}
+
+.room-photo.is-phone-room .room-strokes path.phone-only {
+  display: inline;
 }
 
 .room-photo.is-phone-room .room-strokes path.hide-solo,
