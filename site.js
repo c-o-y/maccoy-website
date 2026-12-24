@@ -54,11 +54,22 @@
 
   var coarse = window.matchMedia("(hover: none), (pointer: coarse)").matches;
 
-  function renderSpot(spot) {
+  function hitShape(spot) {
     var hit = spot.hit;
+    if (spot.poly && !phoneScreen()) {
+      var points = [];
+      for (var i = 0; i < spot.poly.length; i += 2) {
+        points.push(spot.poly[i] + "," + spot.poly[i + 1]);
+      }
+      return '<polygon class="hit" points="' + points.join(" ") + '"/>';
+    }
+    return '<rect class="hit" x="' + hit[0] + '" y="' + hit[1] + '" width="' + hit[2] + '" height="' + hit[3] + '"/>';
+  }
+
+  function renderSpot(spot) {
     return (
       '<a class="spot" data-draw="' + spot.id + '" href="' + spot.href + '" data-turn aria-label="' + spot.aria + '">' +
-      '<rect class="hit" x="' + hit[0] + '" y="' + hit[1] + '" width="' + hit[2] + '" height="' + hit[3] + '"/>' +
+      hitShape(spot) +
       "</a>"
     );
   }
@@ -388,14 +399,20 @@
 
     if (ui) {
       variant.hotspots.forEach(function (spot) {
-        var rect = ui.querySelector('.spot[data-draw="' + spot.id + '"] .hit');
+        var hit = ui.querySelector('.spot[data-draw="' + spot.id + '"] .hit');
         var slot = placed[spot.id];
-        if (!rect || !slot) return;
+        if (!hit || !slot) return;
+        if (hit.tagName.toLowerCase() !== "rect") {
+          var rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          rect.setAttribute("class", "hit");
+          hit.parentNode.replaceChild(rect, hit);
+          hit = rect;
+        }
         var padHit = 10;
-        rect.setAttribute("x", (slot.x - padHit).toFixed(1));
-        rect.setAttribute("y", (slot.y - padHit).toFixed(1));
-        rect.setAttribute("width", (slot.w + padHit * 2).toFixed(1));
-        rect.setAttribute("height", (slot.h + padHit * 2).toFixed(1));
+        hit.setAttribute("x", (slot.x - padHit).toFixed(1));
+        hit.setAttribute("y", (slot.y - padHit).toFixed(1));
+        hit.setAttribute("width", (slot.w + padHit * 2).toFixed(1));
+        hit.setAttribute("height", (slot.h + padHit * 2).toFixed(1));
       });
     }
     photo.querySelectorAll(".hover-name").forEach(function (el) {
@@ -432,7 +449,7 @@
     var ui = photo.querySelector(".room-ui");
     if (ui) {
       ui.setAttribute("viewBox", "0 0 " + variant.width + " " + variant.height);
-      var front = { now: 0, about: 1, building: 2, writing: 3, making: 4 };
+      var front = { making: 0, building: 1, writing: 2, now: 3, about: 4 };
       var spots = variant.hotspots.slice().sort(function (a, b) {
         return (front[a.id] || 0) - (front[b.id] || 0);
       });
@@ -477,7 +494,7 @@
     var svg = photo.querySelector(".room-ui");
     if (svg) {
       svg.setAttribute("viewBox", "0 0 " + variant.width + " " + variant.height);
-      var front = { now: 0, about: 1, building: 2, writing: 3, making: 4 };
+      var front = { making: 0, building: 1, writing: 2, now: 3, about: 4 };
       var spots = variant.hotspots.slice().sort(function (a, b) {
         return (front[a.id] || 0) - (front[b.id] || 0);
       });
@@ -559,7 +576,7 @@
     document.body.classList.add("turning");
     document.body.appendChild(veil);
     var go = function () {
-      window.location.href = link.href;
+      window.location.href = link.getAttribute("href");
     };
     veil.addEventListener("animationend", go, { once: true });
     window.setTimeout(go, 420);
